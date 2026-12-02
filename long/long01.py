@@ -379,6 +379,85 @@ def outro_bg(li): return NS1["make_bg"](8, 1)
 def outro_draw(c, d, f, t, li, lt, ldur, sdur):
     NS1["draw_scene"](8, c, d, f, t, 1, lt, ldur, sdur)
     if li == 2: label(d, "SUBSCRIBE FOR MORE HISTORY", 270, 200, WHITE, RED)
+# ------------------------------ added scenes (length pass) ------------------------------
+def signs_bg(li): return NS1["make_bg"](2, 1)
+def signs_draw(c, d, f, t, li, lt, ldur, sdur):
+    p = prog_of(lt, ldur)
+    put(c, "ship", 150, 760 + bob(f, 4, 0.1), sc=2 if li == 0 else 1, k=1.0) if li == 0 else put(c, "ship", 300, 700 + bob(f, 3, 0.1))
+    if li == 0:
+        label(d, "OCTOBER 10, 1492", 270, 200, K, YEL)
+        if p > 0.3: bubble(d, "TURN BACK!", 150, 300)
+        if p > 0.6: bubble(d, "KEEP SAILING!", 380, 360)
+    elif li == 1:
+        x = 80 + int(math.sin(f * 0.05) * 6)
+        R(d, (x, 820, x + 70, 826), BROWN); R(d, (x + 10, 818, x + 14, 820), BROWN_D); label(d, "CARVED STICK", x + 35, 780, WHITE, K)
+        bx = 300 + int(math.sin(f * 0.06 + 1) * 6)
+        R(d, (bx, 860, bx + 80, 864), (90, 60, 30))
+        for k in range(5): R(d, (bx + 10 + k * 14, 852 - (k % 2) * 6, bx + 18 + k * 14, 860 - (k % 2) * 6), (60, 140, 60)); R(d, (bx + 14 + k * 14, 848, bx + 18 + k * 14, 852), RED)
+        label(d, "BRANCH WITH BERRIES", bx + 40, 900, WHITE, K)
+    else:
+        gulls(d, f, n=8, y0=180, col=K); label(d, "FOLLOW THE BIRDS", 270, 140, K, YEL)
+        if p > 0.4: label(d, "NEW COURSE: SOUTHWEST", 270, 470, WHITE, K)
+
+def welcome_bg(li): return make_bg(3, 1)
+def parrot(d, x, y, f):
+    yy = y + int(2 * math.sin(f * 0.2)); R(d, (x, yy, x + 10, yy + 14), RED); R(d, (x + 2, yy - 6, x + 10, yy), RED); R(d, (x + 8, yy - 4, x + 12, yy - 2), YEL)
+    R(d, (x, yy + 6, x + 4, yy + 18), (40, 100, 200)); R(d, (x + 6, yy - 4, x + 8, yy - 2), K)
+def welcome_draw(c, d, f, t, li, lt, ldur, sdur):
+    p = prog_of(lt, ldur)
+    stand(c, d, "ferd", 0, "FERDINAND"); stand(c, d, "isa", 160, "ISABELLA")
+    stand(c, d, "col", 400, "COLUMBUS", flip=True)
+    label(d, "BARCELONA, APRIL 1493", 270, 150, K, YEL)
+    if li >= 1:
+        put(c, "tai0", 300, FEET, flip=True); put(c, "tai1", 340, FEET, flip=True)
+        parrot(d, 270, 610, f); parrot(d, 300, 600, f + 7); gold_bits(d, f, 250, 700, 3)
+    if li == 2 and p > 0.3: label(d, "SECOND VOYAGE: GO!", 270, 200, WHITE, RED)
+
+def oath_bg(li): return NS3["make_bg"](5, 1) if li < 2 else NS1["make_bg"](1, 0)
+def oath_draw(c, d, f, t, li, lt, ldur, sdur):
+    p = prog_of(lt, ldur)
+    if li < 2:
+        stand(c, d, "col", 30, "COLUMBUS"); stand(c, d, "dES", 300, "NOTARY", GOLD, flip=True)
+        scroll(d, 240, 600)
+        for k in range(3): put(c, "sailor", 150 + k * 40, FEET)
+        if li == 0: label(d, "CUBA IS THE MAINLAND", 270, 200, K, YEL)
+        elif p > 0.3: label(d, "DENY IT? FINE, OR WORSE", 270, 200, WHITE, RED)
+    else:
+        cuba = [(-84.9, 22.6), (-80.0, 23.6), (-74.3, 20.6), (-76.5, 19.5), (-81, 21.2), (-84.9, 21.4), (-85.2, 22.2)]
+        c.alpha_composite(carib_map(f, dot=False, route=(cuba, p), labels=[("CUBA", -79, 22.4, WHITE, K)], title="1508: CUBA IS AN ISLAND"), (25, 110))
+        stand(c, d, "sailor", 218, "OCAMPO")
+
+def spud_bg(li): return NS4["make_bg"](4, 0)
+def spud_draw(c, d, f, t, li, lt, ldur, sdur):
+    p = prog_of(lt, ldur)
+    if li == 0:
+        put(c, "farmerIE", 60, FEET, sc=2); put(c, "c_potato", 330, 560, sc=4)
+        if p > 0.3: bubble(d, "POISON?", 120, 470)
+        label(d, "NIGHTSHADE FAMILY", 380, 600, WHITE, K)
+    elif li == 1:
+        stand(c, d, "ferd", 40, "FREDERICK THE GREAT"); put(c, "farmerIT", 330, FEET); put(c, "farmerIE", 400, FEET)
+        label(d, "PRUSSIA, 1756", 270, 200, K, YEL)
+        if p > 0.4: bubble(d, "PLANT POTATOES!", 300, 470)
+    else:
+        stand(c, d, "dES", 40, "PARMENTIER")
+        R(d, (230, 640, 500, 652), BROWN); R(d, (250, 652, 262, 738), BROWN_D); R(d, (470, 652, 482, 738), BROWN_D)
+        for k in range(3): put(c, "c_potato", 250 + k * 80, 640, sc=2)
+        label(d, "HACHIS PARMENTIER", 360, 200, K, YEL)
+
+def mutiny_bg(li): return make_bg(5, 1)
+def mutiny_draw(c, d, f, t, li, lt, ldur, sdur):
+    p = prog_of(lt, ldur)
+    if li == 0:
+        stand(c, d, "set1", 260, "PORRAS BROTHERS", WHITE); put(c, "set2", 360, FEET); put(c, "esp0", 420, FEET)
+        stand(c, d, "col", 20, "COLUMBUS"); label(d, "JANUARY 1504: MUTINY", 270, 200, WHITE, RED)
+    elif li == 1:
+        canoe(c, d, 120 + int(p * 80), 640, f); canoe(c, d, 300 + int(p * 40), 670, f, 1)
+        label(d, "PUSHED BACK BY THE SEA", 270, 200, K, YEL)
+    else:
+        stand(c, d, "dES", 40, "BARTHOLOMEW"); put(c, "esp0", 160, FEET); put(c, "esp1", 200, FEET)
+        stand(c, d, "set1", 380, "REBELS", WHITE, flip=True)
+        if p > 0.4: label(d, "MAY 1504: REBELS DEFEATED", 270, 200, K, YEL)
+
 '''
 X["NS1"], X["NS2"], X["NS3"], X["NS4"] = NS[1], NS[2], NS[3], NS[4]
 exec(EXT, X)
@@ -416,6 +495,10 @@ add(1, "THE CROSSING", ("ext", "cross"), [
     ("They left the port of Palos on August third. Two brothers, the Peenthones, captained the Pinta and the Neenya.", "They left the port of Palos on August 3. Two brothers, the Pinzóns, captained the Pinta and the Niña."),
     ("After repairs in the Canary Islands, they sailed into the unknown on September sixth.", "After repairs in the Canary Islands, they sailed into the unknown on September 6."),
     ("Columbus kept two logs. In the one he showed his crew, he wrote shorter distances, so they would not panic.", "Columbus kept two logs. In the one he showed his crew, he wrote shorter distances, so they would not panic.")])
+add(1, "SIGNS OF LAND", ("ext", "signs"), [
+    ("On October tenth, the crew complained that they could not go on. Columbus urged them to keep sailing.", "On October 10, the crew complained that they could not go on. Columbus urged them to keep sailing."),
+    ("Next day, the sea gave them hope. The Pinta picked up a carved stick, and the Neenya found a branch with berries.", "Next day, the sea gave them hope. The Pinta picked up a carved stick, and the Niña found a branch with berries."),
+    ("Days earlier, flocks of birds had flown to the southwest. Columbus had changed course to follow them.", "Days earlier, flocks of birds had flown to the southwest. Columbus had changed course to follow them.")])
 addo(1, 1, 3)
 addo(1, 1, 4, [NS[1]["SCENES"][4][1][0],
                ("He was sure he was in Asia. He would insist on it for the rest of his life.", "He was sure he was in Asia. He would insist on it for the rest of his life.")])
@@ -439,6 +522,10 @@ add(2, "WHERE WAS THE PINTA?", ("ext", "pinta"), [
     ("Why only the Neenya? The Pinta had sailed off on its own weeks earlier. Its captain, Martin Alonso Peenthone, went looking for gold.", "Why only the Niña? The Pinta had sailed off on its own weeks earlier. Its captain, Martín Alonso Pinzón, went looking for gold."),
     ("The two ships met again in January. On the way home, a storm split them apart.", "The two ships met again in January. On the way home, a storm split them apart."),
     ("Both reached Palos on the same day, March fifteenth, fourteen ninety-three. Columbus came home a hero.", "Both reached Palos on the same day, March 15, 1493. Columbus came home a hero.")])
+add(2, "THE ROYAL WELCOME", ("ext", "welcome"), [
+    ("In April, the king and queen received him in Barcelona, with full honors.", "In April, the king and queen received him in Barcelona, with full honors."),
+    ("He showed them parrots, gold, and several Tyeeno people he had brought back across the ocean.", "He showed them parrots, gold, and several Taíno people he had brought back across the ocean."),
+    ("The monarchs confirmed his titles, and ordered a second, much larger voyage at once.", "The monarchs confirmed his titles, and ordered a second, much larger voyage at once.")])
 for i in (5, 6): addo(2, 2, i)
 add(2, "THE CHIEF'S LEG", ("ext", "leg"), [
     ("Gwakanagaree said he had been wounded defending the Spaniards. He showed them a bandaged leg.", "Guacanagarí said he had been wounded defending the Spaniards. He showed them a bandaged leg."),
@@ -462,7 +549,12 @@ add(3, "GOLD FEVER", ("ext", "fever"), [
     ("On January sixth, fourteen ninety-four, priests said Mass at La Isabela, one of the first in the Americas.", "On January 6, 1494, priests said Mass at La Isabela, one of the first in the Americas."),
     ("But most men had come for gold. In March, Columbus marched inland to the Seebao valley, and built a small fort there, Santo Tomas.", "But most men had come for gold. In March, Columbus marched inland to the Cibao valley, and built a small fort there, Santo Tomás."),
     ("Soon every Tyeeno adult in the region was forced to deliver gold to the Spaniards, every three months.", "Soon every Taíno adult in the region was forced to deliver gold to the Spaniards, every three months.")])
-for i in (4, 5, 6): addo(3, 3, i)
+for i in (4, 5): addo(3, 3, i)
+add(3, "THE OATH", ("ext", "oath"), [
+    ("Columbus had a notary write the oath down. Every man had to swear to it.", "Columbus had a notary write the oath down. Every man had to swear to it."),
+    ("Anyone who later said Cuba was an island would pay a heavy fine, and could even have his tongue cut out.", "Anyone who later said Cuba was an island would pay a heavy fine, and could even have his tongue cut out."),
+    ("In fifteen oh eight, a captain named Sebastian de Okampo sailed all the way around it. Cuba was an island.", "In 1508, a captain named Sebastián de Ocampo sailed all the way around it. Cuba was an island.")])
+addo(3, 3, 6)
 add(3, "WHAT REMAINS", ("ext", "ruins"), [
     ("In fourteen ninety-six, Columbus's brother Bartholomew moved the colony south, to a new town: Santo Domingo.", "In 1496, Columbus's brother Bartholomew moved the colony south, to a new town: Santo Domingo."),
     ("Today the ruins of La Isabela are a national park in the Dominican Republic. Archaeologists have uncovered the stone foundations of Columbus's house.", "Today the ruins of La Isabela are a national park in the Dominican Republic. Archaeologists have uncovered the stone foundations of Columbus's house.")])
@@ -483,7 +575,12 @@ add(4, "SUGAR", ("ext", "sugar"), [
     ("Columbus brought sugarcane to Hispaniola in fourteen ninety-three. It grew better there than anywhere in Europe.", "Columbus brought sugarcane to Hispaniola in 1493. It grew better there than anywhere in Europe."),
     ("Sugar plantations spread across the Caribbean and Brazil. They needed huge numbers of workers.", "Sugar plantations spread across the Caribbean and Brazil. They needed huge numbers of workers."),
     ("As the native population collapsed, planters turned to Africa. Millions of enslaved Africans were forced across the Atlantic.", "As the native population collapsed, planters turned to Africa. Millions of enslaved Africans were forced across the Atlantic.")])
-for i in (4, 5): addo(4, 4, i)
+addo(4, 4, 4)
+add(4, "THE POTATO'S FRIENDS", ("ext", "spud"), [
+    ("At first, many Europeans distrusted the potato. It grew underground, and it belongs to the same family as deadly nightshade.", "At first, many Europeans distrusted the potato. It grew underground, and it belongs to the same family as deadly nightshade."),
+    ("In seventeen fifty-six, King Frederick the Great ordered the farmers of Prussia to plant it.", "In 1756, King Frederick the Great ordered the farmers of Prussia to plant it."),
+    ("In France, Antoine Parmentee-ay won people over with potato dinners for famous guests. A French potato dish still carries his name.", "In France, Antoine Parmentier won people over with potato dinners for famous guests. A French potato dish still carries his name.")])
+addo(4, 4, 5)
 add(4, "WILD HERDS", ("ext", "herd"), [
     ("Some Spanish horses escaped and ran wild. Over two centuries, huge herds spread north, onto the great plains.", "Some Spanish horses escaped and ran wild. Over two centuries, huge herds spread north, onto the Great Plains."),
     ("Peoples like the Comanche became master riders. The horse changed how they hunted bison, traded and fought.", "Peoples like the Comanche became master riders. The horse changed how they hunted bison, traded and fought.")])
@@ -507,7 +604,12 @@ addo(5, 5, 3)
 add(5, "KEEP THE CHAINS", ("ext", "keep"), [
     ("On the voyage home, the captain offered to remove the chains. Columbus refused. Only the king and queen who ordered them could take them off.", "On the voyage home, the captain offered to remove the chains. Columbus refused. Only the king and queen who ordered them could take them off."),
     ("His son Fernando later wrote that Columbus kept those chains in his room, and wanted to be buried with them.", "His son Fernando later wrote that Columbus kept those chains in his room, and wanted to be buried with them.")])
-for i in (4, 5, 6, 7): addo(5, 5, i)
+for i in (4, 5): addo(5, 5, i)
+add(5, "MUTINY ON JAMAICA", ("ext", "mutiny"), [
+    ("On Jamaica, waiting turned into rebellion. In January fifteen oh four, the Porras brothers led about half the crew in a mutiny.", "On Jamaica, waiting turned into rebellion. In January 1504, the Porras brothers led about half the crew in a mutiny."),
+    ("They took canoes and tried to reach Hispaniola, but the sea pushed them back.", "They took canoes and tried to reach Hispaniola, but the sea pushed them back."),
+    ("In May, Columbus's loyal men, led by his brother Bartholomew, defeated the rebels on the beach.", "In May, Columbus's loyal men, led by his brother Bartholomew, defeated the rebels on the beach.")])
+for i in (6, 7): addo(5, 5, i)
 add(5, "RESTLESS BONES", ("ext", "bones"), [
     ("Even after death, Columbus kept travelling. His remains went from Valladolid to Seville, then across the ocean to Santo Domingo.", "Even after death, Columbus kept travelling. His remains went from Valladolid to Seville, then across the ocean to Santo Domingo."),
     ("Later to Havana, and in eighteen ninety-eight, back to Seville. Santo Domingo still says it has the real bones.", "Later to Havana, and in 1898, back to Seville. Santo Domingo still says it has the real bones."),
@@ -600,9 +702,9 @@ elif MODE == "audio":
     for si, s in enumerate(STORY):
         ld = []
         for li, (spoken, cap) in enumerate(s["lines"]):
-            raw, pad = f"{AUD}/a{si:02d}_{li}.wav", f"{AUD}/p{si:02d}_{li}.wav"
+            import hashlib; raw = f"{AUD}/tts_{hashlib.md5(spoken.encode()).hexdigest()[:12]}.wav"; pad = f"{AUD}/p{si:02d}_{li}.wav"
             if not os.path.exists(raw): tts(spoken, raw)
-            gap = 0.55 if li == len(s["lines"]) - 1 else 0.3
+            gap = 1.8 if li == len(s["lines"]) - 1 else 0.4
             if li == len(s["lines"]) - 1 and s["drawer"][0] == "ext" and s["head"] == "NEXT LEVEL": gap = 0.9
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", f"aresample=44100,apad=pad_dur={gap}", "-ac", "1", pad], check=True)
             dur = round(wavdur(pad) * FPS) / FPS
