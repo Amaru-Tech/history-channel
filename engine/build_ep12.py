@@ -42,11 +42,11 @@ SCENES = [
   ("One of their pilots, {Antón de Alaminos}, had sailed with Columbus.", "One of their pilots, Antón de Alaminos, had sailed with Columbus."),
   ("Historians still debate whether they came to explore, or to capture slaves.", "Historians still debate whether they came to explore, or to capture slaves.")]),
  ("THE GREAT CAIRO", [
-  ("In early March, they reached Cape {Catoche}, at the tip of the Yucatan Peninsula.", "In early March, they reached Cape Catoche, at the tip of the Yucatán Peninsula."),
+  ("In early March, they reached Cape {Catoche}, at the tip of the {Yucatán} Peninsula.", "In early March, they reached Cape Catoche, at the tip of the Yucatán Peninsula."),
   ("They saw a town with solid buildings, larger than anything in Cuba. They named it the Great Cairo.", "They saw a town with solid buildings, larger than anything in Cuba. They named it the Great Cairo.")]),
  ("WHAT IS THIS LAND?", [
-  ("A famous legend says the Maya answered: I don't understand you. And that became Yucatan.", "A famous legend says the Maya answered: \"I don't understand you.\" And that became Yucatán."),
-  ("Historians doubt it. {Bernal Díaz}, who sailed on this voyage, said it meant land of yuca.", "Historians doubt it. Bernal Díaz, who sailed on this voyage, said it meant \"land of yuca\".")]),
+  ("A famous legend says the Maya answered: I don't understand you. And that became {Yucatán}.", "A famous legend says the Maya answered: \"I don't understand you.\" And that became Yucatán."),
+  ("Historians doubt it. {Bernal Díaz}, who sailed on this voyage, said it meant land of {yuca}.", "Historians doubt it. Bernal Díaz, who sailed on this voyage, said it meant \"land of yuca\".")]),
  ("THE BATTLE", [
   ("Weeks later, they landed at {Champotón} to fill their water casks.", "Weeks later, they landed at Champotón to fill their water casks."),
   ("At dawn, Maya warriors attacked with arrows, stones and slings.", "At dawn, Maya warriors attacked with arrows, stones and slings."),
@@ -67,13 +67,34 @@ SCENES = [
 
 # ---------------- narration: piper ryan-high (channel voice) with raw IPA for Spanish names ----------------
 import re as _re
-IPA = {"Francisco Hernández de Córdoba": "fɹɑnsˈiskoʊ ɛɹnˈɑndɛs dɛ kˈɔɹdoʊbɑ", "Córdoba": "kˈɔɹdoʊbɑ",
-       "Antón de Alaminos": "ɑntˈoʊn dɛ ɑlɑmˈiːnoʊs", "Catoche": "kɑtˈoʊtʃeɪ", "Bernal Díaz": "bɛɹnˈɑl dˈiːɑs",
-       "Champotón": "tʃɑmpoʊtˈoʊn", "Diego Velázquez": "djˈeɪɡoʊ vɛlˈɑskɛs", "Juan de Grijalva": "hwˈɑn dɛ ɡɹihˈɑlvɑ",
-       "Grijalva": "ɡɹihˈɑlvɑ"}
-_tts_piper = tts
+IPA = {"Francisco Hernández de Córdoba": "fɾansˈisko eɾnˈandes de kˈoɾdoba", "Córdoba": "kˈoɾdoba",
+       "Antón de Alaminos": "antˈon de alamˈinos", "Catoche": "katˈotʃe", "Bernal Díaz": "beɾnˈal dˈias",
+       "Champotón": "tʃampotˈon", "Diego Velázquez": "djˈeɡo belˈaskes", "Juan de Grijalva": "hwˈan de ɡɾihˈalba",
+       "Grijalva": "ɡɾihˈalba", "Yucatán": "jukatˈan", "yuca": "jˈuka"}
+# Jorge's review of ep 12: names must not be rushed, and must sound Spanish.
+# Each {Name} is synthesized on its own from Spanish IPA (pure vowels, tapped r, jota), slower (length 1.12),
+# with a short pause before and after it; the English text around it keeps the channel pace (0.88).
+NAME_LS, NAME_PAD = 1.12, 0.14
+def _piper(text, path, ls):
+    subprocess.run(["python3", "-m", "piper", "-m", VOICE, "-f", path, "--length_scale", str(ls), "--sentence_silence", "0.15"],
+                   input=text.encode(), check=True, capture_output=True)
 def tts(text, path):
-    _tts_piper(_re.sub(r"\{([^}]+)\}", lambda m: f"[[ {IPA[m.group(1)]} ]]", text), path)
+    import wave
+    parts = [p for p in _re.split(r"(\{[^}]+\})", text) if p.strip(" ")]
+    chunks, sr = [], 22050
+    for k, p in enumerate(parts):
+        name = p.startswith("{")
+        if not name:
+            p = p.strip()
+            if not _re.search(r"[A-Za-z0-9]", p): continue  # bare punctuation after a name
+        tmp = f"{path}.part{k}.wav"
+        _piper(f"[[ {IPA[p[1:-1]]} ]]" if name else p, tmp, NAME_LS if name else 0.88)
+        with wave.open(tmp) as w: sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+        a = np.trim_zeros(np.where(np.abs(a) < 60, 0, a)) if name else a
+        if name: a = np.concatenate([np.zeros(int(sr * NAME_PAD), np.int16), a, np.zeros(int(sr * NAME_PAD), np.int16)])
+        chunks.append(a); os.remove(tmp)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.concatenate(chunks).tobytes())
 
 if "durs" in sys.argv:
     tot = 0
