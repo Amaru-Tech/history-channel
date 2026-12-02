@@ -38,27 +38,27 @@ SCENES = [
   ("First contact with the Maya. {Francisco Hernández de Córdoba}.", "First Contact With the Maya: Francisco Hernández de Córdoba"),
   ("In fifteen seventeen, a few Spanish ships sailed west from Cuba, and found a land of stone cities.", "In 1517, a few Spanish ships sailed west from Cuba, and found a land of stone cities.")]),
  ("WEST FROM CUBA", [
-  ("In February fifteen seventeen, about a hundred and ten men left Cuba under {Córdoba}.", "In February 1517, about 110 men left Cuba under Córdoba."),
+  ("In February fifteen seventeen, about a hundred and ten men left Cuba, under {Córdoba}.", "In February 1517, about 110 men left Cuba under Córdoba."),
   ("One of their pilots, {Antón de Alaminos}, had sailed with Columbus.", "One of their pilots, Antón de Alaminos, had sailed with Columbus."),
   ("Historians still debate whether they came to explore, or to capture slaves.", "Historians still debate whether they came to explore, or to capture slaves.")]),
  ("THE GREAT CAIRO", [
   ("In early March, they reached Cape {Catoche}, at the tip of the {Yucatán} Peninsula.", "In early March, they reached Cape Catoche, at the tip of the Yucatán Peninsula."),
   ("They saw a town with solid buildings, larger than anything in Cuba. They named it the Great Cairo.", "They saw a town with solid buildings, larger than anything in Cuba. They named it the Great Cairo.")]),
  ("WHAT IS THIS LAND?", [
-  ("A famous legend says the Maya answered: I don't understand you. And that became {Yucatán}.", "A famous legend says the Maya answered: \"I don't understand you.\" And that became Yucatán."),
-  ("Historians doubt it. {Bernal Díaz}, who sailed on this voyage, said it meant land of {yuca}.", "Historians doubt it. Bernal Díaz, who sailed on this voyage, said it meant \"land of yuca\".")]),
+  ("A famous legend says the Maya people answered: I don't understand you. And that became, {Yucatán}.", "A famous legend says the Maya people answered: \"I don't understand you.\" And that became Yucatán."),
+  ("Historians doubt it. {Bernal Díaz}, who sailed on this voyage, said it meant, land of {yuca}, or cassava.", "Historians doubt it. Bernal Díaz, who sailed on this voyage, said it meant \"land of yuca\" (cassava).")]),
  ("THE BATTLE", [
-  ("Weeks later, they landed at {Champotón} to fill their water casks.", "Weeks later, they landed at Champotón to fill their water casks."),
-  ("At dawn, Maya warriors attacked with arrows, stones and slings.", "At dawn, Maya warriors attacked with arrows, stones and slings."),
-  ("More than fifty Spaniards were killed, and {Córdoba} was gravely wounded.", "More than 50 Spaniards were killed, and Córdoba was gravely wounded.")]),
+  ("Weeks later, they landed at {Champotón}, to fill their water casks.", "Weeks later, they landed at Champotón to fill their water casks."),
+  ("At dawn, a large force of Maya warriors attacked, with arrows, stones and slings.", "At dawn, a large force of Maya warriors attacked with arrows, stones and slings."),
+  ("More than fifty Spaniards were killed, and {Córdoba}, was badly wounded.", "More than 50 Spaniards were killed, and Córdoba was badly wounded.")]),
  ("THE BAD FIGHT", [
   ("The survivors fled, and called it the Coast of the Bad Fight.", "The survivors fled, and called it the Coast of the Bad Fight."),
-  ("{Córdoba} made it back to Cuba, but died of his wounds soon after.", "Córdoba made it back to Cuba, but died of his wounds soon after.")]),
+  ("{Córdoba}, made it back to Cuba, but died of his wounds soon after.", "Córdoba made it back to Cuba, but died of his wounds soon after.")]),
  ("THE SECOND VOYAGE", [
   ("Still, his report of stone cities excited the governor of Cuba, {Diego Velázquez}.", "Still, his report of stone cities excited the governor of Cuba, Diego Velázquez."),
   ("In April fifteen eighteen, he sent his relative, {Juan de Grijalva}, with four ships.", "In April 1518, he sent his relative, Juan de Grijalva, with four ships.")]),
  ("GRIJALVA'S TEETH", [
-  ("{Grijalva} also fought the Maya. He was hit by three arrows and lost two teeth.", "Grijalva also fought the Maya. He was hit by three arrows and lost two teeth."),
+  ("{Grijalva}, also fought the Maya. He was hit by three arrows and lost two teeth.", "Grijalva also fought the Maya. He was hit by three arrows and lost two teeth."),
   ("Further west, at a river now named after him, the locals traded gold with the Spaniards.", "Further west, at a river now named after him, the locals traded gold with the Spaniards.")]),
  ("TWO WORLDS MEET", [
   ("In two voyages, Spain had found a mainland of cities, warriors and gold.", "In two voyages, Spain had found a mainland of cities, warriors and gold."),
@@ -67,34 +67,19 @@ SCENES = [
 
 # ---------------- narration: piper ryan-high (channel voice) with raw IPA for Spanish names ----------------
 import re as _re
-IPA = {"Francisco Hernández de Córdoba": "fɾansˈisko eɾnˈandes de kˈoɾdoba", "Córdoba": "kˈoɾdoba",
-       "Antón de Alaminos": "antˈon de alamˈinos", "Catoche": "katˈotʃe", "Bernal Díaz": "beɾnˈal dˈias",
-       "Champotón": "tʃampotˈon", "Diego Velázquez": "djˈeɡo belˈaskes", "Juan de Grijalva": "hwˈan de ɡɾihˈalba",
-       "Grijalva": "ɡɾihˈalba", "Yucatán": "jukatˈan", "yuca": "jˈuka"}
-# Jorge's review of ep 12: names must not be rushed, and must sound Spanish.
-# Each {Name} is synthesized on its own from Spanish IPA (pure vowels, tapped r, jota), slower (length 1.12),
-# with a short pause before and after it; the English text around it keeps the channel pace (0.88).
-NAME_LS, NAME_PAD = 1.12, 0.14
-def _piper(text, path, ls):
-    subprocess.run(["python3", "-m", "piper", "-m", VOICE, "-f", path, "--length_scale", str(ls), "--sentence_silence", "0.15"],
-                   input=text.encode(), check=True, capture_output=True)
+IPA = {"Francisco Hernández de Córdoba": "fɹɑnsˈiskoʊ ɛɹnˈɑːndɛs dɛ kˈɔːɹdoʊvɑ", "Córdoba": "kˈɔːɹdoʊvɑ",
+       "Antón de Alaminos": "ɐntˈoʊn dɛ ɐlɐmˈiːnoʊs", "Catoche": "kɑtˈoʊtʃeɪ", "Bernal Díaz": "bɛɹnˈɑːl dˈiːɑs",
+       "Champotón": "tʃˌæmpoʊtˈoʊn", "Diego Velázquez": "diˈeɪɡoʊ vɛlˈɑːskɛs", "Juan de Grijalva": "hwˈɑːn dɛ ɡɹɪhˈælvɑ",
+       "Grijalva": "ɡɹiːhˈɑlvə", "Yucatán": "jˌuːkɑtˈɑːn", "yuca": "jˈuːkɑː"}
+# Jorge's review of ep 12 (v2 and v3): names must be clear first, Spanish-flavored second, and never rushed.
+# Names stay inline in the sentence (synthesizing them apart garbled them), written with phonemes the English voice
+# was trained on, set off by commas for a pause, and the narration runs a little slower (0.92).
+# Every narrated line is checked with a speech-to-text pass (whisper small.en) before rendering.
+LS = 0.92
 def tts(text, path):
-    import wave
-    parts = [p for p in _re.split(r"(\{[^}]+\})", text) if p.strip(" ")]
-    chunks, sr = [], 22050
-    for k, p in enumerate(parts):
-        name = p.startswith("{")
-        if not name:
-            p = p.strip()
-            if not _re.search(r"[A-Za-z0-9]", p): continue  # bare punctuation after a name
-        tmp = f"{path}.part{k}.wav"
-        _piper(f"[[ {IPA[p[1:-1]]} ]]" if name else p, tmp, NAME_LS if name else 0.88)
-        with wave.open(tmp) as w: sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
-        a = np.trim_zeros(np.where(np.abs(a) < 60, 0, a)) if name else a
-        if name: a = np.concatenate([np.zeros(int(sr * NAME_PAD), np.int16), a, np.zeros(int(sr * NAME_PAD), np.int16)])
-        chunks.append(a); os.remove(tmp)
-    with wave.open(path, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.concatenate(chunks).tobytes())
+    t = _re.sub(r"\{([^}]+)\}", lambda m: f"[[ {IPA[m.group(1)]} ]]", text)
+    subprocess.run(["python3", "-m", "piper", "-m", VOICE, "-f", path, "--length_scale", str(LS), "--sentence_silence", "0.2"],
+                   input=t.encode(), check=True, capture_output=True)
 
 if "durs" in sys.argv:
     tot = 0
@@ -103,10 +88,21 @@ if "durs" in sys.argv:
             p = f"{OUT}/t{i}_{li}.wav"; tts(sp, p); dd = wavdur(p) + 0.3; tot += dd; print(i, li, round(dd, 1))
     print("TOTAL", round(tot + len(SCENES) * 0.25 + 2, 1)); sys.exit()
 
+SAFE = 44  # px on the 540 canvas (88 px in the final 1080 frame), from Jorge's review of ep 12
 _label_orig = label
 def label(d, text, cx, y, fg=WHITE, bg=K, font=F16):
-    w = d.textlength(text, font=font); cx = min(max(cx, w / 2 + 8), CW - w / 2 - 8)
+    w = d.textlength(text, font=font); cx = min(max(cx, w / 2 + SAFE), CW - w / 2 - SAFE)
     _label_orig(d, text, cx, y, fg, bg, font)
+_put_orig = put
+def put(c, key, x, feet=FEET, sc=1, flip=False, alpha=1.0, crop=None, k=None):
+    im = SP[key] if isinstance(key, str) else key
+    if im.size == (52, 84) and not crop:  # characters stay inside the safe area
+        x = min(max(x, SAFE - 6 * sc), CW - SAFE - (52 - 6) * sc)
+    return _put_orig(c, key, x, feet, sc, flip, alpha, crop, k)
+_bubble_orig = bubble
+def bubble(d, text, cx, y, font=None):
+    w = d.textlength(text, font=font or F16) + 16; cx = min(max(cx, w / 2 + SAFE), CW - w / 2 - SAFE)
+    return _bubble_orig(d, text, cx, y, font) if font else _bubble_orig(d, text, cx, y)
 
 # ---------------- extra sprites ----------------
 TEAL_C = (30, 110, 120); TEAL_CD = (18, 74, 84); PURP_C = (120, 50, 130); PURP_CD = (80, 30, 90)
@@ -209,7 +205,7 @@ ROUTE17b = [CATOCHE, (-88, 21.9), (-90.3, 21.6), (-90.9, 20.6), (-90.9, 19.9), C
 ROUTE17c = [CHAMPO, (-91.3, 20.4), (-90.6, 21.8), (-86.5, 22.6), CUBA_W]
 ROUTE18 = [SANANT, (-86.2, 21.0), (-86.25, 20.45), (-86.3, 21.9), (-90.3, 21.7), (-91.1, 20.2), (-91.4, 19.0), RIOGRI, (-94.5, 18.6), ULUA]
 def yuc_map(f, title, route=None, dots=(), labels=(), h=330, cozumel=True):
-    m = region_map(f, YUC_BOX, h=h, labels=(), route=route, title=title, dots=dots)
+    m = region_map(f, YUC_BOX, w=452, h=h, labels=(), route=route, title=title, dots=dots)
     d = ImageDraw.Draw(m); d.fontmode = "1"; w = m.width; lon0, lon1, lat0, lat1 = YUC_BOX
     P = lambda lon, lat: (6 + (lon - lon0) / (lon1 - lon0) * (w - 12), 6 + (lat1 - lat) / (lat1 - lat0) * (h - 12))
     if cozumel: x, y = P(-86.85, 20.45); d.ellipse((x - 3, y - 7, x + 4, y + 7), fill=(118, 150, 84), outline=(52, 74, 38))
@@ -256,7 +252,7 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
             label(d, "YUCATÁN, 1517", 270, 690, WHITE, K)
         else:  # hook: ships from Cuba to Yucatán
             c.alpha_composite(yuc_map(f, "WEST FROM CUBA", route=(ROUTE17, prog), dots=[HAV],
-                                      labels=[("CUBA", -80.6, 22.0, K, YEL), ("YUCATÁN", -89.2, 20.2, K, YEL), ("GULF OF MEXICO", -92, 23.6, WHITE, K)]), (25, 110))
+                                      labels=[("CUBA", -80.6, 22.0, K, YEL), ("YUCATÁN", -89.2, 20.2, K, YEL), ("GULF OF MEXICO", -92, 23.6, WHITE, K)]), (44, 110))
             waves(d, f, 600, (200, 230, 250)); gulls(d, f, 2, 470)
             for k in range(3): put(c, "ship", 40 + k * 150 + t * 5, 660 + bob(f, 3, 0.1, k))
             if prog > 0.5: label(d, "CITIES OF STONE", 270, 490, WHITE, RED_D, F16)
@@ -268,7 +264,7 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
             label(d, "CUBA, FEBRUARY 1517", 270, 250, K, YEL, F16); label(d, "~110 MEN", 360, 600, WHITE, K, F16)
         elif li == 1:
             clouds(d, f, 150, seed=5); gulls(d, f, 3, 300)
-            put(c, "ship", 250, 620 + bob(f, 3, 0.1)); put(c, "sailor", 20, FEET, sc=2); label(d, "ANTÓN DE ALAMINOS", 120, 545, GOLD)
+            put(c, "ship", 200, 620 + bob(f, 3, 0.1)); put(c, "sailor", 20, FEET, sc=2); label(d, "ANTÓN DE", 92, 509, GOLD); label(d, "ALAMINOS", 92, 545, GOLD)
             label(d, "PILOT", 270, 250, K, YEL, F16)
             if prog > 0.4: put(c, "col", 400, FEET, sc=2, flip=True); label(d, "COLUMBUS", 452, 545, GOLD); label(d, "SAILED WITH COLUMBUS", 270, 300, WHITE, RED_D, F16)
         else:
@@ -279,7 +275,7 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
     elif i == 2:
         if li == 0:
             c.alpha_composite(yuc_map(f, "MARCH 1517", route=(ROUTE17, 1.0), dots=[CATOCHE] if prog > 0.3 else [],
-                                      labels=[("CUBA", -80.6, 22.0, K, YEL), ("CAPE CATOCHE", -87.2, 24.0, K, YEL), ("YUCATÁN PENINSULA", -90.4, 18.0, WHITE, K)]), (25, 110))
+                                      labels=[("CUBA", -80.6, 22.0, K, YEL), ("CAPE CATOCHE", -87.2, 24.0, K, YEL), ("YUCATÁN PENINSULA", -90.4, 18.0, WHITE, K)]), (44, 110))
             waves(d, f, 600, (200, 230, 250)); gulls(d, f, 2, 480)
             put(c, "ship", 170 + t * 4, 660 + bob(f, 3, 0.1)); put(c, tint(SP["ship"], 0.85), 340 + t * 3, 690 + bob(f, 3, 0.1, 1))
             maya_canoe(c, d, 30, 720, f)
@@ -326,11 +322,11 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
             for k in range(3): put(c, [f"may{s}", f"mayb{s}", f"may{1 - s}"][k], 300 + k * 72, FEET - (k % 2) * 8, flip=True)
             for k in range(3): arrow_fly(d, f, k, 300, 600, 120, 640)
             label(d, "50+ SPANIARDS KILLED", 270, 250, WHITE, RED_D, F16)
-            if prog > 0.45: label(d, "GRAVELY WOUNDED", 270, 296, K, YEL, F16)
+            if prog > 0.45: label(d, "BADLY WOUNDED", 270, 296, K, YEL, F16)
     elif i == 5:
         if li == 0:
             c.alpha_composite(yuc_map(f, "THE BAD FIGHT", route=(ROUTE17c, prog), dots=[CHAMPO],
-                                      labels=[("CHAMPOTÓN", -93.6, 20.3, K, YEL), ("CUBA", -80.6, 22.0, K, YEL)]), (25, 110))
+                                      labels=[("CHAMPOTÓN", -93.6, 20.3, K, YEL), ("CUBA", -80.6, 22.0, K, YEL)]), (44, 110))
             waves(d, f, 600, (200, 230, 250))
             put(c, "ship", 260 + t * 6, 660 + bob(f, 3, 0.1))
             label(d, "COAST OF THE BAD FIGHT", 270, 490, WHITE, RED_D, F16)
@@ -342,16 +338,16 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
             if prog > 0.5: candle(d, 380, 640, f); label(d, "DIED OF HIS WOUNDS", 300, 340, WHITE, RED_D, F16)
     elif i == 6:
         if li == 0:
-            put(c, "vel", 20, FEET, sc=2); label(d, "DIEGO VELÁZQUEZ", 100, 545, GOLD)
+            put(c, "vel", 20, FEET, sc=2); label(d, "DIEGO", 96, 509, GOLD); label(d, "VELÁZQUEZ", 96, 545, GOLD)
             label(d, "GOVERNOR OF CUBA", 270, 250, K, YEL, F16)
-            put(c, "bernal", 380, FEET, flip=True); bubble(d, "STONE CITIES!", 400, 560)
+            put(c, "bernal", 380, FEET, flip=True); bubble(d, "STONE CITIES!", 400, 610)
             if prog > 0.4: R(d, (250, 330, 450, 480), (240, 230, 200)); d.rectangle((250, 330, 450, 480), outline=K, width=3); pyramid(d, 350, 470, 130, 3, temple=True)
         else:
             clouds(d, f, 140, seed=9); gulls(d, f, 2, 260)
             put(c, f"grij{s}", 20, FEET, sc=2); label(d, "JUAN DE", 72, 509, GOLD); label(d, "GRIJALVA", 72, 545, GOLD)
             put(c, "vel", 450, FEET, flip=True); label(d, "VELÁZQUEZ", 466, 655, WHITE, K)
             label(d, "APRIL 1518", 270, 250, K, YEL, F16)
-            for k in range(4): put(c, "ship" if k % 2 == 0 else tint(SP["ship"], 0.85), 170 + k * 80, 595 + (k % 2) * 20 + bob(f, 3, 0.1, k)) if prog > 0.35 or k == 0 else None
+            for k in range(4): put(c, "ship" if k % 2 == 0 else tint(SP["ship"], 0.85), 184 + k * 64, 595 + (k % 2) * 20 + bob(f, 3, 0.1, k)) if prog > 0.35 or k == 0 else None
             if prog > 0.35: label(d, "4 SHIPS", 330, 300, WHITE, RED_D, F16)
     elif i == 7:
         if li == 0:
@@ -364,7 +360,7 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
                 label(d, "2 TEETH LOST", 270, 296, K, YEL, F16); put(c, "tooth", 160 + (f % 12), 400); put(c, "tooth", 200, 420 + (f % 10))
         else:
             c.alpha_composite(yuc_map(f, "GRIJALVA, 1518", route=(ROUTE18, min(1, prog * 1.2)), dots=[RIOGRI],
-                                      labels=[("COZUMEL", -84.0, 20.3, WHITE, K), ("GRIJALVA RIVER", -93.6, 16.6, K, YEL), ("CUBA", -80.6, 22.0, K, YEL)]), (25, 110))
+                                      labels=[("COZUMEL", -84.0, 20.3, WHITE, K), ("GRIJALVA RIVER", -93.6, 16.6, K, YEL), ("CUBA", -80.6, 22.0, K, YEL)]), (44, 110))
             waves(d, f, 600, (200, 230, 250))
             maya_canoe(c, d, 20, 700, f); maya_canoe(c, d, 160, 730, f, 2)
             put(c, "ship", 370, 680 + bob(f, 3, 0.1))
@@ -374,7 +370,7 @@ def draw_scene(i, c, d, f, t, li, lt, ldur, sdur):
         if li == 0:
             gulls(d, f, 3, 450)
             c.alpha_composite(yuc_map(f, "A NEW MAINLAND", route=(ROUTE18, 1.0), dots=[CATOCHE, CHAMPO, RIOGRI],
-                                      labels=[("CUBA", -80.6, 22.0, K, YEL), ("MAYA LANDS", -89.2, 18.0, K, YEL)]), (25, 110))
+                                      labels=[("CUBA", -80.6, 22.0, K, YEL), ("MAYA LANDS", -89.2, 18.0, K, YEL)]), (44, 110))
             waves(d, f, 600, (200, 230, 250))
             put(c, "ship", 40 + t * 4, 660 + bob(f, 3, 0.1)); put(c, tint(SP["ship"], 0.85), 300 + t * 3, 690 + bob(f, 3, 0.1, 1))
             label(d, "CITIES, WARRIORS, GOLD", 270, 480, WHITE, K, F16)
