@@ -1,3 +1,8 @@
 engine/out*/
 engine/voice_en/
 engine/*.mp4
+engine/voice_en
+long/out*/
+long/*.jpg
+long/*.mp4
+long/__pycache__/
