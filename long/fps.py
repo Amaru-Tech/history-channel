@@ -169,7 +169,7 @@ def objective(d, text, fnt, done=False, t=0.0):
     w = d.textlength(lab, font=fnt); d.rectangle((4, 4, 12 + w, 18), fill=(0, 0, 0))
     d.text((8, 7), lab, font=fnt, fill=(120, 230, 120) if done else (240, 220, 120))
 
-def subtitle(d, text, fnt, lines_max=3):
+def subtitle(d, text, fnt, lines_max=5):
     import textwrap
     if not text: return
     ls = textwrap.wrap(text, 54)[-lines_max:]; lh = 11; y = HUDY - 6 - lh * len(ls)
@@ -251,3 +251,72 @@ def _ship_top(d, x, y, ang):
     d.polygon([(x + px * c - py * s, y + px * s + py * c) for px, py in hull], fill=(120, 80, 40), outline=(40, 24, 10))
     for sx in (-4, 5): d.line((x + sx * c - 8 * s, y + sx * s + 8 * c, x + sx * c + 8 * s, y + sx * s - 8 * c), fill=(240, 236, 220), width=3)
     d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=(200, 30, 40))
+
+# ---------------------------------------------------------------- extra environment helpers (episode builds)
+def floor_near(img, camz, zmax, **kw):
+    """floor only for rows closer than zmax (beach sand in front of the sea)."""
+    out = floor(img, camz, **kw); a = np.asarray(img).copy(); b = np.asarray(out)
+    rows = np.where(_Z[:, 0] <= zmax)[0] + HOR + 1
+    if len(rows): a[rows[0]:HUDY] = b[rows[0]:HUDY]
+    return Image.fromarray(a)
+
+def _img(w, h): return Image.new("RGBA", (w, h), (0, 0, 0, 0))
+def prop_palm():
+    im = _img(30, 64); d = ImageDraw.Draw(im)
+    for k in range(40): x = 14 + int(math.sin(k / 9) * 3); d.rectangle((x, 63 - k, x + 2, 63 - k), fill=(120, 84, 44))
+    for dx, dy in ((-14, 4), (14, 4), (-11, -3), (11, -3), (0, -6)):
+        d.line((15, 24, 15 + dx, 24 + dy), fill=(40, 120, 50), width=3)
+    return im
+def prop_hut():
+    im = _img(44, 36); d = ImageDraw.Draw(im)
+    d.rectangle((6, 16, 38, 35), fill=(170, 130, 80)); d.rectangle((18, 22, 26, 35), fill=(60, 40, 20))
+    d.polygon([(0, 18), (22, 0), (44, 18)], fill=(200, 170, 90)); d.line((0, 18, 44, 18), fill=(150, 120, 60))
+    return im
+def prop_house():
+    im = _img(48, 40); d = ImageDraw.Draw(im)
+    d.rectangle((2, 12, 46, 39), fill=(176, 168, 150)); d.polygon([(0, 14), (24, 0), (48, 14)], fill=(160, 60, 40))
+    d.rectangle((20, 24, 28, 39), fill=(80, 50, 30)); d.rectangle((8, 20, 14, 26), fill=(40, 40, 60)); d.rectangle((34, 20, 40, 26), fill=(40, 40, 60))
+    return im
+def prop_church():
+    im = _img(40, 60); d = ImageDraw.Draw(im)
+    d.rectangle((4, 24, 36, 59), fill=(230, 222, 200)); d.polygon([(2, 26), (20, 10), (38, 26)], fill=(170, 60, 40))
+    d.rectangle((18, 0, 21, 12), fill=(80, 60, 40)); d.rectangle((15, 3, 24, 5), fill=(80, 60, 40)); d.rectangle((16, 42, 24, 59), fill=(90, 60, 30))
+    return im
+def prop_palisade(burnt=False):
+    im = _img(64, 30); d = ImageDraw.Draw(im)
+    for k in range(0, 64, 6):
+        h = 30 if not burnt else (8 + (k * 7) % 14)
+        d.rectangle((k, 30 - h, k + 4, 29), fill=(120, 84, 44) if not burnt else (40, 34, 30)); d.polygon([(k, 30 - h), (k + 2, 26 - h), (k + 4, 30 - h)], fill=(120, 84, 44) if not burnt else (30, 26, 24))
+    return im
+def prop_tree():
+    im = _img(36, 56); d = ImageDraw.Draw(im)
+    d.rectangle((16, 30, 20, 55), fill=(100, 70, 40)); d.ellipse((2, 2, 34, 36), fill=(46, 110, 50)); d.ellipse((8, 6, 24, 20), fill=(70, 140, 70))
+    return im
+def prop_crate():
+    im = _img(20, 18); d = ImageDraw.Draw(im); d.rectangle((0, 0, 19, 17), fill=(150, 110, 60), outline=(80, 52, 26)); d.line((0, 0, 19, 17), fill=(80, 52, 26)); d.line((19, 0, 0, 17), fill=(80, 52, 26)); return im
+def prop_bed():
+    im = _img(56, 26); d = ImageDraw.Draw(im); d.rectangle((0, 8, 55, 25), fill=(110, 70, 40)); d.rectangle((2, 4, 53, 14), fill=(230, 226, 214)); d.rectangle((2, 2, 14, 10), fill=(250, 250, 250)); return im
+def prop_gallows():
+    im = _img(40, 60); d = ImageDraw.Draw(im); d.rectangle((4, 0, 8, 59), fill=(90, 60, 30)); d.rectangle((4, 0, 36, 4), fill=(90, 60, 30)); d.line((32, 4, 32, 18), fill=(200, 180, 120)); return im
+def prop_smoke(t):
+    im = _img(30, 60); d = ImageDraw.Draw(im)
+    for k in range(6):
+        y = 56 - ((t * 12 + k * 10) % 56); r = 4 + (56 - y) / 8; x = 15 + math.sin(t + k) * 4
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(90, 90, 90, 150))
+    return im
+
+def rain(d, t, n=120, seed=2):
+    r = random.Random(seed)
+    for k in range(n):
+        x = (r.randint(0, LW) + t * 60) % LW; y = (r.randint(0, HUDY) + t * 300 + k * 7) % HUDY
+        d.line((x, y, x - 3, y + 8), fill=(170, 190, 220))
+def level_card(d, n, name, fnt, a=1.0):
+    if a <= 0: return
+    tw = d.textlength(f"LEVEL {n}", font=fnt) * 3
+    big = fnt.font_variant(size=24); mid = fnt.font_variant(size=16)
+    d.rectangle((60, 70, 420, 150), fill=(0, 0, 0)); d.rectangle((60, 70, 420, 150), outline=(240, 220, 120), width=2)
+    d.text((240, 95), f"LEVEL {n}", font=big, fill=(240, 220, 120), anchor="mm"); d.text((240, 128), name, font=mid, fill=(255, 255, 255), anchor="mm")
+def big_card(d, top, bottom, fnt, col=(220, 40, 40)):
+    big = fnt.font_variant(size=32); mid = fnt.font_variant(size=8)
+    d.text((240, 92), top, font=big, fill=col, anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
+    if bottom: d.text((240, 126), bottom, font=mid, fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
