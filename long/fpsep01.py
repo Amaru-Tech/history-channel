@@ -167,7 +167,8 @@ STORY = [
    people=[("sailor", -0.85, 2.6, dict(say=[(0, "TURN BACK!", 0.4)])), ("esp0", 0.95, 2.9, {}), ("set1", -0.35, 3.6, {})],
    lines=[L("Weeks passed, and still no land. My crew wanted to turn back.", hp=62, mood="hurt"),
           L("So I kept two logbooks. In the one they saw, the distance was always shorter.", mood="ok"),
-          L("Then the sea gave us hope. A carved stick. A branch with berries. Birds flying southwest.", hp=75)]),
+          L("Then the sea gave us hope. A carved stick. A branch with berries. Birds flying southwest.", hp=75),
+          L("Each night, my men sang the Salve Regina on deck, and prayed for land.")]),
  dict(env="sea_night", level=1, year="1492", place="OCT 12", ships=[("s", -6, 16), ("s", 5, 13)], hand="scope", far=[island_grow],
    people=[("sailor", -0.85, 2.6, dict(say=[(1, "LAND! LAND!", 0.2)])), ("esp0", 0.95, 2.9, {})],
    lines=[L("October twelfth, two in the morning. A sailor on the Pinta, Rodrigo de Triana, shouted.", "October 12, two in the morning. A sailor on the Pinta, Rodrigo de Triana, shouted."),
@@ -185,7 +186,8 @@ STORY = [
  dict(env="map", level=1, year="1493", place="EUROPE", map=M(WORLD, None, [(0, 0)] * 3, labels=[("SPAIN", -4, 41, Y_), ("NEW LANDS", -75, 22, W_)], known=-200, extra=pope_line, title="DIPLOMACY"),
    lines=[L("Back in Europe, my news started a race. In fourteen ninety-three, the Pope drew a line down the ocean. West for Spain, east for Portugal.", "Back in Europe, my news started a race. In 1493, the Pope drew a line down the ocean: west for Spain, east for Portugal."),
           L("A year later, at Tordesillas, they moved the line west. That is why Brazil speaks Portuguese today."),
-          L("And the name of the land? In fifteen oh seven, a German mapmaker gave it to Amerigo Vespucci, not to me. America.", "And the name of the land? In 1507, a German mapmaker gave it to Amerigo Vespucci, not to me: America.")]),
+          L("And the name of the land? In fifteen oh seven, a German mapmaker gave it to Amerigo Vespucci, not to me. America.", "And the name of the land? In 1507, a German mapmaker gave it to Amerigo Vespucci, not to me: America."),
+          L("Level one complete. I had crossed the ocean and found new lands. But I had little gold, and no route to Asia.", mood="happy")]),
  # ============ LEVEL 2
  dict(env="map", level=2, levelname="LA NAVIDAD", year="1492", place="CARIBBEAN", map=M((-86, -64, 15, 27), [(-74.6, 23.9), (-75.7, 21.2), (-74.2, 20.25), (-72.4, 19.95)], [(0, 0.5), (0.5, 1.0)], land=CARIB, units=2,
         labels=[("BAHAMAS", -76, 25.8, W_), ("CUBA", -79, 22.2, W_), ("HISPANIOLA", -71, 20.6, W_)], dots=[(-72.2, 19.75)]),
@@ -198,6 +200,7 @@ STORY = [
    lines=[L("Christmas Eve, fourteen ninety-two. I was exhausted, and went to sleep.", "Christmas Eve, 1492. I was exhausted, and went to sleep.", mood="ok"),
           L("The helmsman broke the rules. He handed the tiller to a ship's boy, and went to sleep too."),
           L("Just before midnight, the current pushed the Santa Maria onto a reef. The hull cracked open.", "Just before midnight, the current pushed the Santa María onto a reef. The hull cracked open.", hp=48, mood="hurt"),
+          L("I decided it was God's will. The wreck had shown me where to build."),
           L("The Santa Maria was my largest ship. By morning, she was gone.", "The Santa María was my largest ship. By morning, she was gone.")]),
  dict(env="beach", level=2, year="1492", place="DEC 25", sky="dusk", fc=SAND, seaback=True, zsea=6, hand="none",
    props=[("palm", -2.6, 5, 3.2, False), ("palm", 2.4, 6.5, 3.4, True), ("crate", -0.6, 3.2, 0.6, False), ("crate", -0.2, 3.6, 0.6, False), ("crate", 0.3, 3.1, 0.6, False)],
@@ -220,7 +223,8 @@ STORY = [
    people=[("ferd", -0.45, 8.0, dict(h=1.8)), ("isa", 0.35, 8.0, {}), ("tai0", -1.1, 6.0, dict(from_=0)), ("tai1", 1.1, 6.3, dict(flip=True))],
    lines=[L("In Barcelona, the king and queen received me with full honors. I showed them parrots, gold, and several Tyeeno people I had brought across the ocean.", "In Barcelona, the king and queen received me with full honors. I showed them parrots, gold, and several Taíno people I had brought across the ocean.", gold=40),
           L("They let me sit in their presence, an honor kept for the greatest nobles of Spain."),
-          L("They confirmed my titles, and ordered a second voyage at once. This time, a much bigger one.", obj="RETURN WITH AN ARMY", done=False, hp=100)]),
+          L("They confirmed my titles, and ordered a second voyage at once. This time, a much bigger one.", obj="RETURN WITH AN ARMY", done=False, hp=100),
+          L("Level two complete. I was a hero, admiral and viceroy, the most famous sailor in Europe. And thirty-nine of my men were waiting for me. Or so I thought.", "Level two complete. I was a hero, admiral and viceroy, the most famous sailor in Europe. And 39 of my men were waiting for me. Or so I thought.", mood="happy")]),
  # ============ LEVEL 3
  dict(env="map", level=3, levelname="THE ARMY", year="1493", place="CADIZ", map=M((-84, 8, 8, 46), [CADIZ, (-17.3, 28.1), (-35, 20), (-61.4, 15.4)], [(0, 0.35), (0.35, 0.7), (0.7, 1.0)], known=-200, units=7, unit="17 SHIPS", dots=[CADIZ],
         labels=[("CADIZ", -1, 34, W_), ("LA GOMERA", -15, 25, W_), ("DOMINICA", -55, 12.5, W_)]),
@@ -241,12 +245,14 @@ STORY = [
    people=[("friar", -0.8, 4.4, dict(name="FRIAR", name_line=1)), ("esp0", 0.5, 4.2, {}), ("set2", 1.2, 5.0, {})],
    lines=[L("I needed a new base, so I founded a town on the north coast. La Isabela, named after the queen.", obj="BUILD A COLONY", hp=55, mood="ok"),
           L("On January sixth, fourteen ninety-four, our priests said Mass there.", "On January 6, 1494, our priests said Mass there."),
+          L("We built houses of stone, a church, and a storehouse. It was the first planned European town in the Americas."),
           L("But my men had come for gold, not to farm. Food ran out, and fever spread.", hp=38, mood="hurt"),
           L("Later that year, I fell ill myself, and spent months in bed.")]),
  dict(env="jungle", level=3, year="1494", place="CIBAO", sky="day", fc=GRASS, walk=0.35, walkmax=4.0, hand="none", tile=0.8, fog=(160, 200, 160), fogd=16,
    props=[("tree", -2.2, 4, 2.6, False), ("tree", 2.4, 5, 2.8, True), ("tree", -2.8, 8, 3.0, False), ("tree", 2.6, 9, 2.8, False), ("tree", -1.8, 12, 3.0, True), ("tree", 2.0, 13, 3.0, False), ("wall", 0, 11, 1.2, False)],
    people=[("esp0", -0.6, 5.8, {}), ("esp1", 0.5, 6.2, {}), ("tai0", 1.6, 9.0, dict(flip=True, from_=1)), ("tai1", 2.0, 9.6, dict(flip=True, from_=1))],
    lines=[L("In March, I marched inland to the Seebao valley, where the gold was, and built a fort, Santo Tomas.", "In March, I marched inland to the Cibao valley, where the gold was, and built a fort, Santo Tomás.", obj="FIND THE GOLD", mood="ok", hp=55),
+          L("The gold we found was little. Mostly dust, washed out of the rivers."),
           L("Soon every Tyeeno adult in the region was forced to bring us gold, every three months. Those who could not were punished.", "Soon every Taíno adult in the region was forced to bring us gold, every three months. Those who could not were punished.", gold=70),
           L("In fourteen ninety-five, Tyeeno chiefs rose against us. We crushed them with horses and dogs.", "In 1495, Taíno chiefs rose against us. We crushed them with horses and dogs.", hp=60)]),
  dict(env="sea", level=3, year="1494", place="CUBA", ships=[("s", 6, 14)], hand="scroll", far=[island_far(260)],
@@ -261,7 +267,8 @@ STORY = [
    lines=[L("In fourteen ninety-five, hurricanes struck La Isabela, and sank ships in the harbor.", "In 1495, hurricanes struck La Isabela, and sank ships in the harbor.", hp=35, mood="hurt"),
           L("A few years later, the town was abandoned. My brother Bartholomew founded a new capital in the south: Santo Domingo."),
           L("Meanwhile, angry settlers sailed back to Spain, and complained about me and my brothers.", mood="angry"),
-          L("But the pigs we brought ran wild and multiplied across the islands. They stayed long after we left.", done=False, obj="")]),
+          L("But the pigs we brought ran wild and multiplied across the islands. They stayed long after we left.", done=False, obj=""),
+          L("Level three complete. I had built a colony, but it was failing. Hungry settlers, angry chiefs, and too little gold.", mood="hurt")]),
  # ============ LEVEL 4
  dict(env="dock", level=4, levelname="THE SWAP", year="1493", place="SEVILLE", sky="day", fc=WOOD, seaback=True, zsea=5, hand="none",
    props=[("crate", -1.4, 3.0, 0.6, False), ("crate", -1.0, 3.4, 0.6, False), ("crate", 1.2, 3.2, 0.6, False), ("c_potato", -1.2, 3.0, 0.5, False), ("c_maize", 1.2, 3.2, 0.7, False), ("c_tomato", -0.95, 3.4, 0.45, False)],
@@ -290,11 +297,13 @@ STORY = [
    props=[("horse", -1.8, 6, 1.4, False), ("horse", 1.5, 7, 1.4, True), ("horse", -0.4, 10, 1.4, False), ("horse", 2.4, 12, 1.4, True)],
    people=[("nrider", 0.6, 5.0, dict(h=2.0, name="COMANCHE RIDER", name_line=1, from_=1))],
    lines=[L("Our horses escaped and ran wild. Over two centuries, huge herds spread north, onto the Great Plains.", mood="ok"),
-          L("Peoples like the Comanche became master riders. The horse changed how they hunted, traded and fought.")]),
+          L("Peoples like the Comanche became master riders. The horse changed how they hunted, traded and fought."),
+          L("Within a few generations, whole nations were living on horseback.")]),
  dict(env="map", level=4, year="1650", place="AMERICAS", map=M(WORLD, None, [(0, 0)] * 2, known=-200, extra=deadly, labels=[("SMALLPOX", -78, 30, (255, 120, 120)), ("MEASLES", -62, 5, (255, 120, 120)), ("INFLUENZA", -88, 15, (255, 120, 120)), ("TYPHUS", -55, -15, (255, 120, 120))], title="OUTBREAK"),
    lines=[L("But the deadliest cargo was invisible. Smallpox, measles, influenza and typhus.", mood="hurt", hp=40),
           L("The peoples of the Americas had no immunity. Historians estimate that by sixteen fifty, about ninety percent of them had died.", "The peoples of the Americas had no immunity. Historians estimate that by 1650, about 90% of them had died."),
-          L("The exchange reshaped what the whole planet eats. Pizza with tomato. Irish potatoes. Indian curry with chili. All began in fourteen ninety-two.", "The exchange reshaped what the whole planet eats. Pizza with tomato. Irish potatoes. Indian curry with chili. All began in 1492.")]),
+          L("The exchange reshaped what the whole planet eats. Pizza with tomato. Irish potatoes. Indian curry with chili. All began in fourteen ninety-two.", "The exchange reshaped what the whole planet eats. Pizza with tomato. Irish potatoes. Indian curry with chili. All began in 1492."),
+          L("Level four complete. This was the real result of my voyages. Not a route to Asia, but a world that would never be the same again.")]),
  # ============ LEVEL 5
  dict(env="map", level=5, levelname="IN CHAINS", year="1498", place="PARIA", map=M((-84, -50, 4, 26), [(-61.5, 14.5), (-61.8, 10.2), (-63.5, 10.6), (-66.5, 13.5), (-69.9, 18.4)], [(0, 0.35), (0.35, 0.45), (0.45, 0.6)], land=CARIB, known=-200,
         labels=[("TRINIDAD", -61, 9.0, W_), ("ORINOCO", -62, 7.5, B_), ("HISPANIOLA", -71, 20.4, W_), ("SOUTH AMERICA", -66, 6, Y_)], dots=[(-61.8, 10.2)], title="THIRD VOYAGE"),
@@ -330,6 +339,7 @@ STORY = [
    people=[("set1", -0.6, 3.6, dict(from_=2, name="MUTINEERS", name_line=2)), ("set2", 0.3, 3.9, dict(from_=2)), ("dES", 1.1, 3.4, dict(name="DIEGO MENDEZ", name_line=1, from_=1))],
    lines=[L("In fifteen oh three, my last ships could not float any longer. I ran them aground on Jamaica.", "In 1503, my last ships could not float any longer. I ran them aground on Jamaica.", hp=30, mood="hurt", obj="SURVIVE"),
           L("Two of my men, Diego Mendez and Bartolome Fieschi, crossed the open sea by canoe, to find help.", "Two of my men, Diego Méndez and Bartolomeo Fieschi, crossed the open sea by canoe, to find help."),
+          L("They paddled for days across open water. Some of the Tyeeno rowers died of thirst.", "They paddled for days across open water. Some of the Taíno rowers died of thirst."),
           L("Half my crew mutinied. My brother Bartholomew defeated them on the beach.", mood="angry")]),
  dict(env="beach", level=5, year="1504", place="FEB 29", sky="night", fc=SAND, seaback=True, zsea=5, hand="book", far=[moon_eclipse],
    props=[("ship", -1.8, 6.0, 2.0, False), ("palm", -3.0, 5, 3.2, False), ("palm", 3.2, 6, 3.4, True)],
@@ -338,6 +348,7 @@ STORY = [
           L("But I had an almanac. It predicted a lunar eclipse on February twenty-ninth, fifteen oh four.", "But I had an almanac. It predicted a lunar eclipse on February 29, 1504."),
           L("I told the chiefs that God was angry, and would hide the moon."),
           L("When the moon turned red and dark, the food came back.", hp=55, mood="happy", obj="SURVIVE", done=True),
+          L("I also used the eclipse to calculate where we were. My numbers were wrong again."),
           L("Rescue came in June fifteen oh four, a year after the shipwreck.", "Rescue came in June 1504, a year after the shipwreck.")]),
  dict(env="room", level=5, year="1506", place="VALLADOLID", sky="indoor", wallc=(50, 40, 40), fc=STONE, backwall=5.5, wallc2=(70, 56, 52), hand="chains", gameover=2,
    props=[("bed", 0.4, 3.6, 0.9, False)],
@@ -345,7 +356,8 @@ STORY = [
    lines=[L("Back in Spain, Queen Isabella died in November fifteen oh four. I had lost my last protector.", "Back in Spain, Queen Isabella died in November 1504. I had lost my last protector.", hp=15, mood="hurt", obj=""),
           L("I died in Valladolid in fifteen oh six. I never got my power back.", "I died in Valladolid in 1506. I never got my power back.", hp=0, mood="hurt", obj=""),
           L("And I was still sure I had reached Asia."),
-          L("For years after, my son Diego fought in the courts to win back my titles.")]),
+          L("For years after, my son Diego fought in the courts to win back my titles."),
+          L("My other son, Fernando, built a library of fifteen thousand books in Seville. Some of my own books are still there, with my notes in the margins.")]),
  dict(env="map", level=5, year="1506-1898", place="AFTERLIFE", continue_=True, map=M(WORLD, [(-4.7, 41.6), (-6.0, 37.4), (-69.9, 18.5), (-82.4, 23.1), (-6.0, 37.4)], [(0, 0.5), (0.5, 1.0)], known=-200, units=1, unit="MY BONES",
         labels=[("SEVILLE", -6, 45, W_), ("SANTO DOMINGO", -62, 13, W_), ("HAVANA", -84, 28, W_)], title="CONTINUE?"),
    lines=[L("Even after death, I kept sailing. My bones went to Seville, then Santo Domingo, then Havana, and back to Seville."),
@@ -376,6 +388,7 @@ def draw_frame(S, li, lt, ld, t, p, st):
     if S.get("card") == "end": fps.big_card(d, "THE END", "THANKS FOR PLAYING", F8, (240, 220, 120))
     if S.get("levelname") and li == 0 and lt < 3.0: fps.level_card(d, S["level"], S["levelname"], F8)
     if S.get("gameover") is not None and li == S["gameover"]: fps.big_card(d, "GAME OVER", "", F8)
+    if S["lines"][li][0].startswith("Level ") and " complete" in S["lines"][li][0]: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
     if S.get("continue_"):
         n = max(0, 9 - int(t)); d.text((240, 40), f"CONTINUE? {n}", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
     fps.subtitle(d, S["lines"][li][1], F8)
