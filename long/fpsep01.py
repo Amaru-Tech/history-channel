@@ -219,7 +219,7 @@ STORY = [
    lines=[L("I found the Pinta again in January. On the way home, a storm split us apart.", hp=50, mood="hurt"),
    L("Another storm drove me into Lisbon. The king of Portugal, who had once rejected me, now received me."),
           L("Both ships reached Palos on the same day. March fifteenth, fourteen ninety-three.", "Both ships reached Palos on the same day: March 15, 1493.", done=True, hp=80, mood="happy")]),
- dict(env="court", level=2, year="1493", place="BARCELONA", walk=0.25, walkmax=4.5, sky="indoor", fc=RED, backwall=10.5, pillars=True, hand="gold",
+ dict(env="court", level=2, year="1493", place="BARCELONA", walk=0.2, walkmax=2.2, sky="indoor", fc=RED, backwall=10.5, pillars=True, hand="gold",
    people=[("ferd", -0.45, 8.0, dict(h=1.8)), ("isa", 0.35, 8.0, {}), ("tai0", -1.1, 6.0, dict(from_=0)), ("tai1", 1.1, 6.3, dict(flip=True))],
    lines=[L("In Barcelona, the king and queen received me with full honors. I showed them parrots, gold, and several Tyeeno people I had brought across the ocean.", "In Barcelona, the king and queen received me with full honors. I showed them parrots, gold, and several Taíno people I had brought across the ocean.", gold=40),
           L("They let me sit in their presence, an honor kept for the greatest nobles of Spain."),
@@ -248,7 +248,7 @@ STORY = [
           L("We built houses of stone, a church, and a storehouse. It was the first planned European town in the Americas."),
           L("But my men had come for gold, not to farm. Food ran out, and fever spread.", hp=38, mood="hurt"),
           L("Later that year, I fell ill myself, and spent months in bed.")]),
- dict(env="jungle", level=3, year="1494", place="CIBAO", sky="day", fc=GRASS, walk=0.35, walkmax=4.0, hand="none", tile=0.8, fog=(160, 200, 160), fogd=16,
+ dict(env="jungle", level=3, year="1494", place="CIBAO", sky="day", fc=GRASS, walk=0.25, walkmax=2.5, hand="none", tile=0.8, fog=(160, 200, 160), fogd=16,
    props=[("tree", -2.2, 4, 2.6, False), ("tree", 2.4, 5, 2.8, True), ("tree", -2.8, 8, 3.0, False), ("tree", 2.6, 9, 2.8, False), ("tree", -1.8, 12, 3.0, True), ("tree", 2.0, 13, 3.0, False), ("wall", 0, 11, 1.2, False)],
    people=[("esp0", -0.6, 5.8, {}), ("esp1", 0.5, 6.2, {}), ("tai0", 1.6, 9.0, dict(flip=True, from_=1)), ("tai1", 2.0, 9.6, dict(flip=True, from_=1))],
    lines=[L("In March, I marched inland to the Seebao valley, where the gold was, and built a fort, Santo Tomas.", "In March, I marched inland to the Cibao valley, where the gold was, and built a fort, Santo Tomás.", obj="FIND THE GOLD", mood="ok", hp=55),
@@ -390,7 +390,7 @@ def draw_frame(S, li, lt, ld, t, p, st):
     if S.get("gameover") is not None and li == S["gameover"]: fps.big_card(d, "GAME OVER", "", F8)
     if S["lines"][li][0].startswith("Level ") and " complete" in S["lines"][li][0]: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
     if S.get("continue_"):
-        n = max(0, 9 - int(t)); d.text((240, 40), f"CONTINUE? {n}", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
+        n = max(0, 9 - int(t)); d.text((10, 30), f"CONTINUE? {n}", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="lm", stroke_width=1, stroke_fill=(0, 0, 0))
     fps.subtitle(d, S["lines"][li][1], F8)
     fps.hud(img, st, F8, F8, FACE)
     return img
