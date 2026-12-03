@@ -1,0 +1,181 @@
+"""First-person 'retro shooter' renderer for long-form episodes (no weapons: Columbus's hands hold a logbook, a telescope...).
+Everything is drawn on a 480x270 canvas and scaled x4 (nearest) to 1920x1080, Doom-style HUD at the bottom.
+"""
+import math, random
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+LW, LH = 480, 270          # low-res canvas
+SC = 4                     # output scale
+HOR = 118                  # horizon line
+HUDY = 228                 # HUD top
+FOC = 240                  # focal length (px)
+CAMH = 0.55                # camera height above the floor (world units)
+
+def font(sz, path): return ImageFont.truetype(path, sz)
+
+# ---------------------------------------------------------------- floors and water (numpy)
+_ys = np.arange(HOR + 1, HUDY)[:, None].astype(np.float32)
+_xs = np.arange(LW)[None, :].astype(np.float32)
+_Z = CAMH * FOC / (_ys - HOR)                    # depth per row
+def floor(img, camz, camx=0.0, c1=(150, 110, 70), c2=(128, 92, 58), tile=0.5, fog=(40, 30, 30), fogd=9.0, ytop=HOR + 1):
+    u = (_xs - LW / 2) * _Z / FOC + camx; v = _Z + camz
+    chk = ((np.floor(u / tile) + np.floor(v / tile)) % 2).astype(np.float32)[..., None]
+    col = np.array(c1, np.float32) * (1 - chk) + np.array(c2, np.float32) * chk
+    f = np.clip(_Z / fogd, 0, 1)[..., None]
+    col = col * (1 - f) + np.array(fog, np.float32) * f
+    arr = np.asarray(img).copy(); y0 = max(ytop, HOR + 1)
+    arr[y0:HUDY, :, :3] = col[y0 - HOR - 1:].astype(np.uint8)
+    return Image.fromarray(arr)
+
+_rng = np.random.default_rng(3); _noise = _rng.random((256, 256)).astype(np.float32)
+def water(img, t, camz, deep=(30, 70, 130), light=(70, 120, 180), foam=(200, 225, 240), fog=(150, 190, 225), storm=0.0):
+    u = ((_xs - LW / 2) * _Z / FOC * 6 + t * 0.6) % 256; v = ((_Z + camz) * 6 + np.sin(_xs * 0.05 + t) * 0.3) % 256
+    n = _noise[v.astype(int) % 256, u.astype(int) % 256]
+    band = (np.sin((_Z + camz) * 9 + t * 2 + n * 3) > 0.6).astype(np.float32)
+    col = np.array(deep, np.float32)[None, None] * (1 - n[..., None] * 0.4) + np.array(light, np.float32) * (n[..., None] * 0.4)
+    col = col * (1 - band[..., None] * 0.35) + np.array(light, np.float32) * band[..., None] * 0.35
+    sp = (n > 0.985 - storm * 0.05)[..., None].astype(np.float32); col = col * (1 - sp) + np.array(foam, np.float32) * sp
+    f = np.clip(_Z / 14, 0, 1)[..., None] ** 0.7; col = col * (1 - f) + np.array(fog, np.float32) * f
+    arr = np.asarray(img).copy(); arr[HOR + 1:HUDY, :, :3] = col.astype(np.uint8); return Image.fromarray(arr)
+
+def sky(d, top=(70, 120, 200), bot=(170, 205, 235), y1=HOR + 1):
+    for y in range(0, y1):
+        k = y / max(1, y1 - 1); d.line((0, y, LW, y), fill=tuple(int(top[i] + (bot[i] - top[i]) * k) for i in range(3)))
+def clouds(d, t, n=5, seed=1, col=(240, 245, 250), y0=12, y1=70):
+    r = random.Random(seed)
+    for k in range(n):
+        x = (r.randint(0, LW) + t * r.uniform(2, 6)) % (LW + 80) - 40; y = r.randint(y0, y1); w = r.randint(24, 48)
+        d.rectangle((x, y, x + w, y + 6), fill=col); d.rectangle((x + 6, y - 4, x + w - 8, y), fill=col)
+def stars(d, seed=5, n=60):
+    r = random.Random(seed)
+    for k in range(n): x, y = r.randint(0, LW), r.randint(0, HOR - 10); d.point((x, y), fill=(230, 230, 250))
+
+# ---------------------------------------------------------------- billboards
+def billboard(img, sprite, wx, wz, camx=0.0, camz=0.0, height=1.7, flip=False, ground=0.0):
+    z = wz - camz
+    if z <= 0.25: return None
+    hpx = height * FOC / z; s = hpx / sprite.height
+    w, h = max(1, int(sprite.width * s)), max(1, int(hpx))
+    sp = sprite.transpose(Image.FLIP_LEFT_RIGHT) if flip else sprite
+    sp = sp.resize((w, h), Image.NEAREST)
+    sx = LW / 2 + (wx - camx) * FOC / z; feet = HOR + (CAMH - ground) * FOC / z
+    x, y = int(sx - w / 2), int(feet - h)
+    if feet < 0 or x > LW or x + w < 0: return None
+    # fog
+    if z > 6:
+        a = min(0.6, (z - 6) / 12); fog = Image.new("RGBA", sp.size, (60, 50, 50, 0)); sp = sp.copy(); arr = np.asarray(sp).astype(np.float32)
+        arr[..., :3] = arr[..., :3] * (1 - a) + np.array([150, 170, 190]) * a; sp = Image.fromarray(arr.astype(np.uint8))
+    img.alpha_composite(sp, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
+    return (x, y, w, h)
+
+def pillar(d, wx, wz, camx, camz, col=(200, 180, 140), dark=(150, 130, 100), width=0.35, height=3.2):
+    z = wz - camz
+    if z <= 0.3: return
+    sx = LW / 2 + (wx - camx) * FOC / z; w = width * FOC / z; feet = HOR + CAMH * FOC / z; top = feet - height * FOC / z
+    d.rectangle((sx - w / 2, top, sx + w / 2, feet), fill=col); d.rectangle((sx + w / 4, top, sx + w / 2, feet), fill=dark)
+    d.rectangle((sx - w * 0.7, top, sx + w * 0.7, top + w * 0.3), fill=dark)
+
+def wallstrip(d, z, camz, col=(120, 30, 40), height=3.4):
+    zz = z - camz
+    if zz <= 0.3: return
+    feet = HOR + CAMH * FOC / zz; top = feet - height * FOC / zz; d.rectangle((0, top, LW, feet), fill=col)
+
+def island(d, x, w, h, t=0, palms=2):
+    d.polygon([(x - w, HOR + 1), (x - w * 0.6, HOR - h * 0.6), (x, HOR - h), (x + w * 0.5, HOR - h * 0.7), (x + w, HOR + 1)], fill=(70, 120, 60))
+    d.line((x - w, HOR, x + w, HOR), fill=(230, 220, 160), width=1)
+    for k in range(palms):
+        px = x - w * 0.3 + k * w * 0.5; py = HOR - h * 0.8
+        d.line((px, py, px + 2, py - h * 0.6), fill=(110, 80, 40), width=1)
+        for dx, dy in ((-4, 1), (4, 1), (-3, -2), (3, -2)): d.line((px + 2, py - h * 0.6, px + 2 + dx, py - h * 0.6 + dy), fill=(40, 120, 40))
+
+# ---------------------------------------------------------------- foreground: ship bow, hands
+def deck(d, t, bob=0.0, wood=(120, 80, 45), dark=(80, 52, 30), rail=(95, 62, 36)):
+    y0 = HUDY; by = HOR + 28 + bob
+    d.polygon([(-60, y0), (540, y0), (256, by), (224, by)], fill=wood)
+    for k in range(1, 12):
+        x0 = -60 + k * 50; d.line((x0, y0, 224 + k * 32 / 12, by), fill=dark)
+    d.polygon([(-60, y0), (224, by), (218, by - 4), (-60, HUDY - 30)], fill=rail)
+    d.polygon([(540, y0), (256, by), (262, by - 4), (540, HUDY - 30)], fill=rail)
+    d.line((-60, HUDY - 30, 218, by - 4), fill=dark, width=2); d.line((540, HUDY - 30, 262, by - 4), fill=dark, width=2)
+    # bowsprit and foremast
+    d.line((240, by, 240, by - 26), fill=dark, width=3)
+    d.rectangle((236, 0, 244, by - 26), fill=(110, 75, 40))
+    d.polygon([(176, 8 + bob), (304, 8 + bob), (298, 70 + bob), (182, 70 + bob)], fill=(236, 228, 205), outline=(150, 140, 120))
+    d.rectangle((228, 22 + bob, 252, 56 + bob), fill=(200, 30, 40)); d.rectangle((210, 34 + bob, 270, 44 + bob), fill=(200, 30, 40))
+
+SKIN = (222, 176, 136); SKIN_D = (184, 136, 100); SLEEVE = (40, 48, 110); SLEEVE_D = (28, 32, 78); CUFF = (230, 220, 200)
+def hand(d, x, y, flip=False, item=None, t=0.0):
+    s = -1 if flip else 1
+    # sleeve coming from bottom edge
+    d.polygon([(x - 26 * s, HUDY), (x + 22 * s, HUDY), (x + 18 * s, y + 18), (x - 14 * s, y + 22)], fill=SLEEVE)
+    d.polygon([(x + 6 * s, HUDY), (x + 22 * s, HUDY), (x + 18 * s, y + 18), (x + 8 * s, y + 20)], fill=SLEEVE_D)
+    d.rectangle((min(x - 14 * s, x + 18 * s), y + 14, max(x - 14 * s, x + 18 * s), y + 20), fill=CUFF)
+    d.rectangle((min(x - 12 * s, x + 14 * s), y - 4, max(x - 12 * s, x + 14 * s), y + 14), fill=SKIN)
+    for k in range(4): d.rectangle((min(x - 12 * s + k * 7 * s, x - 7 * s + k * 7 * s), y - 10, max(x - 12 * s + k * 7 * s, x - 7 * s + k * 7 * s), y - 2), fill=SKIN)
+    d.line((x - 12 * s, y + 14, x + 14 * s, y + 14), fill=SKIN_D)
+    if item == "book":
+        bx = x - 40 if not flip else x - 20
+        d.rectangle((bx, y - 42, bx + 60, y - 6), fill=(110, 60, 30), outline=(60, 30, 10)); d.rectangle((bx + 4, y - 40, bx + 56, y - 8), fill=(236, 226, 196))
+        d.line((bx + 30, y - 40, bx + 30, y - 8), fill=(150, 130, 100))
+        for k in range(5): d.line((bx + 8, y - 34 + k * 5, bx + 26, y - 34 + k * 5), fill=(120, 110, 90)); d.line((bx + 34, y - 34 + k * 5, bx + 52, y - 34 + k * 5), fill=(120, 110, 90))
+    elif item == "scope":
+        d.polygon([(x - 6, y - 4), (x + 6, y - 4), (x + 3, y - 60), (x - 3, y - 60)], fill=(170, 130, 50), outline=(90, 60, 20))
+        d.rectangle((x - 5, y - 30, x + 5, y - 26), fill=(110, 70, 30))
+    elif item == "scroll":
+        d.rectangle((x - 30, y - 38, x + 30, y - 6), fill=(236, 220, 170), outline=(120, 90, 40)); d.rectangle((x - 34, y - 40, x - 28, y - 4), fill=(200, 170, 110))
+        for k in range(4): d.line((x - 22, y - 30 + k * 6, x + 22, y - 30 + k * 6), fill=(120, 100, 70))
+        d.ellipse((x + 10, y - 16, x + 22, y - 6), fill=(180, 30, 30))
+    elif item == "gold":
+        for k in range(4): d.rectangle((x - 14 + k * 7, y - 12 - (k % 2) * 3, x - 8 + k * 7, y - 6 - (k % 2) * 3), fill=(240, 196, 40), outline=(150, 110, 10))
+    elif item == "chains":
+        for k in range(6): d.ellipse((x - 30 + k * 10, y + 2 + (k % 2) * 3, x - 18 + k * 10, y + 10 + (k % 2) * 3), outline=(170, 175, 185), width=2)
+
+# ---------------------------------------------------------------- HUD
+def hud(img, st, fnt, fnt_big, face):
+    d = ImageDraw.Draw(img); d.fontmode = "1"
+    d.rectangle((0, HUDY, LW, LH), fill=(70, 64, 60))
+    for y in range(HUDY, LH, 4):
+        for x in range((y // 4) % 2 * 4, LW, 8): d.point((x, y), fill=(84, 78, 72))
+    d.line((0, HUDY, LW, HUDY), fill=(160, 150, 140)); d.line((0, HUDY + 1, LW, HUDY + 1), fill=(30, 26, 24))
+    for x0, x1 in ((4, 160), (198, 282), (320, 476)): d.rectangle((x0, HUDY + 5, x1, LH - 5), fill=(44, 40, 38), outline=(110, 102, 96))
+    # health
+    hp = max(0, min(100, st["hp"]))
+    d.text((10, HUDY + 9), "HEALTH", font=fnt, fill=(200, 190, 170))
+    d.text((120, HUDY + 9), f"{int(round(hp))}%", font=fnt, fill=(230, 60, 50), anchor="ra" if False else None)
+    d.rectangle((10, HUDY + 24, 154, HUDY + 34), fill=(30, 10, 10), outline=(0, 0, 0))
+    col = (220, 40, 40) if hp > 35 else ((240, 120, 30) if (st["t"] * 4) % 2 < 1 else (140, 20, 20))
+    d.rectangle((11, HUDY + 25, 11 + int(142 * hp / 100), HUDY + 33), fill=col)
+    # face (Doom style), reacts to state
+    fx, fy = 240 - face.width // 2, HUDY + 4
+    img.alpha_composite(face, (fx, fy)); dd = d; m = st.get("mood", "ok"); ex, ey, my = fx + face.width // 2, fy + 21, fy + 27
+    if m == "hurt":
+        dd.rectangle((ex - 3, my, ex + 3, my + 1), fill=(120, 20, 20)); dd.rectangle((ex - 7, ey - 4, ex - 5, ey - 4), fill=(40, 20, 20)); dd.rectangle((ex + 5, ey - 4, ex + 7, ey - 4), fill=(40, 20, 20))
+        if (st["t"] * 3) % 2 < 1: dd.point((ex + 8, ey + 6), fill=(200, 30, 30))
+    elif m == "happy":
+        dd.line((ex - 4, my, ex + 4, my), fill=(110, 40, 30)); dd.point((ex - 5, my - 1), fill=(110, 40, 30)); dd.point((ex + 5, my - 1), fill=(110, 40, 30))
+    elif m == "angry":
+        dd.line((ex - 8, ey - 5, ex - 3, ey - 3), fill=(30, 20, 20)); dd.line((ex + 3, ey - 3, ex + 8, ey - 5), fill=(30, 20, 20))
+    # gold and year
+    d.text((328, HUDY + 9), "GOLD", font=fnt, fill=(200, 190, 170))
+    for k in range(3): d.ellipse((328 + k * 3, HUDY + 22 - k * 2, 340 + k * 3, HUDY + 32 - k * 2), fill=(240, 196, 40), outline=(140, 100, 10))
+    d.text((352, HUDY + 22), str(int(st["gold"])), font=fnt, fill=(240, 200, 60))
+    d.text((470, HUDY + 9), st.get("year", ""), font=fnt, fill=(170, 200, 230), anchor="ra")
+    d.text((470, HUDY + 22), st.get("place", ""), font=fnt, fill=(170, 200, 230), anchor="ra")
+
+def objective(d, text, fnt, done=False, t=0.0):
+    if not text: return
+    lab = ("OBJECTIVE COMPLETE: " if done else "OBJECTIVE: ") + text
+    w = d.textlength(lab, font=fnt); d.rectangle((4, 4, 12 + w, 18), fill=(0, 0, 0))
+    d.text((8, 7), lab, font=fnt, fill=(120, 230, 120) if done else (240, 220, 120))
+
+def subtitle(d, text, fnt, lines_max=3):
+    import textwrap
+    if not text: return
+    ls = textwrap.wrap(text, 54)[-lines_max:]; lh = 11; y = HUDY - 6 - lh * len(ls)
+    for k, ln in enumerate(ls):
+        w = d.textlength(ln, font=fnt); x = LW / 2 - w / 2
+        d.rectangle((x - 3, y + k * lh - 2, x + w + 2, y + k * lh + 9), fill=(0, 0, 0))
+        d.text((x, y + k * lh), ln, font=fnt, fill=(255, 255, 255))
+
+def scale_out(img): return img.convert("RGB").resize((LW * SC, LH * SC), Image.NEAREST)
