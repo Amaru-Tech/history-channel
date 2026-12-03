@@ -51,12 +51,25 @@ def sea(img, st, li, lt, ld, t, p, night=False):
 
 def sea_night(*a): sea(*a, night=True)
 
+LAND = [X["AMER"], X["EURAF"], X["GB"], X["IE"], X["CUBA"], X["HISP"]]
+def route(img, st, li, lt, ld, t, p):
+    path = [X["PALOS"], X["CANARY"], (-40, 26), (-74.5, 24.1)]
+    prog = 0.12 + 0.18 * p if li == 0 else 0.3 + 0.62 * p
+    fps.moba(img, t, (-84, 8, 8, 46), LAND, path=path, prog=prog, known_lon=-19, units=3, dots=[X["PALOS"], X["CANARY"]], fnt=F8, unit_name="COLUMBUS",
+             labels=[("PALOS", -1, 36.5, (255, 255, 255)), ("CANARY ISLANDS", -15.5, 24.5, (255, 255, 255)), ("SPAIN", -2, 40.5, (240, 220, 120)), ("AFRICA", 0, 22, (240, 220, 120)),
+                     ("UNKNOWN", -48, 36, (150, 150, 150)), ("ASIA?", -74, 30, (150, 150, 150)), ("TRADE WINDS >>>", -36, 18, (200, 230, 255))[0:1] and ("<<< TRADE WINDS", -36, 18, (200, 230, 255))],
+             title="TACTICAL MAP")
+
 STORY = [
   dict(draw=court, year="1492", place="CASTILE", lines=[
     ("My name is Christopher Columbus. For years, kings laughed at my plan.", dict(hp=100, gold=0, obj="WIN A ROYAL SPONSOR", mood="angry")),
     ("Sail west, I told them, and you will reach Asia.", dict()),
     ("In April, fourteen ninety-two, Queen Isabella finally said yes.", dict(done=True, mood="happy"))],
     caps=["My name is Christopher Columbus. For years, kings laughed at my plan.", "Sail west, I told them, and you will reach Asia.", "In April 1492, Queen Isabella finally said yes."]),
+  dict(draw=route, year="1492", place="MAP", lines=[
+    ("Here was my plan. First south, to the Canary Islands.", dict(obj="REACH THE INDIES", done=False, mood="ok")),
+    ("Then west, riding the trade winds, into waters no map had ever shown.", dict())],
+    caps=["Here was my plan. First south, to the Canary Islands.", "Then west, riding the trade winds, into waters no map had ever shown."]),
   dict(draw=sea, year="1492", place="ATLANTIC", lines=[
     ("August third. We left Palos with three small ships and about ninety men.", dict(obj="REACH THE INDIES", done=False, mood="ok")),
     ("Weeks passed, and still no land. My crew wanted to turn back.", dict(hp=62, mood="hurt")),

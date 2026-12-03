@@ -179,3 +179,75 @@ def subtitle(d, text, fnt, lines_max=3):
         d.text((x, y + k * lh), ln, font=fnt, fill=(255, 255, 255))
 
 def scale_out(img): return img.convert("RGB").resize((LW * SC, LH * SC), Image.NEAREST)
+
+# ---------------------------------------------------------------- top-down MOBA view (context maps)
+def moba(img, t, box, land, path=None, prog=0.0, labels=(), known_lon=None, lakes=(), units=3, dots=(), title=None, fnt=None, unit_name=""):
+    """box=(lon0, lon1, lat0, lat1); land=list of polygons [(lon,lat),...]; path=[(lon,lat)...] traveled up to prog (0..1)."""
+    lon0, lon1, lat0, lat1 = box; W, H = LW, HUDY
+    P = lambda lon, lat: ((lon - lon0) / (lon1 - lon0) * W, (lat1 - lat) / (lat1 - lat0) * H)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    n = _noise[(yy.astype(int) * 3 + int(t * 2)) % 256, (xx.astype(int) * 2 + int(t * 6)) % 256]
+    sea = np.zeros((H, W, 3), np.float32) + np.array([30, 74, 132], np.float32)
+    rip = ((np.sin(xx * 0.35 + yy * 0.12 + t * 2.0) + n * 1.2) > 1.6).astype(np.float32)[..., None]
+    sea = sea * (1 - rip * 0.4) + np.array([90, 140, 196], np.float32) * rip * 0.4
+    base = Image.fromarray(sea.astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(base)
+    for poly in land:
+        pts = [P(*q[:2]) for q in poly]
+        d.polygon(pts, fill=(96, 136, 72)); d.line(pts + [pts[0]], fill=(214, 200, 150), width=2)
+    for poly in lakes: d.polygon([P(*q) for q in poly], fill=(30, 74, 132))
+    arr = np.asarray(base).astype(np.float32)
+    landmask = (np.abs(arr[..., 1] - 136) < 2)[..., None]
+    tex = (n > 0.82)[..., None] & landmask
+    arr[..., :3] = np.where(tex, arr[..., :3] * 0.72, arr[..., :3])
+    trees = (n > 0.965)[..., None] & landmask; arr[..., :3] = np.where(trees, np.array([40, 84, 40], np.float32), arr[..., :3])
+    # fog of war: revealed = known world (east of known_lon) + a radius around the traveled path
+    if known_lon is not None:
+        lon = lon0 + xx / W * (lon1 - lon0); rev = (lon >= known_lon).astype(np.float32)
+        if path:
+            seg = _path_points(path, prog, 60)
+            for (lx, ly) in seg:
+                px, py = P(lx, ly); rev = np.maximum(rev, np.clip(1.6 - np.hypot(xx - px, yy - py) / 34, 0, 1))
+        rev = np.clip(rev, 0, 1)[..., None]
+        fogc = arr[..., :3].mean(axis=2, keepdims=True) * 0.25 + 8
+        arr[..., :3] = arr[..., :3] * rev + fogc * (1 - rev)
+    m = Image.fromarray(arr.astype(np.uint8)); d = ImageDraw.Draw(m); d.fontmode = "1"
+    for lon, lat in dots:
+        x, y = P(lon, lat); d.rectangle((x - 2, y - 2, x + 2, y + 2), fill=(240, 220, 120), outline=(0, 0, 0))
+    if path:
+        full = [P(*q) for q in path]
+        for i in range(len(full) - 1):   # planned route: green dashes
+            (x0, y0), (x1, y1) = full[i], full[i + 1]; L = max(1, math.hypot(x1 - x0, y1 - y0))
+            for s in range(0, int(L), 6):
+                a = s / L; d.point((x0 + (x1 - x0) * a, y0 + (y1 - y0) * a), fill=(120, 240, 120))
+        gx, gy = full[-1]; k = int(t * 4) % 2
+        d.polygon([(gx - 4, gy - 8 - k), (gx + 4, gy - 8 - k), (gx, gy - 3 - k)], fill=(120, 240, 120))
+        hx, hy, ang = _path_head(path, prog, P)
+        for u in range(units):
+            ox, oy = -math.cos(ang) * u * 18 + (u % 2) * 8, -math.sin(ang) * u * 18 - (u % 2) * 12
+            if u == 0: d.ellipse((hx - 17, hy - 11, hx + 17, hy + 11), outline=(80, 240, 80))
+            _ship_top(d, hx + ox, hy + oy, ang)
+        d.rectangle((hx - 14, hy - 22, hx + 14, hy - 19), fill=(0, 0, 0)); d.rectangle((hx - 13, hy - 21, hx + 13, hy - 20), fill=(60, 220, 60))
+        if unit_name and fnt: d.text((hx, hy - 30), unit_name, font=fnt, fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
+    if fnt:
+        for txt, lon, lat, colr in labels:
+            x, y = P(lon, lat); d.text((x, y), txt, font=fnt, fill=colr, anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
+        if title:
+            w = d.textlength(title, font=fnt); d.rectangle((LW - w - 12, 4, LW - 4, 18), fill=(0, 0, 0)); d.text((LW - w - 8, 7), title, font=fnt, fill=(240, 220, 120))
+    img.paste(m, (0, 0))
+
+def _path_points(path, prog, n):
+    pts = []; L = [math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]) for i in range(len(path) - 1)]; tot = sum(L) or 1
+    for k in range(n + 1):
+        s = prog * tot * k / n; i = 0
+        while i < len(L) - 1 and s > L[i]: s -= L[i]; i += 1
+        a = min(1, s / (L[i] or 1)); pts.append((path[i][0] + (path[i + 1][0] - path[i][0]) * a, path[i][1] + (path[i + 1][1] - path[i][1]) * a))
+    return pts
+def _path_head(path, prog, P):
+    a, b = _path_points(path, max(0.0, prog - 0.01), 1)[-1], _path_points(path, max(0.01, prog), 1)[-1]
+    (x0, y0), (x1, y1) = P(*a), P(*b); return x1, y1, math.atan2(y1 - y0, x1 - x0) if (x1, y1) != (x0, y0) else math.pi
+def _ship_top(d, x, y, ang):
+    c, s = math.cos(ang), math.sin(ang)
+    hull = [(13, 0), (6, 6), (-11, 6), (-13, 0), (-11, -6), (6, -6)]
+    d.polygon([(x + px * c - py * s, y + px * s + py * c) for px, py in hull], fill=(120, 80, 40), outline=(40, 24, 10))
+    for sx in (-4, 5): d.line((x + sx * c - 8 * s, y + sx * s + 8 * c, x + sx * c + 8 * s, y + sx * s - 8 * c), fill=(240, 236, 220), width=3)
+    d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=(200, 30, 40))
