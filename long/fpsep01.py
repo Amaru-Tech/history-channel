@@ -373,11 +373,12 @@ for S in STORY:
     for pp in S.get("people", []):
         if len(pp) > 3 and "from_" in pp[3]: pp[3]["from"] = pp[3].pop("from_")
 # ---- dramatic narration (ElevenLabs): replace spoken text and captions, keep HUD events with their line
-from drama01 import SCRIPT, REORDER
+from drama01 import SCRIPT, REORDER, soften, fx
 for _si, _S in enumerate(STORY):
     _old = [_S["lines"][k] for k in REORDER.get(_si, range(len(_S["lines"])))]
     _new = SCRIPT[_si]; assert len(_new) == len(_old), (_si, len(_new), len(_old))
-    _S["lines"] = [(sp, cap, ev) for (sp, cap), (_, _, ev) in zip(_new, _old)]
+    _S["lines"] = [(soften(sp), cap, ev) for (sp, cap), (_, _, ev) in zip(_new, _old)]
+    _S["fx"] = [fx(sp) for sp, _ in _new]
 LEVELS = {1: "THE VOYAGE", 2: "LA NAVIDAD", 3: "THE ARMY", 4: "THE SWAP", 5: "IN CHAINS"}
 
 # ---------------------------------------------------------------- frame
@@ -402,10 +403,10 @@ def draw_frame(S, li, lt, ld, t, p, st):
     img = Image.new("RGBA", (LW, LH), (0, 0, 0, 255))
     if S["env"] == "map": d, bob = mapscene(img, S, t, li, p)
     else: d, bob = env(img, S, t, li, p)
-    sp = S["lines"][li][0]
-    if "[whispers]" in sp:  # darken the world on whispered lines
+    sp = S["lines"][li][0]; FX = S["fx"][li]
+    if FX["whisper"]:  # darken the world on whispered lines
         img = Image.blend(img, Image.new("RGBA", img.size, (0, 0, 8, 255)), 0.38)
-    if "[shouting" in sp or "[panicked]" in sp:  # camera shake, strongest at the start of the line
+    if FX["shout"]:  # camera shake, strongest at the start of the line
         a = 4.0 * max(0.0, 1.0 - lt / 2.5)
         if a > 0.3:
             rnd = random.Random(int(t * 30)); dx, dy = rnd.uniform(-a, a), rnd.uniform(-a, a)
@@ -420,7 +421,7 @@ def draw_frame(S, li, lt, ld, t, p, st):
     if S.get("card") == "end": fps.big_card(d, "THE END", "THANKS FOR PLAYING", F8, (240, 220, 120))
     if S.get("levelname") and li == 0 and lt < 3.0: fps.level_card(d, S["level"], S["levelname"], F8)
     if S.get("gameover") is not None and li == S["gameover"]: fps.big_card(d, "GAME OVER", "", F8)
-    if "] Level " in sp and " complete" in sp and lt < 3.2: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
+    if "Level " in sp[:40] and " complete" in sp[:60] and lt < 3.2: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
     if S.get("continue_"):
         n = max(0, 9 - int(t)); d.text((10, 30), f"CONTINUE? {n}", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="lm", stroke_width=1, stroke_fill=(0, 0, 0))
     if not (S.get("card") == "title" and li == 3 and p > 0.42): fps.subtitle(d, sub_chunk(S["lines"][li][1], p), F8)
@@ -520,7 +521,7 @@ if __name__ == "__main__":
                 if "hp" in ev and ev["hp"] < st["hp"]: ev_list.append((t0 + 0.1, "hurt"))
                 if "hp" in ev and ev["hp"] > st["hp"]: ev_list.append((t0 + 0.1, "heal"))
                 if "gold" in ev and ev["gold"] > st["gold"]: ev_list.append((t0 + 0.35, "coin"))
-                if "] Level " in sp and " complete" in sp: ev_list.append((t0, "level"))
+                if "Level " in sp[:40] and " complete" in sp[:60]: ev_list.append((t0, "level"))
                 if S.get("gameover") is not None and li == S["gameover"]: ev_list.append((t0 + 0.2, "gameover"))
                 st.update(ev); t0 += durs[si][li]
         sfx8.build(ev_list, total, f"{OUT}/sfx.wav")

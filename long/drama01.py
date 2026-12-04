@@ -216,3 +216,28 @@ SCRIPT = {
  ("[warmly] If you enjoyed this story, subscribe. [pause] More history is coming... told like a video game.", "If you enjoyed this story, subscribe. More history is coming, told like a video game."),
 ],
 }
+
+# ---- Lorenzo voice (Dec 4): soft tags only, so the voice keeps its natural timbre.
+SOFT = {
+    "pause": "pause", "warmly": "warmly", "amused": "amused", "chuckles": "chuckles", "sighs": "sighs", "quietly": "quietly",
+    "thoughtful": "thoughtful", "proudly": "proudly", "determined": "determined", "sadly": "sadly", "curious": "curious", "softly": "softly", "wry": "wry",
+    "slowly": "thoughtful", "scoffs": "chuckles", "intense": "determined", "bitterly": "wry", "dramatically": "thoughtful", "game announcer": "proudly",
+    "frustrated": "wry", "confident": "proudly", "whispers": "softly", "rising excitement": "proudly", "excited": "proudly", "tense": "quietly",
+    "conspiratorial": "softly", "hopeful": "warmly", "sly": "amused", "in awe": "warmly", "solemn": "thoughtful", "stubborn": "wry", "coldly": "quietly",
+    "urgent": "determined", "restless": "curious", "angry": "wry", "calmer": "warmly", "tired": "sighs", "grateful": "warmly", "practical": "thoughtful",
+    "firmly": "determined", "ironic": "wry", "relieved": "warmly", "triumphant": "proudly", "ominous": "quietly", "commanding": "determined",
+    "shocked": "sadly", "voice breaking": "sadly", "grim": "sadly", "suspicious": "curious", "reverent": "warmly", "weakly": "quietly", "eager": "curious",
+    "disappointed": "sighs", "stern": "determined", "menacing": "wry", "dryly": "wry", "defeated": "sighs", "uneasy": "quietly", "reflective": "thoughtful",
+    "playful": "amused", "lively": "warmly", "surprised": "amused", "pleased": "amused", "emphatic": "determined", "somber": "sadly", "heavy": "sadly",
+    "in wonder": "warmly", "admiring": "warmly", "amazed": "warmly", "mystical": "thoughtful", "outraged": "wry", "defiant": "determined",
+    "desperate": "quietly", "panicked": None, "shouting": None, "shouting over wind": None, "normal": None, "fast": None,
+}
+import re as _re
+def soften(sp):
+    out = _re.sub(r"\[([^\]]+)\]", lambda m: f"[{SOFT[m.group(1)]}]" if SOFT.get(m.group(1)) else "", sp)
+    out = _re.sub(r"\[(\w+)\]\s*\[\1\]", r"[\1]", out)  # no doubled tags
+    return _re.sub(r"\s+", " ", out).strip()
+
+def fx(sp):
+    """Screen effects keep following the original dramatic intent."""
+    return dict(whisper="[whispers]" in sp, shout=any(t in sp for t in ("[shouting", "[panicked]")))

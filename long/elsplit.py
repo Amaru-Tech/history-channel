@@ -17,7 +17,7 @@ def dur(f):
 def clean(s):
     return re.sub(r"\[[^\]]*\]", "", s).strip()
 
-OVR = {32: [(7.56, 9.32), (14.92, 16.31), (19.25, 20.57), (25.31, 26.3)]}
+OVR = {32: [(7.76, 9.1), (14.2, 15.35), (18.44, 19.67), (24.5, 25.5)]}
 only = [int(a) for a in sys.argv[1:]]
 report = {}
 for si in sorted(SCRIPT):

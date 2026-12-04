@@ -1,0 +1,175 @@
+## 0 map GENOA  say/from: [] gameover=None shake=None
+0: My name is Christopher Columbus. You may think you know my story.
+1: I was born in Genoa, the son of a wool weaver. I went to sea as a boy.
+2: I crossed an ocean, found a world, governed it, and came home in chains.
+3: This time, you will see it through my eyes. Five levels. One life.
+## 1 court CASTILE  say/from: [('isa', [(4, 'YES.', 0.6)], None, None)] gameover=None shake=None
+0: For years, kings laughed at my plan. Sail west, I said, and you will reach Asia.
+1: I waited six years at the Spanish court, following the queen from city to city.
+2: My plan rested on old books, on Marco Polo, and on a mistake about the size of the Earth.
+3: My math was simple. Japan was about 4,000 km away.
+4: My math was wrong. The real distance was closer to 20,000 km, with a whole continent in between.
+5: Portugal said no. Spain's experts said no. Then, in January 1492, Spain took Granada, and the queen finally had time for me.
+6: In April, at Santa Fe, she signed: Admiral of the Ocean Sea, viceroy of any land I found, and a tenth of all its riches.
+## 2 map PALOS  say/from: [] gameover=None shake=None
+0: August 3. We left Palos with three ships and about ninety men. First south, to the Canary Islands.
+1: Two brothers from Palos, the Pinzóns, captained the Pinta and the Niña. I commanded the Santa María.
+2: In the Canaries we repaired the Pinta's rudder, and loaded water, wood and food.
+3: On September 6 we turned west, riding the trade winds, into waters no map had ever shown.
+## 3 sea ATLANTIC  say/from: [('sailor', [(0, 'TURN BACK!', 0.4)], None, None)] gameover=None shake=None
+0: Weeks passed, and still no land. My crew wanted to turn back.
+1: So I kept two logbooks. In the one they saw, the distance was always shorter.
+2: Then the sea gave us hope. A carved stick. A branch with berries. Birds flying southwest.
+3: Each night, my men sang the Salve Regina on deck, and prayed for land.
+## 4 sea_night OCT 12  say/from: [('sailor', [(1, 'LAND! LAND!', 0.2)], None, None)] gameover=None shake=None
+0: October 12, two in the morning. A sailor on the Pinta, Rodrigo de Triana, shouted.
+1: Land! Land!
+2: The crown had promised a lifetime pension to the first man who saw land. I said I had seen a light the night before, and kept it myself.
+## 5 beach GUANAHANI  say/from: [('tai0', [(2, 'GOLD?', 0.3)], None, None)] gameover=None shake=None
+0: The island was called Guanahani. I named it San Salvador, and claimed it for Castile.
+1: I planted the royal banner, and the fleet's notary wrote down my claim.
+2: Its people were the Taíno. They came to trade parrots, cotton thread and spears.
+3: Then I noticed small pieces of gold in their noses. From that moment, I had one question: where does the gold come from?
+4: I was sure this was Asia. So I called them Indians. I never admitted otherwise.
+5: When I sailed on, I took several Taíno with me as guides, by force.
+## 6 map EUROPE  say/from: [] gameover=None shake=None
+0: Back in Europe, my news started a race. In 1493, the Pope drew a line down the ocean: west for Spain, east for Portugal.
+1: A year later, at Tordesillas, they moved the line west. That is why Brazil speaks Portuguese today.
+2: And the name of the land? In 1507, a German mapmaker gave it to Amerigo Vespucci, not to me: America.
+3: Level one complete. I had crossed the ocean and found new lands. But I had little gold, and no route to Asia.
+## 7 map CARIBBEAN  say/from: [] gameover=None shake=None
+0: I sailed on from island to island, looking for gold.
+1: On Cuba, I sent two men inland to find the Great Khan. They found villages, hammocks, and men smoking rolled leaves. Tobacco.
+2: The Pinta was gone. Its captain, Martín Alonso Pinzón, had sailed off on his own, looking for gold too.
+3: Then I reached a large island I named Hispaniola.
+## 8 sea_night DEC 24  say/from: [('sailor', None, None, 1)] gameover=None shake=[2]
+0: Christmas Eve, 1492. I was exhausted, and went to sleep.
+1: The helmsman broke the rules. He handed the tiller to a ship's boy, and went to sleep too.
+2: Just before midnight, the current pushed the Santa María onto a reef. The hull cracked open.
+3: I decided it was God's will. The wreck had shown me where to build.
+4: The Santa María was my largest ship. By morning, she was gone.
+## 9 beach DEC 25  say/from: [] gameover=None shake=None
+0: A Taíno chief, Guacanagarí, sent his people in canoes to save our cargo. They worked all night. Nothing went missing.
+1: They traded gold for small brass bells. I was sure a gold mine was close.
+## 10 town LA NAVIDAD  say/from: [] gameover=None shake=None
+0: The little Niña could not carry everyone home. So I built a fort from the timbers of my wrecked ship.
+1: I called it La Navidad: Christmas. The first European settlement in the Americas since the Vikings.
+2: I left them food for a year, seeds, and the ship's boat. Their commander was Diego de Arana, a cousin of the mother of my son Fernando.
+3: Thirty-nine men stayed behind, with orders to find the gold mine.
+## 11 map ATLANTIC  say/from: [] gameover=None shake=None
+0: I found the Pinta again in January. On the way home, a storm split us apart.
+1: Another storm drove me into Lisbon. The king of Portugal, who had once rejected me, now received me.
+2: Both ships reached Palos on the same day: March 15, 1493.
+## 12 court BARCELONA  say/from: [('tai0', None, 0, None)] gameover=None shake=None
+0: In Barcelona, the king and queen received me with full honors. I showed them parrots, gold, and several Taíno people I had brought across the ocean.
+1: They let me sit in their presence, an honor kept for the greatest nobles of Spain.
+2: They confirmed my titles, and ordered a second voyage at once. This time, a much bigger one.
+3: Level two complete. I was a hero, admiral and viceroy, the most famous sailor in Europe. And 39 of my men were waiting for me. Or so I thought.
+## 13 map CADIZ  say/from: [] gameover=None shake=None
+0: September 1493. I left Cádiz with seventeen ships and about 1,200 men.
+1: We carried horses, cattle, pigs, wheat and sugarcane. A floating farm.
+2: In just 21 days we crossed the ocean. We reached an island on November 3. It was a Sunday, Domingo in Spanish, so I named it Dominica.
+3: Then we sailed north through new islands: Guadeloupe, Montserrat, Antigua, Puerto Rico.
+## 14 ruins LA NAVIDAD  say/from: [('guaca', [(2, 'I WAS WOUNDED!', 0.3)], 2, 2)] gameover=None shake=None
+0: November. I fired a cannon to greet my fort. No answer.
+1: La Navidad was ashes. All thirty-nine men were dead.
+2: Near the fort, we found the bodies of eleven men, buried under the grass.
+3: Guacanagarí blamed a rival chief, Caonabo. He showed me a bandaged leg. My doctor found no wound.
+4: The Taíno said my men had brought it on themselves. They stole gold and took women from the villages.
+## 15 town LA ISABELA  say/from: [('friar', None, None, 1)] gameover=None shake=None
+0: I needed a new base, so I founded a town on the north coast. La Isabela, named after the queen.
+1: On January 6, 1494, our priests said Mass there.
+2: We built houses of stone, a church, and a storehouse. It was the first planned European town in the Americas.
+3: But my men had come for gold, not to farm. Food ran out, and fever spread.
+4: Later that year, I fell ill myself, and spent months in bed.
+## 16 jungle CIBAO  say/from: [('tai0', None, 1, None), ('tai1', None, 1, None)] gameover=None shake=None
+0: In March, I marched inland to the Cibao valley, where the gold was, and built a fort, Santo Tomás.
+1: The gold we found was little. Mostly dust, washed out of the rivers.
+2: Soon every Taíno adult in the region was forced to bring us gold, every three months. Those who could not were punished.
+3: In 1495, Taíno chiefs rose against us. We crushed them with horses and dogs.
+## 17 sea CUBA  say/from: [('sailor', [(1, "IT'S AN ISLAND...", 0.6)], None, None)] gameover=None shake=None
+0: Then I explored the coast of Cuba. I was sure it was the mainland of Asia.
+1: We sailed along its southern coast for weeks, among hundreds of small islands.
+2: I made my crew swear an oath before a notary. Anyone who later said Cuba was an island would be fined, and could have his tongue cut out.
+3: In 1508, a captain sailed all the way around it. Cuba was an island.
+## 18 town LA ISABELA  say/from: [] gameover=None shake=[0]
+0: In 1495, hurricanes struck La Isabela, and sank ships in the harbor.
+1: A few years later, the town was abandoned. My brother Bartholomew founded a new capital in the south: Santo Domingo.
+2: Meanwhile, angry settlers sailed back to Spain, and complained about me and my brothers.
+3: But the pigs we brought ran wild and multiplied across the islands. They stayed long after we left.
+4: Level three complete. I had built a colony, but it was failing. Hungry settlers, angry chiefs, and too little gold.
+## 19 dock SEVILLE  say/from: [] gameover=None shake=None
+0: I did not know it then. But my ships had started the greatest exchange of living things in history.
+1: Before 1492, Italy had no tomatoes. Ireland had no potatoes. And the Americas had no horses.
+2: In 1972, the historian Alfred Crosby gave it a name: the Columbian Exchange.
+3: Plants, animals and germs crossed the Atlantic, in both directions.
+## 20 map ATLANTIC  say/from: [] gameover=None shake=None
+0: From the Americas went maize, potatoes, beans, tomatoes, peanuts, tobacco and cacao.
+1: From Europe came wheat, olives, grapevines, sugarcane, horses, cattle and pigs.
+2: In the 1500s, the Portuguese carried the chili pepper all the way to India.
+3: Later, sugar, coffee, bananas and oranges became giant crops in the Americas.
+## 21 market EUROPE  say/from: [('isa', None, None, 0), ('ferd', None, 2, 2)] gameover=None shake=None
+0: The Aztecs drank cacao bitter and cold. In Spain, people added sugar and drank it hot. Chocolate became the fashion at court.
+1: Cassava crossed to Africa on Portuguese ships. Today, hundreds of millions of people eat it every day.
+2: The potato changed Europe most. At first people distrusted it. Then kings like Frederick the Great ordered farmers to plant it, and it helped end centuries of famine.
+## 22 field CARIBBEAN  say/from: [] gameover=None shake=None
+0: Sugarcane, which I brought in 1493, grew better here than anywhere in Europe.
+1: Plantations spread, and they needed workers. As the native population collapsed, planters turned to Africa. Millions of enslaved Africans were forced across the Atlantic.
+## 23 plains PLAINS  say/from: [('nrider', None, 1, 1)] gameover=None shake=None
+0: Our horses escaped and ran wild. Over two centuries, huge herds spread north, onto the Great Plains.
+1: Peoples like the Comanche became master riders. The horse changed how they hunted, traded and fought.
+2: Within a few generations, whole nations were living on horseback.
+## 24 map AMERICAS  say/from: [] gameover=None shake=None
+0: But the deadliest cargo was invisible. Smallpox, measles, influenza and typhus.
+1: The peoples of the Americas had no immunity. Historians estimate that by 1650, about 90% of them had died.
+2: The exchange reshaped what the whole planet eats. Pizza with tomato. Irish potatoes. Indian curry with chili. All began in 1492.
+3: Level four complete. This was the real result of my voyages. Not a route to Asia, but a world that would never be the same again.
+## 25 map PARIA  say/from: [] gameover=None shake=None
+0: In 1498 I sailed a third time, farther south, and reached the coast of South America.
+1: I named the first island Trinidad, for its three hills.
+2: Near the Orinoco river, the sea was full of fresh water. Only a huge land could pour out that much.
+3: I wrote that it flowed from the Garden of Eden, and that the Earth was shaped like a pear.
+## 26 town S. DOMINGO  say/from: [('set1', [(0, 'TYRANT!', 0.5)], None, None), ('bob', None, 2, 2), ('esp0', None, 2, None), ('esp1', None, 2, None)] gameover=None shake=None
+0: Back on Hispaniola, the colony was close to civil war. Settlers sent complaints about my rule to Spain.
+1: A Spanish official, Francisco Roldán, had led a revolt against me and my brothers. I hanged rebels.
+2: In August 1500, the crown sent a judge, Francisco de Bobadilla.
+3: He took my house, my gold and my papers. He arrested me and my brothers, and sent me home in chains.
+## 27 sea_night ATLANTIC  say/from: [('sailor', [(0, 'SHALL I REMOVE THEM?', 0.35)], None, None)] gameover=None shake=None
+0: On the voyage, the captain offered to remove the chains. I refused.
+1: Only the king and queen who ordered them could take them off. My son later wrote that I kept those chains for the rest of my life.
+2: When I reached Cádiz in chains, people were shocked. The king and queen ordered my release.
+## 28 court SEVILLE  say/from: [] gameover=None shake=None
+0: Ferdinand and Isabella set me free. But they never let me govern Hispaniola again.
+1: In 1502, they let me sail one last time, with four old ships. I was forbidden to land at Santo Domingo.
+## 29 storm S. DOMINGO  say/from: [('sailor', [(0, 'HURRICANE!', 0.4)], None, None)] gameover=None shake=[1]
+0: A hurricane was coming. I warned the new governor. He ignored me.
+1: His fleet sailed into the storm. About twenty ships sank, and Bobadilla went down with them.
+2: Only one of those ships reached Spain, the weakest of them all. It carried my share of the gold.
+3: My ships survived. I explored Central America, from Honduras to Panama. But worms ate through the hulls.
+4: Off Honduras, we met a great Maya trading canoe, loaded with cacao and cloth.
+## 30 beach JAMAICA  say/from: [('set1', None, 2, 2), ('set2', None, 2, None), ('dES', None, 1, 1)] gameover=None shake=None
+0: In 1503, my last ships could not float any longer. I ran them aground on Jamaica.
+1: Two of my men, Diego Méndez and Bartolomeo Fieschi, crossed the open sea by canoe, to find help.
+2: They paddled for days across open water. Some of the Taíno rowers died of thirst.
+3: Half my crew mutinied. My brother Bartholomew defeated them on the beach.
+## 31 beach FEB 29  say/from: [('tai0', [(3, 'TAKE THE FOOD!', 0.6)], None, None)] gameover=None shake=None
+0: Months passed, and the Taíno stopped bringing us food.
+1: But I had an almanac. It predicted a lunar eclipse on February 29, 1504.
+2: I told the chiefs that God was angry, and would hide the moon.
+3: When the moon turned red and dark, the food came back.
+4: I also used the eclipse to calculate where we were. My numbers were wrong again.
+5: Rescue came in June 1504, a year after the shipwreck.
+## 32 room VALLADOLID  say/from: [] gameover=2 shake=None
+0: Back in Spain, Queen Isabella died in November 1504. I had lost my last protector.
+1: I died in Valladolid in 1506. I never got my power back.
+2: And I was still sure I had reached Asia.
+3: For years after, my son Diego fought in the courts to win back my titles.
+4: My other son, Fernando, built a library of fifteen thousand books in Seville. Some of my own books are still there, with my notes in the margins.
+## 33 map AFTERLIFE  say/from: [] gameover=None shake=None
+0: Even after death, I kept sailing. My bones went to Seville, then Santo Domingo, then Havana, and back to Seville.
+1: In 2006, DNA tests in Seville matched them to my brother Diego.
+2: Santo Domingo still says it has the real bones.
+## 34 map   say/from: [] gameover=None shake=None
+0: I wanted a shortcut to Asia. I found two continents, and never accepted it.
+1: I began as a hero, and ended in chains. But the worlds I connected would never be apart again.
+2: If you enjoyed this story, subscribe for more history, told like a video game.
