@@ -149,7 +149,7 @@ STORY = [
           L("This time, you will see it through my eyes. Five levels. One life.")]),
  # ============ LEVEL 1
  dict(env="court", level=1, levelname="THE VOYAGE", year="1486", place="CASTILE", walk=0.3, walkmax=5.0, sky="indoor", fc=RED, backwall=10.5, pillars=True,
-   people=[("ferd", -0.45, 9.0, dict(h=1.8)), ("isa", 0.35, 9.0, dict(say=[(4, "YES.", 0.6)]))], hand="scroll",
+   people=[("ferd", -0.45, 9.0, dict(h=1.8)), ("isa", 0.35, 9.0, dict(say=[(6, "YES.", 0.6)]))], hand="scroll",
    lines=[L("For years, kings laughed at my plan. Sail west, I said, and you will reach Asia.", obj="WIN A ROYAL SPONSOR", mood="angry"),
    L("I waited six years at the Spanish court, following the queen from city to city."),
    L("My plan rested on old books, on Marco Polo, and on a mistake about the size of the Earth."),
@@ -176,7 +176,7 @@ STORY = [
           L("The crown had promised a lifetime pension to the first man who saw land. I said I had seen a light the night before, and kept it myself.", gold=10, done=True)]),
  dict(env="beach", level=1, year="1492", place="GUANAHANI", walk=0.15, walkmax=1.2, sky="day", fc=SAND, seaback=True, zsea=6, hand="none",
    props=[("palm", -2.6, 5, 3.2, False), ("palm", 2.4, 6.5, 3.4, True), ("palm", -1.4, 9, 3.0, False)],
-   people=[("tai0", 0.6, 4.0, dict(flip=True, name="TAINO PEOPLE", say=[(2, "GOLD?", 0.3)])), ("tai1", 1.3, 4.6, dict(flip=True)), ("tai2", -0.3, 4.4, dict(flip=True)), ("sailor", -1.5, 3.4, {})],
+   people=[("tai0", 0.6, 4.0, dict(flip=True, name="TAINO PEOPLE", say=[(3, "GOLD?", 0.3)])), ("tai1", 1.3, 4.6, dict(flip=True)), ("tai2", -0.3, 4.4, dict(flip=True)), ("sailor", -1.5, 3.4, {})],
    lines=[L("The island was called Gwanahanee. I named it San Salvador, and claimed it for Castile.", "The island was called Guanahani. I named it San Salvador, and claimed it for Castile.", obj="CLAIM THE LAND"),
    L("I planted the royal banner, and the fleet's notary wrote down my claim."),
           L("Its people were the Tyeeno. They came to trade parrots, cotton thread and spears.", "Its people were the Taíno. They came to trade parrots, cotton thread and spears.", done=True),
@@ -234,7 +234,7 @@ STORY = [
           L("Then we sailed north through new islands: Gwadaloop, Montserrat, Anteegwa, Puerto Rico.", "Then we sailed north through new islands: Guadeloupe, Montserrat, Antigua, Puerto Rico.", done=True)]),
  dict(env="ruins", level=3, year="1493", place="LA NAVIDAD", sky="day", fc=DIRT, walk=0.15, walkmax=1.5, hand="none", tile=0.8, fog=(170, 200, 230), fogd=30,
    props=[("burnt", -2.0, 6, 0.9, False), ("burnt", 0.0, 6.6, 0.9, False), ("burnt", 2.0, 6, 0.9, False), ("smoke", -0.6, 6.4, 1.6, False), ("palm", 2.8, 7, 3.2, True)],
-   people=[("guaca", 1.2, 4.2, dict(flip=True, from_=2, name="GUACANAGARI", name_line=2, say=[(2, "I WAS WOUNDED!", 0.3)]))],
+   people=[("guaca", 1.2, 4.2, dict(flip=True, from_=3, name="GUACANAGARI", name_line=3, say=[(3, "I WAS WOUNDED!", 0.3)]))],
    lines=[L("November. I fired a cannon to greet my fort. No answer.", obj="FIND THE 39 MEN", mood="ok"),
           L("La Navidad was ashes. All thirty-nine men were dead.", hp=40, mood="hurt"),
           L("Near the fort, we found the bodies of eleven men, buried under the grass."),
@@ -250,13 +250,13 @@ STORY = [
           L("Later that year, I fell ill myself, and spent months in bed.")]),
  dict(env="jungle", level=3, year="1494", place="CIBAO", sky="day", fc=GRASS, walk=0.25, walkmax=2.5, hand="none", tile=0.8, fog=(160, 200, 160), fogd=16,
    props=[("tree", -2.2, 4, 2.6, False), ("tree", 2.4, 5, 2.8, True), ("tree", -2.8, 8, 3.0, False), ("tree", 2.6, 9, 2.8, False), ("tree", -1.8, 12, 3.0, True), ("tree", 2.0, 13, 3.0, False), ("wall", 0, 11, 1.2, False)],
-   people=[("esp0", -0.6, 5.8, {}), ("esp1", 0.5, 6.2, {}), ("tai0", 1.6, 9.0, dict(flip=True, from_=1)), ("tai1", 2.0, 9.6, dict(flip=True, from_=1))],
+   people=[("esp0", -0.6, 5.8, {}), ("esp1", 0.5, 6.2, {}), ("tai0", 1.6, 9.0, dict(flip=True, from_=2)), ("tai1", 2.0, 9.6, dict(flip=True, from_=2))],
    lines=[L("In March, I marched inland to the Seebao valley, where the gold was, and built a fort, Santo Tomas.", "In March, I marched inland to the Cibao valley, where the gold was, and built a fort, Santo Tomás.", obj="FIND THE GOLD", mood="ok", hp=55),
           L("The gold we found was little. Mostly dust, washed out of the rivers."),
           L("Soon every Tyeeno adult in the region was forced to bring us gold, every three months. Those who could not were punished.", "Soon every Taíno adult in the region was forced to bring us gold, every three months. Those who could not were punished.", gold=70),
           L("In fourteen ninety-five, Tyeeno chiefs rose against us. We crushed them with horses and dogs.", "In 1495, Taíno chiefs rose against us. We crushed them with horses and dogs.", hp=60)]),
  dict(env="sea", level=3, year="1494", place="CUBA", ships=[("s", 6, 14)], hand="scroll", far=[island_far(260)],
-   people=[("dES", 0.9, 2.8, dict(name="NOTARY")), ("sailor", -0.85, 2.6, dict(say=[(1, "IT'S AN ISLAND...", 0.6)])), ("esp0", -0.2, 3.6, {})],
+   people=[("dES", 0.9, 2.8, dict(name="NOTARY")), ("sailor", -0.85, 2.6, dict(say=[(2, "IT'S AN ISLAND...", 0.6)])), ("esp0", -0.2, 3.6, {})],
    lines=[L("Then I explored the coast of Cuba. I was sure it was the mainland of Asia.", obj="PROVE IT IS ASIA", done=False),
    L("We sailed along its southern coast for weeks, among hundreds of small islands."),
           L("I made my crew swear an oath before a notary. Anyone who later said Cuba was an island would be fined, and could have his tongue cut out.", mood="angry"),
@@ -372,13 +372,44 @@ STORY = [
 for S in STORY:
     for pp in S.get("people", []):
         if len(pp) > 3 and "from_" in pp[3]: pp[3]["from"] = pp[3].pop("from_")
+# ---- dramatic narration (ElevenLabs): replace spoken text and captions, keep HUD events with their line
+from drama01 import SCRIPT, REORDER
+for _si, _S in enumerate(STORY):
+    _old = [_S["lines"][k] for k in REORDER.get(_si, range(len(_S["lines"])))]
+    _new = SCRIPT[_si]; assert len(_new) == len(_old), (_si, len(_new), len(_old))
+    _S["lines"] = [(sp, cap, ev) for (sp, cap), (_, _, ev) in zip(_new, _old)]
 LEVELS = {1: "THE VOYAGE", 2: "LA NAVIDAD", 3: "THE ARMY", 4: "THE SWAP", 5: "IN CHAINS"}
 
 # ---------------------------------------------------------------- frame
+import re as _re
+_CH = {}
+def sub_chunk(text, p, maxc=118):
+    """Show the caption sentence by sentence, timed by character share of the line."""
+    if text not in _CH:
+        sents = [x for x in _re.split(r"(?<=[.!?])\s+", text) if x]; ch = [""]
+        for x in sents:
+            if ch[-1] and len(ch[-1]) + 1 + len(x) > maxc: ch.append(x)
+            else: ch[-1] = (ch[-1] + " " + x).strip()
+        tot = sum(len(c) for c in ch); acc = 0; ends = []
+        for c in ch: acc += len(c); ends.append(acc / tot)
+        _CH[text] = (ch, ends)
+    ch, ends = _CH[text]
+    for c, e in zip(ch, ends):
+        if p <= e: return c
+    return ch[-1]
+
 def draw_frame(S, li, lt, ld, t, p, st):
     img = Image.new("RGBA", (LW, LH), (0, 0, 0, 255))
     if S["env"] == "map": d, bob = mapscene(img, S, t, li, p)
     else: d, bob = env(img, S, t, li, p)
+    sp = S["lines"][li][0]
+    if "[whispers]" in sp:  # darken the world on whispered lines
+        img = Image.blend(img, Image.new("RGBA", img.size, (0, 0, 8, 255)), 0.38)
+    if "[shouting" in sp or "[panicked]" in sp:  # camera shake, strongest at the start of the line
+        a = 4.0 * max(0.0, 1.0 - lt / 2.5)
+        if a > 0.3:
+            rnd = random.Random(int(t * 30)); dx, dy = rnd.uniform(-a, a), rnd.uniform(-a, a)
+            img = img.transform(img.size, Image.AFFINE, (1, 0, dx, 0, 1, dy), fillcolor=(0, 0, 0, 255))
     d = ImageDraw.Draw(img); d.fontmode = "1"
     hand = S.get("hand", "none")
     if hand != "none" and S["env"] != "map": fps.hand(d, 380 if hand in ("book", "chains") else 390, 198 + bob, item=hand, t=t)
@@ -388,10 +419,10 @@ def draw_frame(S, li, lt, ld, t, p, st):
     if S.get("card") == "end": fps.big_card(d, "THE END", "THANKS FOR PLAYING", F8, (240, 220, 120))
     if S.get("levelname") and li == 0 and lt < 3.0: fps.level_card(d, S["level"], S["levelname"], F8)
     if S.get("gameover") is not None and li == S["gameover"]: fps.big_card(d, "GAME OVER", "", F8)
-    if S["lines"][li][0].startswith("Level ") and " complete" in S["lines"][li][0]: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
+    if "] Level " in sp and " complete" in sp and lt < 3.2: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
     if S.get("continue_"):
         n = max(0, 9 - int(t)); d.text((10, 30), f"CONTINUE? {n}", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="lm", stroke_width=1, stroke_fill=(0, 0, 0))
-    fps.subtitle(d, S["lines"][li][1], F8)
+    fps.subtitle(d, sub_chunk(S["lines"][li][1], p), F8)
     fps.hud(img, st, F8, F8, FACE)
     return img
 
@@ -410,9 +441,9 @@ def audio():
     for si, S in enumerate(STORY):
         ld = []
         for li, (sp, cap, ev) in enumerate(S["lines"]):
-            raw = f"{OUT}/aud/t_{hashlib.md5(sp.encode()).hexdigest()[:12]}.wav"; pad = f"{OUT}/aud/p{si:02d}_{li}.wav"
-            if not os.path.exists(raw): X["tts"](sp, raw)
-            gap = 2.2 if li == len(S["lines"]) - 1 else 0.6
+            raw = f"el/lines/s{si:02d}_{li}.wav"; pad = f"{OUT}/aud/p{si:02d}_{li}.wav"
+            assert os.path.exists(raw), raw
+            gap = 1.8 if li == len(S["lines"]) - 1 else 0.55
             if S.get("levelname") and li == 0: gap += 0.4
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", f"aresample=44100,apad=pad_dur={gap}", "-ac", "1", pad], check=True)
             dur = round(X["wavdur"](pad) * FPS) / FPS
@@ -458,13 +489,30 @@ if __name__ == "__main__":
         for si in range(int(sys.argv[2]), min(int(sys.argv[3]), len(STORY))):
             if not os.path.exists(f"{OUT}/clips/s{si:02d}.mp4"): run(si, False, durs); print("scene", si, flush=True)
     elif mode == "final":
-        durs = json.load(open(DUR)); total = sum(map(sum, durs))
-        open(f"{OUT}/v.txt", "w").write("".join(f"file '{OUT}/clips/s{si:02d}.mp4'\n" for si in range(len(STORY))))
-        open(f"{OUT}/a.txt", "w").write("".join(f"file '{OUT}/aud/p{si:02d}_{li}.wav.fit.wav'\n" for si in range(len(STORY)) for li in range(len(durs[si]))))
+        durs = json.load(open(DUR))
+        A, B = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, len(STORY))
+        R = range(A, B); total = sum(sum(durs[si]) for si in R)
+        if (A, B) != (0, len(STORY)): FINAL = f"{OUT}/preview_s{A:02d}_s{B - 1:02d}.mp4"
+        # 8-bit sound effects from HUD changes and story beats
+        import sfx8
+        ev_list = []; st = scene_state(A); t0 = 0.0
+        for si in R:
+            S = STORY[si]
+            for li, (sp, cap, ev) in enumerate(S["lines"]):
+                if S.get("levelname") and li == 0: ev_list.append((t0 + 0.05, "start"))
+                if "hp" in ev and ev["hp"] < st["hp"]: ev_list.append((t0 + 0.1, "hurt"))
+                if "hp" in ev and ev["hp"] > st["hp"]: ev_list.append((t0 + 0.1, "heal"))
+                if "gold" in ev and ev["gold"] > st["gold"]: ev_list.append((t0 + 0.35, "coin"))
+                if "] Level " in sp and " complete" in sp: ev_list.append((t0, "level"))
+                if S.get("gameover") is not None and li == S["gameover"]: ev_list.append((t0 + 0.2, "gameover"))
+                st.update(ev); t0 += durs[si][li]
+        sfx8.build(ev_list, total, f"{OUT}/sfx.wav")
+        open(f"{OUT}/v.txt", "w").write("".join(f"file '{OUT}/clips/s{si:02d}.mp4'\n" for si in R))
+        open(f"{OUT}/a.txt", "w").write("".join(f"file '{OUT}/aud/p{si:02d}_{li}.wav.fit.wav'\n" for si in R for li in range(len(durs[si]))))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/v.txt", "-c", "copy", f"{OUT}/video.mp4"], check=True)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/a.txt", "-c:a", "pcm_s16le", f"{OUT}/voice.wav"], check=True)
         X["music"](total, f"{OUT}/music.wav")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/video.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav", "-filter_complex",
-                        "[1:a]volume=-3dB[v];[2:a]volume=0.10[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=disabled[a]",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/video.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav", "-i", f"{OUT}/sfx.wav", "-filter_complex",
+                        "[1:a]aresample=44100,volume=-1dB[v];[2:a]volume=0.09[m];[3:a]volume=0.32[s];[v][m][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.89:level=disabled[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", FINAL], check=True)
         print("final", FINAL, round(total, 1))

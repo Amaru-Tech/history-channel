@@ -318,5 +318,6 @@ def level_card(d, n, name, fnt, a=1.0):
     d.text((240, 95), f"LEVEL {n}", font=big, fill=(240, 220, 120), anchor="mm"); d.text((240, 128), name, font=mid, fill=(255, 255, 255), anchor="mm")
 def big_card(d, top, bottom, fnt, col=(220, 40, 40)):
     big = fnt.font_variant(size=32); mid = fnt.font_variant(size=8)
+    d.rectangle((0, 70, LW, 138 if bottom else 116), fill=(0, 0, 0)); d.line((0, 70, LW, 70), fill=col); d.line((0, 138 if bottom else 116, LW, 138 if bottom else 116), fill=col)
     d.text((240, 92), top, font=big, fill=col, anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
     if bottom: d.text((240, 126), bottom, font=mid, fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
