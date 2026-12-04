@@ -9,7 +9,7 @@ SCRIPT = {
  ("[slowly] My name... is Christopher Columbus. [pause] You think you know my story. [scoffs] You don't.", "My name is Christopher Columbus. You think you know my story. You don't."),
  ("[warmly] I was born in Genoa, the son of a wool weaver. [pause] And I went to sea... as a boy.", "I was born in Genoa, the son of a wool weaver. I went to sea as a boy."),
  ("[intense] I crossed an ocean. I found a world. I governed it. [pause] [bitterly] And I came home... in chains.", "I crossed an ocean. I found a world. I governed it. And I came home in chains."),
- ("[dramatically] This time, you will see it through my eyes. [pause] Five levels. [pause] One life.", "This time, you will see it through my eyes. Five levels. One life."),
+ ("[dramatically] This time, you will see it through my eyes. [pause] [game announcer] Campaign: The New World. [pause] Player one... Christopher Columbus.", "This time, you will see it through my eyes. Campaign: The New World. Player one: Christopher Columbus."),
 ],
 1: [
  ("[frustrated] For years, kings laughed at me. [pause] Sail west, I told them, and you will reach Asia.", "For years, kings laughed at me. Sail west, I told them, and you will reach Asia."),

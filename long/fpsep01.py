@@ -415,16 +415,33 @@ def draw_frame(S, li, lt, ld, t, p, st):
     if hand != "none" and S["env"] != "map": fps.hand(d, 380 if hand in ("book", "chains") else 390, 198 + bob, item=hand, t=t)
     fps.objective(d, st["obj"], F8, st.get("done", False))
     # cards
-    if S.get("card") == "title" and li == 0: fps.big_card(d, "COLUMBUS", "FROM DISCOVERY TO CHAINS", F8, (240, 220, 120))
+    if S.get("card") == "title" and li == 0: fps.big_card(d, "THE NEW WORLD", "CAMPAIGN 1  |  1492 TO 1506", F8, (240, 220, 120))
+    if S.get("card") == "title" and li == 3 and p > 0.42: select_player(img, d, p)
     if S.get("card") == "end": fps.big_card(d, "THE END", "THANKS FOR PLAYING", F8, (240, 220, 120))
     if S.get("levelname") and li == 0 and lt < 3.0: fps.level_card(d, S["level"], S["levelname"], F8)
     if S.get("gameover") is not None and li == S["gameover"]: fps.big_card(d, "GAME OVER", "", F8)
     if "] Level " in sp and " complete" in sp and lt < 3.2: fps.big_card(d, f"LEVEL {S['level']}", "COMPLETE", F8, (120, 230, 120))
     if S.get("continue_"):
         n = max(0, 9 - int(t)); d.text((10, 30), f"CONTINUE? {n}", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="lm", stroke_width=1, stroke_fill=(0, 0, 0))
-    fps.subtitle(d, sub_chunk(S["lines"][li][1], p), F8)
+    if not (S.get("card") == "title" and li == 3 and p > 0.42): fps.subtitle(d, sub_chunk(S["lines"][li][1], p), F8)
     fps.hud(img, st, F8, F8, FACE)
     return img
+
+SLOTS = [("col", "CHRISTOPHER COLUMBUS", "NAVIGATOR", "GENOA")]
+def select_player(img, d, p):
+    """Fighting-game style SELECT PLAYER screen: slot 1 unlocked, others locked for future campaigns."""
+    d.rectangle((40, 22, 440, 212), fill=(12, 10, 24)); d.rectangle((40, 22, 440, 212), outline=(240, 220, 120), width=2)
+    d.text((240, 38), "SELECT PLAYER", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="mm")
+    for k in range(5):
+        x = 64 + k * 74; y = 56
+        lit = k == 0
+        d.rectangle((x, y, x + 60, y + 60), fill=(40, 34, 60) if lit else (24, 22, 30), outline=(240, 220, 120) if lit and int(p * 40) % 2 == 0 else (90, 90, 110), width=2)
+        if lit: img.paste(FACE.resize((48, 68), Image.NEAREST).crop((0, 6, 48, 54)), (x + 6, y + 6), FACE.resize((48, 68), Image.NEAREST).crop((0, 6, 48, 54)))
+        else: d.text((x + 30, y + 30), "?", font=F8.font_variant(size=24), fill=(90, 90, 110), anchor="mm")
+    d.text((240, 140), "PLAYER 1", font=F8.font_variant(size=8), fill=(150, 150, 170), anchor="mm")
+    d.text((240, 158), SLOTS[0][1], font=F8.font_variant(size=16), fill=(255, 255, 255), anchor="mm")
+    d.text((240, 180), f"CLASS: {SLOTS[0][2]}     ORIGIN: {SLOTS[0][3]}", font=F8, fill=(240, 220, 120), anchor="mm")
+    d.text((240, 198), "MORE PLAYERS UNLOCK IN FUTURE CAMPAIGNS", font=F8, fill=(110, 110, 130), anchor="mm")
 
 def scene_state(si):
     st = dict(hp=100, gold=0, obj="", done=False, mood="ok")
