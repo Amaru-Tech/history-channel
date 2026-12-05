@@ -1,5 +1,6 @@
 """Long episode 1 in first person: 'Columbus: From Discovery to Chains' (~15 min, 16:9).
 python3 fpsep01.py check [scene ...] | audio | render A B | final"""
+import numpy as np
 import os, sys, json, subprocess, hashlib, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nsload import load
@@ -117,6 +118,42 @@ def swap_arrows(img, d, t, li, p):
             a = ((t * 0.12 + k / 5) % 1); x0, y0 = P(-8, 36 - k * 3); x1, y1 = P(-72, 18 - k * 5)
             if nm in SP: im = SP[nm].resize((18, 18), Image.NEAREST); img.alpha_composite(im, (int(x0 + (x1 - x0) * a), int(y0 + (y1 - y0) * a)))
     tag(d, "AMERICAS > EUROPE", 120, 30); tag(d, "EUROPE > AMERICAS", 360, 30, (255, 255, 255), (30, 90, 160)) if li >= 1 else None
+ATL = (-96, 12, 6, 52)
+BONES = [(-4.7, 41.6, "1", "VALLADOLID", "1506"), (-6.0, 37.4, "2", "SEVILLE", "1509"), (-69.9, 18.5, "3", "SANTO DOMINGO", "1544"),
+         (-82.4, 23.1, "4", "HAVANA", "1795"), (-6.0, 37.4, "5", "SEVILLE", "1898")]
+def bones_trip(img, d, t, li, p):
+    P = Pw(ATL); path = [(a, b) for a, b, *_ in BONES]
+    prog = min(1.0, p * 1.15) if li == 0 else 1.0
+    pts = [P(*q) for q in path]
+    for i in range(len(pts) - 1):   # route, dashed, slightly offset on the return leg
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]; off = 7 if i == 3 else 0; L = max(1, math.hypot(x1 - x0, y1 - y0))
+        for s in range(0, int(L), 7):
+            a = s / L; d.rectangle((x0 + (x1 - x0) * a - 1, y0 + (y1 - y0) * a + off - 1, x0 + (x1 - x0) * a + 1, y0 + (y1 - y0) * a + off + 1), fill=(220, 220, 255))
+    # stop badges: number + name + year
+    seen = {}
+    for k, (lon, lat, n, name, yr) in enumerate(BONES):
+        x, y = P(lon, lat); first = name not in seen; seen[name] = True
+        d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(240, 220, 120), outline=(0, 0, 0))
+        if name == "SEVILLE":
+            ty = y + (10 if first else 24); tag(d, f"{n} {name} {yr}", x - 46, ty)
+        elif name == "VALLADOLID": tag(d, f"{n} {name} {yr}", x - 20, y - 18)
+        elif name == "HAVANA": tag(d, f"{n} {name} {yr}", x + 30, y - 20)
+        else: tag(d, f"{n} {name} {yr}", x + 50, y - 20)
+    # ghost ship carrying the coffin
+    if li >= 1: hx, hy = P(-34, 33)   # after the trip the ghost rests mid-ocean, clear of the labels
+    else: hx, hy, ang = fps._path_head(path, max(0.02, prog), P)
+    fps._ship_top(d, hx, hy + 6, 0)
+    d.rectangle((hx - 7, hy - 4, hx + 7, hy + 2), fill=(90, 56, 30), outline=(30, 16, 6)); d.line((hx - 1, hy - 3, hx - 1, hy + 1), fill=(240, 220, 120)); d.line((hx - 3, hy - 2, hx + 1, hy - 2), fill=(240, 220, 120))
+    g = SP["col"].resize((26, 42), Image.NEAREST); a = np.asarray(g).astype(np.float32)
+    a[..., :3] = a[..., :3] * 0.35 + np.array([170, 200, 255]) * 0.65; a[..., 3] *= 0.6 + 0.1 * math.sin(t * 4)
+    gi = Image.fromarray(a.astype(np.uint8)); img.alpha_composite(gi, (int(hx - 13), int(hy - 46 + math.sin(t * 3) * 2)))
+    d.text((hx, hy - 52), "MY BONES", font=F8, fill=(220, 230, 255), anchor="mm", stroke_width=1, stroke_fill=(0, 0, 0))
+    if li >= 1:
+        x, y = P(-6.0, 37.4); tag(d, "2006: DNA MATCH", x - 46, y + 38, (255, 255, 255), (30, 120, 60))
+    if li >= 2:
+        x, y = P(-69.9, 18.5); k = int(t * 3) % 2
+        d.text((x + 16, y + 4 - k), "?", font=F8.font_variant(size=24), fill=(255, 80, 80), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
+        tag(d, "WE HAVE THE REAL BONES!", x + 70, y + 16, (255, 255, 255), (170, 30, 30))
 def deadly(img, d, t, li, p):
     tag(d, "INVISIBLE CARGO", 240, 30, (255, 255, 255), (170, 30, 30))
 
@@ -358,8 +395,7 @@ STORY = [
           L("And I was still sure I had reached Asia."),
           L("For years after, my son Diego fought in the courts to win back my titles."),
           L("My other son, Fernando, built a library of fifteen thousand books in Seville. Some of my own books are still there, with my notes in the margins.")]),
- dict(env="map", level=5, year="1506-1898", place="AFTERLIFE", continue_=True, map=M(WORLD, [(-4.7, 41.6), (-6.0, 37.4), (-69.9, 18.5), (-82.4, 23.1), (-6.0, 37.4)], [(0, 0.5), (0.5, 1.0)], known=-200, units=1, unit="MY BONES",
-        labels=[("SEVILLE", -6, 45, W_), ("SANTO DOMINGO", -62, 13, W_), ("HAVANA", -84, 28, W_)], title="CONTINUE?"),
+ dict(env="map", level=5, year="1506-1898", place="AFTERLIFE", continue_=True, map=M(ATL, None, [(0, 0)] * 3, known=-200, units=0, unit="", labels=[], title="THE LAST VOYAGE", extra=bones_trip),
    lines=[L("Even after death, I kept sailing. My bones went to Seville, then Santo Domingo, then Havana, and back to Seville."),
           L("In two thousand six, DNA tests in Seville matched them to my brother Diego.", "In 2006, DNA tests in Seville matched them to my brother Diego."),
           L("Santo Domingo still says it has the real bones.")]),
@@ -433,15 +469,14 @@ def select_player(img, d, p):
     """Fighting-game style SELECT PLAYER screen: slot 1 unlocked, others locked for future campaigns."""
     d.rectangle((40, 22, 440, 212), fill=(12, 10, 24)); d.rectangle((40, 22, 440, 212), outline=(240, 220, 120), width=2)
     d.text((240, 38), "SELECT PLAYER", font=F8.font_variant(size=16), fill=(240, 220, 120), anchor="mm")
-    for k in range(5):
-        x = 64 + k * 74; y = 56
-        lit = k == 0
-        d.rectangle((x, y, x + 60, y + 60), fill=(40, 34, 60) if lit else (24, 22, 30), outline=(240, 220, 120) if lit and int(p * 40) % 2 == 0 else (90, 90, 110), width=2)
-        if lit: img.paste(FACE.resize((48, 68), Image.NEAREST).crop((0, 6, 48, 54)), (x + 6, y + 6), FACE.resize((48, 68), Image.NEAREST).crop((0, 6, 48, 54)))
-        else: d.text((x + 30, y + 30), "?", font=F8.font_variant(size=24), fill=(90, 90, 110), anchor="mm")
-    d.text((240, 140), "PLAYER 1", font=F8.font_variant(size=8), fill=(150, 150, 170), anchor="mm")
-    d.text((240, 158), SLOTS[0][1], font=F8.font_variant(size=16), fill=(255, 255, 255), anchor="mm")
-    d.text((240, 180), f"CLASS: {SLOTS[0][2]}     ORIGIN: {SLOTS[0][3]}", font=F8, fill=(240, 220, 120), anchor="mm")
+    for k in range(12):
+        r, c = divmod(k, 6); x = 76 + c * 56; y = 52 + r * 50; lit = k == 0
+        d.rectangle((x, y, x + 46, y + 44), fill=(40, 34, 60) if lit else (24, 22, 30), outline=(240, 220, 120) if lit and int(p * 40) % 2 == 0 else (90, 90, 110), width=2)
+        if lit:
+            fc = FACE.resize((34, 40), Image.NEAREST); img.alpha_composite(fc, (x + 6, y + 2))
+        else: d.text((x + 23, y + 22), "?", font=F8.font_variant(size=16), fill=(90, 90, 110), anchor="mm")
+    d.text((240, 164), SLOTS[0][1], font=F8.font_variant(size=16), fill=(255, 255, 255), anchor="mm")
+    d.text((240, 184), f"CLASS: {SLOTS[0][2]}     ORIGIN: {SLOTS[0][3]}", font=F8, fill=(240, 220, 120), anchor="mm")
     d.text((240, 198), "MORE PLAYERS UNLOCK IN FUTURE CAMPAIGNS", font=F8, fill=(110, 110, 130), anchor="mm")
 
 def scene_state(si):
