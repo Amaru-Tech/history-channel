@@ -62,6 +62,7 @@ def env(img, S, t, li, p):
     d = ImageDraw.Draw(img)
     for fn in S.get("far", []): fn(img, d, t, li, p)
     if S.get("backwall"): fps.wallstrip(d, S["backwall"], camz, col=S.get("wallc2", (110, 24, 34)), height=3.6)
+    for fn in S.get("wall", []): fn(img, d, t, li, p)
     if S.get("pillars"):
         for z in range(2, int(S["backwall"]), 2):
             for wx in (-1.6, 1.6): fps.pillar(d, wx, z, 0, camz, col=(214, 190, 130), dark=(160, 136, 90))
@@ -69,7 +70,9 @@ def env(img, S, t, li, p):
     items += [(pp[2], ("person", i, pp)) for i, pp in enumerate(S.get("people", []))]
     for wz, it in sorted(items, key=lambda a: -a[0]):
         if it[0] == "prop":
-            _, nm, wx, h, fl = it; im = PROPS[nm] if nm in PROPS else (fps.prop_smoke(t) if nm == "smoke" else SP[nm])
+            _, nm, wx, h, fl = it
+            if "|" in nm: a_, b_, k_ = nm.split("|"); nm = b_ if li >= int(k_) else a_
+            im = PROPS[nm] if nm in PROPS else (fps.prop_smoke(t) if nm == "smoke" else SP[nm])
             fps.billboard(img, im, wx, wz, 0, camz, height=h, flip=fl)
         else: person(img, S, it[1], it[2], li, p, camz)
     d = ImageDraw.Draw(img)
@@ -79,6 +82,7 @@ def env(img, S, t, li, p):
 def person(img, S, i, pp, li, p, camz, ground=0.0):
     key, wx, wz = pp[:3]; opt = pp[3] if len(pp) > 3 else {}
     if "from" in opt and li < opt["from"]: return
+    if "until" in opt and li > opt["until"]: return
     r = fps.billboard(img, SP[key], wx, wz, 0, camz, height=opt.get("h", 1.75), flip=opt.get("flip", False), ground=ground)
     if r:
         d = ImageDraw.Draw(img); x, y, w, h = r
@@ -154,6 +158,33 @@ def bones_trip(img, d, t, li, p):
         x, y = P(-69.9, 18.5); k = int(t * 3) % 2
         d.text((x + 16, y + 4 - k), "?", font=F8.font_variant(size=24), fill=(255, 80, 80), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
         tag(d, "WE HAVE THE REAL BONES!", x + 70, y + 16, (255, 255, 255), (170, 30, 30))
+def deathroom(img, d, t, li, p):
+    fl = 0.85 + 0.15 * math.sin(t * 9) * math.sin(t * 3.3)
+    # window with night sky
+    d.rectangle((34, 22, 104, 86), fill=(40, 28, 20)); d.rectangle((40, 28, 98, 80), fill=(14, 20, 52))
+    d.ellipse((76, 34, 88, 46), fill=(230, 230, 210)); d.line((69, 28, 69, 80), fill=(40, 28, 20), width=3); d.line((40, 54, 98, 54), fill=(40, 28, 20), width=3)
+    tag(d, "VALLADOLID", 69, 90) if li < 4 else None
+    # crucifix above the bed
+    d.rectangle((258, 26, 264, 66), fill=(120, 80, 40)); d.rectangle((248, 36, 274, 42), fill=(120, 80, 40))
+    # portrait of Isabella with black mourning ribbon
+    d.rectangle((330, 24, 384, 86), fill=(150, 110, 40)); d.rectangle((334, 28, 380, 82), fill=(60, 30, 30))
+    img.alpha_composite(SP["isa"].resize((30, 52), Image.NEAREST), (342, 30)); d = ImageDraw.Draw(img)
+    d.line((330, 24, 384, 86), fill=(10, 10, 10), width=4)
+    if li == 0: tag(d, "QUEEN ISABELLA 1451-1504", 357, 92, (255, 255, 255), (20, 20, 20))
+    # my chains on a hook
+    d.rectangle((424, 30, 430, 34), fill=(90, 90, 96))
+    for k in range(7): y = 36 + k * 7; d.ellipse((420 + (k % 2) * 4, y, 430 + (k % 2) * 4, y + 8), outline=(150, 150, 160), width=2)
+    if li in (1, 2): tag(d, "MY CHAINS", 428, 92)
+    # candles: warm flicker
+    for x in (200, 318):
+        d.rectangle((x - 3, 70, x + 3, 92), fill=(236, 226, 200)); d.ellipse((x - 3, 60 - 2 * fl, x + 3, 70), fill=(255, int(200 * fl), 80))
+    if li >= 4:   # Fernando's library
+        d.rectangle((120, 12, 236, 112), fill=(90, 60, 34))
+        cols = [(170, 40, 40), (40, 90, 150), (60, 120, 60), (200, 160, 60), (120, 60, 120)]
+        for r in range(4):
+            y0 = 18 + r * 24; d.rectangle((124, y0 + 20, 232, y0 + 22), fill=(60, 40, 22))
+            for b in range(16): d.rectangle((126 + b * 6.6, y0 + 4 + (b * 7) % 5, 130 + b * 6.6, y0 + 20), fill=cols[(b + r) % 5])
+        tag(d, "SEVILLE: 15,000 BOOKS", 178, 2, (255, 255, 255), (60, 40, 22))
 def deadly(img, d, t, li, p):
     tag(d, "INVISIBLE CARGO", 240, 30, (255, 255, 255), (170, 30, 30))
 
@@ -171,6 +202,10 @@ def moon_eclipse(img, d, t, li, p):
     col = (int(240 - 120 * k), int(240 - 200 * k), int(220 - 190 * k)); d.ellipse((300, 24, 330, 54), fill=col)
 def sun_far(img, d, t, li, p): d.ellipse((330, HOR - 30, 360, HOR), fill=(255, 210, 120))
 
+def _bedc():
+    b = PROPS["bed"].copy(); s = SP["sleeper"]; w = int(b.width * 0.9); s2 = s.resize((w, max(1, int(s.height * w / s.width))), Image.NEAREST)
+    b.alpha_composite(s2, ((b.width - w) // 2, max(0, int(b.height * 0.18) - s2.height // 2))); return b
+PROPS["bedc"] = _bedc()
 # ---------------------------------------------------------------- STORY
 SAND = ((230, 210, 150), (220, 198, 138)); GRASS = ((110, 150, 80), (98, 138, 70)); DIRT = ((150, 120, 80), (138, 108, 70))
 STONE = ((120, 116, 110), (100, 96, 92)); RED = ((170, 40, 50), (220, 180, 90)); WOOD = ((140, 100, 60), (126, 88, 52))
@@ -387,9 +422,10 @@ STORY = [
           L("When the moon turned red and dark, the food came back.", hp=55, mood="happy", obj="SURVIVE", done=True),
           L("I also used the eclipse to calculate where we were. My numbers were wrong again."),
           L("Rescue came in June fifteen oh four, a year after the shipwreck.", "Rescue came in June 1504, a year after the shipwreck.")]),
- dict(env="room", level=5, year="1506", place="VALLADOLID", sky="indoor", wallc=(50, 40, 40), fc=STONE, backwall=5.5, wallc2=(70, 56, 52), hand="chains", gameover=2,
-   props=[("bed", 0.4, 3.6, 0.9, False)],
-   people=[],
+ dict(env="room", level=5, year="1506", place="VALLADOLID", sky="indoor", fc=STONE, backwall=5.5, wallc2=(70, 56, 52), hand="chains", gameover=2,
+   props=[("bed|bedc|1", 0.4, 3.6, 0.9, False)], wall=[deathroom], wallc=(40, 30, 28),
+   people=[("friar", -0.65, 3.4, dict(**{"from": 1}, until=3, name="FRIAR", name_line=1)), ("set1", -1.35, 3.0, dict(**{"from": 3}, until=3, name="MY SON DIEGO", name_line=3, say=[(3, "MY FATHER'S TITLES!", 0.55)])),
+           ("set2", 1.45, 3.0, dict(**{"from": 4}, name="MY SON FERNANDO", name_line=4))],
    lines=[L("Back in Spain, Queen Isabella died in November fifteen oh four. I had lost my last protector.", "Back in Spain, Queen Isabella died in November 1504. I had lost my last protector.", hp=15, mood="hurt", obj=""),
           L("I died in Valladolid in fifteen oh six. I never got my power back.", "I died in Valladolid in 1506. I never got my power back.", hp=0, mood="hurt", obj=""),
           L("And I was still sure I had reached Asia."),
