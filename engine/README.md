@@ -31,3 +31,13 @@ Retro 16-bit pixel-art history Shorts (1080x1920, 30 fps, English narration, chi
 - Voyage routes on maps start and end exactly on a coastline vertex or a city dot, never in open sea or inland. Use region_map() and AMER_D from build_ep05.py for Caribbean and Central America close-ups.
 - Labels never overlap each other, map titles or sprites. Keep scale consistent: main characters sc=2.
 - Safe margin (episode 12 review): nothing with a name, no character and no map within 44 px of the side edges of the 540 canvas (88 px in the final frame). build_ep12.py enforces it in label(), put() and bubble(); maps are 452 px wide at x=44.
+
+## First-person format (from episode 14, Jorge, Dec 2026)
+Shorts now use the long-form presentation, adapted to 9:16: the story is told in first person by the episode's main figure,
+seen as a retro first-person game (fps.py from the long-form branch, patched for a 270x480 canvas by fpsv.py, scaled x4),
+with a Doom-style HUD (health, the narrator's face, a counter, year, place), OBJECTIVE / OBJECTIVE COMPLETE boxes, MOBA-style
+top-down maps for geography, 8-bit sound effects (sfx8.py) and the black caption box between the view and the HUD.
+- Length 75-90 s. Narration: piper en-us-ryan-high (same channel voice), first person, IPA names checked with whisper ASR.
+- Template: build_ep14.py (STORY with per-line HUD events, scene() per scene key, run/check/durs modes). load13.py loads all
+  sprites, maps, music() and wavdur() from the earlier episodes. Title card: big yellow title, years, main figure sc=2 with name label.
+- Keep the 22 px safe margin (88 px final) for labels, characters and captions; V.tag() and V.bubble() clamp to it.
