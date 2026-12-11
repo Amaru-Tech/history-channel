@@ -202,8 +202,8 @@ def gulf_map(img, t, p, li):
     x, y = head  # fleet unit (upright ship icon), MOBA health bar
     d.polygon([(x - 6, y + 1), (x + 6, y + 1), (x + 4, y + 5), (x - 4, y + 5)], fill=(120, 80, 40), outline=K); d.polygon([(x, y - 8), (x, y), (x + 5, y - 1)], fill=(255, 255, 255))
     d.ellipse((x - 11, y - 11, x + 11, y + 9), outline=(80, 240, 80)); d.rectangle((x - 9, y - 17, x + 9, y - 15), fill=K); d.rectangle((x - 8, y - 16, x + 8, y - 16), fill=(80, 240, 80))
-    x = min(max(x, 40), W - 40)
-    if not (li == 1 and a >= 1): d.text((x, y - 25), "11 SHIPS", font=F8, fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=K)
+    x = min(max(x, V.SAFE + 36), W - V.SAFE - 36)
+    if li == 0: d.text((x, y - 25), "11 SHIPS", font=F8, fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=K)
     city(*SANTIAGO, "SANTIAGO", dx=-14); city(*HAVANA, "HAVANA", dy=-12) if li == 0 else None
     V.tag(d, "CUBA", Pp(-78.6, 21.6)[0], Pp(-78.6, 21.6)[1] - 4, F8, (255, 255, 255), (60, 90, 50))
     if li == 1:
@@ -297,7 +297,7 @@ def scene(si, li, img, t, p, lt):
             sh = ships(img, t, 0, ((-2.4, 9), (3, 12)))
             cs = [billboard(img, k, wx, wz + min(1.5, lt * 0.4), 0, 1.7, flip=True) for k, wx, wz in (("esp1", 0.9, 3.4), ("sailor", 1.8, 3.9))]
             dk = Image.new("RGBA", img.size, (0, 0, 30, 70)); img.alpha_composite(dk); d = ImageDraw.Draw(img)
-            lab(d, cs[0], "PLOTTERS", (255, 255, 255), (150, 30, 30)); lab(d, sh[0], "STEAL A SHIP", (255, 255, 255), (0, 60, 120), dy=-24)
+            lab(d, cs[0], "PLOTTERS", (255, 255, 255), (150, 30, 30)); lab(d, sh[0], "STEAL A SHIP", (255, 255, 255), (0, 60, 120), dy=sh[0][3] + 12)
             if p > 0.5: V.bubble(d, "BACK TO CUBA!", 135, 70, F8)
             item = "torch"
         else:
@@ -325,7 +325,7 @@ def scene(si, li, img, t, p, lt):
             for n, (wx, wz) in enumerate(((-3.2, 8), (0.4, 9.5), (3.4, 8.5))):
                 if (n / 3) < k: wr.append(billboard(img, "wreck", wx, wz - 2.2, 0, 2.2, flip=wx > 0, ground=-0.35))
                 else: wr.append(billboard(img, "ship", wx, wz, 0, 2.6, flip=wx > 0, ground=-0.15))
-            pl = billboard(img, "sailor", -1.0, 3.4, 0, 1.7); d = ImageDraw.Draw(img)
+            pl = billboard(img, "sailor", -2.0, 3.4, 0, 1.7); d = ImageDraw.Draw(img)
             lab(d, wr[1], "RUN AGROUND", (255, 255, 255), (150, 30, 30), dy=-10); lab(d, pl, "PILOT", (255, 255, 255), (0, 0, 0))
             if p > 0.5: V.bubble(d, "UNSEAWORTHY!", 160, 70, F8)
             item = "sword"
@@ -333,7 +333,7 @@ def scene(si, li, img, t, p, lt):
             wr = [billboard(img, "wreck", wx, wz, 0, 2.2, flip=wx > 0, ground=-0.35) for wx, wz in ((-3.2, 5.8), (0.4, 7.3), (3.4, 6.3))]
             sp = billboard(img, "sails", -1.2, 3.2, 0, 0.5); rp = billboard(img, "rope", 0.5, 3.0, 0, 0.3); cp = billboard(img, "compass", 1.4, 2.8, 0, 0.22)
             billboard(img, "esp0", -3.0, 4.2, 0, 1.7); billboard(img, "sailor", 3.0, 4.4, 0, 1.7, flip=True)
-            d = ImageDraw.Draw(img); lab(d, sp, "SAILS", dy=-12); lab(d, rp, "ROPES", dy=-26); lab(d, cp, "COMPASSES", dy=-12)
+            d = ImageDraw.Draw(img); lab(d, sp, "SAILS", dy=-12); lab(d, rp, "ROPES", dy=-26); lab(d, cp, "COMPASSES", dy=24)
             if p > 0.55: V.tag(d, "NO WAY BACK", 135, 66 + 0, F8, (255, 255, 255), (150, 30, 30))
     elif key == "finale":
         if li == 0:
