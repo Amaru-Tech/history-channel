@@ -23,11 +23,11 @@ CHECK = "check" in sys.argv
 STORY = [
  dict(key="title", year="1519", place="VERACRUZ", obj="LEAD THE EXPEDITION", lines=[
   ("The man who broke the rules. {Hernán} {Cortés}, and the ships he sank.", "The man who broke the rules: Hernán Cortés, and the ships he sank", {"gold": 11}),
-  ("My name is {Hernán} {Cortés}. I defied my own governor, and then I found a way to make it legal.",
-   "My name is Hernán Cortés. I defied my own governor, and then I found a way to make it legal.", {})]),
+  ("My name is {Hernán} {Cortés}. I defied my own governor, to chase an empire.",
+   "My name is Hernán Cortés. I defied my own governor to chase an empire.", {})]),
  dict(key="cuba", year="1518", place="SANTIAGO DE CUBA", obj="TAKE COMMAND", lines=[
-  ("The governor of Cuba, Diego {Velázquez}, put me in charge of an expedition. Then he turned against me.",
-   "The governor of Cuba, Diego Velázquez, put me in charge of an expedition. Then he turned against me.", {"obj": "TAKE COMMAND"}),
+  ("The governor of Cuba, Diego {Velázquez}, put me in charge of an expedition. Then he stopped trusting me.",
+   "The governor of Cuba, Diego Velázquez, put me in charge of an expedition. Then he stopped trusting me.", {"obj": "TAKE COMMAND"}),
   ("So on the night of November eighteenth, fifteen eighteen, I slipped out of Santiago, before he could replace me.",
    "So on the night of November 18, 1518, I slipped out of Santiago before he could replace me.", {"obj": "SAIL BEFORE DAWN", "done": True})]),
  dict(key="meat", year="1518", place="SANTIAGO DE CUBA", obj="STOCK THE FLEET", lines=[
@@ -37,29 +37,33 @@ STORY = [
   ("In February fifteen nineteen, I left Cuba, with eleven ships and about five hundred soldiers.",
    "In February 1519, I left Cuba with 11 ships and about 500 soldiers.", {"gold": 11}),
   ("My orders were to explore and trade. Not to settle.", "My orders were to explore and trade. Not to settle.", {"done": True})]),
- dict(key="town", year="1519", place="VERACRUZ", obj="MAKE IT LEGAL", lines=[
-  ("We landed on Good Friday. So I named our new town, {Villa} {Rica} {de} {la} {Vera} {Cruz}. The Rich Town of the True Cross.",
-   "We landed on Good Friday, so I named our new town Villa Rica de la Vera Cruz: the Rich Town of the True Cross.", {"obj": "FOUND A TOWN", "done": True}),
-  ("Then I resigned as the governor's captain. The new town council made me their captain, answering only to the king.",
-   "Then I resigned as the governor's captain. The new town council made me their captain, answering only to the king.", {"obj": "MAKE IT LEGAL", "done": True})]),
+ dict(key="town", year="1519", place="VERACRUZ", obj="BREAK FREE", lines=[
+  ("On the coast, messengers from the emperor, {Moctezuma}, brought me gifts of gold. A rich empire lay inland.",
+   "On the coast, messengers from the emperor Moctezuma brought me gifts of gold. A rich empire lay inland.", {"obj": "FIND THE EMPIRE", "done": True}),
+  ("To claim it, I had to break free of the governor. So I founded a town, and named it {Villa} {Rica} {de} {la} {Vera} {Cruz}.",
+   "To claim it, I had to break free of the governor. So I founded a town and named it Villa Rica de la Vera Cruz.", {"obj": "FOUND A TOWN", "done": True}),
+  ("Its new council made me captain, answering only to the king.",
+   "Its new council made me captain, answering only to the king.", {"obj": "BREAK FREE", "done": True})]),
  dict(key="plot", year="JULY 1519", place="VERACRUZ", obj="STOP THE PLOT", lines=[
-  ("Men loyal to the governor plotted to steal one of my ships, and sail back to warn him.",
-   "Men loyal to the governor plotted to steal one of my ships and sail back to warn him.", {"hp": 70}),
+  ("But men loyal to the governor plotted to steal a ship, and sail back to warn him.",
+   "But men loyal to the governor plotted to steal a ship and sail back to warn him.", {"hp": 70}),
   ("I caught them, and I punished them.", "I caught them, and I punished them.", {"done": True})]),
- dict(key="letter", year="JULY 1519", place="VERACRUZ", obj="WRITE TO THE KING", lines=[
-  ("One ship sailed for Spain, with gold and letters for the king.", "One ship sailed for Spain with gold and letters for the king.", {"gold": 10, "done": True})]),
+ dict(key="letter", year="JULY 1519", place="VERACRUZ", obj="WIN THE KING", lines=[
+  ("One ship sailed for Spain, with gold, and letters asking the king to back me.", "One ship sailed for Spain with gold, and letters asking the king to back me.", {"gold": 10, "done": True})]),
  dict(key="beach", year="1519", place="VERACRUZ", obj="NO WAY BACK", lines=[
   ("Then I had the other ships run aground. I said they were unseaworthy.", "Then I had the other ships run aground. I said they were unseaworthy.", {"gold": 0}),
-  ("We saved the sails, the ropes and the compasses. Now, no one could turn back.",
-   "We saved the sails, the ropes and the compasses. Now no one could turn back.", {"done": True})]),
- dict(key="finale", year="AUG 1519", place="VERACRUZ", obj="MARCH INLAND", lines=[
+  ("Now no one could sail back to the governor. The only way out was forward.",
+   "Now no one could sail back to the governor. The only way out was forward.", {"done": True})]),
+ dict(key="finale", year="1519-1522", place="MEXICO", obj="TAKE THE EMPIRE", lines=[
   ("People say I burned my ships. I did not. I sank them.", "People say I burned my ships. I did not. I sank them.", {}),
-  ("I broke my governor's rules, and wrote my own. Then I marched inland, with no way back.",
-   "I broke my governor's rules and wrote my own. Then I marched inland, with no way back.", {"done": True})]),
+  ("In August fifteen twenty-one, with thousands of native allies, I took the Aztec capital.",
+   "In August 1521, with thousands of native allies, I took the Aztec capital.", {"done": True}),
+  ("The king did not punish me for breaking the rules. He made me governor of New Spain.",
+   "The king did not punish me for breaking the rules. He made me governor of New Spain.", {"obj": "BECOME GOVERNOR", "done": True})]),
 ]
 
 # ---------------- narration: piper ryan-high, names as raw IPA with English-trained phonemes ----------------
-IPA = {"Hernán": "hɛɹnˈɑːn", "Cortés": "kɔːɹtˈɛs", "Velázquez": "vɛlˈɑːskɛs", "Villa": "vˈiːjə", "Rica": "ɹˈiːkə", "de": "deɪ", "la": "lɑː", "Vera": "vˈɛɹɑː", "Cruz": "kɹˈuːz"}
+IPA = {"Hernán": "hɛɹnˈɑːn", "Cortés": "kɔːɹtˈɛs", "Velázquez": "vɛlˈɑːskɛs", "Villa": "vˈiːlə", "Rica": "ɹˈiːkə", "de": "deɪ", "la": "lɑː", "Vera": "vˈɛɹɑː", "Cruz": "kɹˈuːz", "Moctezuma": "mˌɑktəzˈuːmə"}
 LS = 0.92
 NAME_PAUSE = 0.3  # Jorge (ep 15 review): always a clear pause after every proper name, so the name can be identified
 def _piper(text, path):
@@ -132,10 +136,18 @@ def shackles():
     im = _img(30, 16); d = ImageDraw.Draw(im)
     for x in (2, 18): d.ellipse((x, 4, x + 10, 14), outline=(90, 90, 100), width=2)
     d.line([(12, 9), (18, 9)], fill=(90, 90, 100), width=2); return im
-SP.update({"butch": butcher()})
+def envoy():  # Moctezuma's envoy (as the tribute steward of ep 14): staff and quetzal fan
+    im = X["maya"](0, None).copy(); d = ImageDraw.Draw(im)
+    R(d, (16, 36, 36, 63), (200, 180, 120)); R(d, (16, 58, 36, 61), (120, 60, 40)); d.line([(42, 20), (42, 78)], fill=BROWN, width=2)
+    d.ellipse((38, 10, 48, 22), fill=QUETZ, outline=K)
+    return outline(im)
+def gold_disk():
+    im = _img(30, 30); d = ImageDraw.Draw(im); d.ellipse((0, 0, 29, 29), fill=GOLD, outline=K); d.ellipse((7, 7, 22, 22), outline=(190, 140, 30), width=2)
+    d.ellipse((12, 12, 17, 17), fill=(255, 240, 150)); return im
+SP.update({"butch": butcher(), "envoy": envoy()})
 P = dict(rack=meat_rack(), barrel=barrel(), crate=crate(), cross=cross(), tent=tent(), tent2=tent((214, 196, 150)), table=table(), sails=sail_pile(),
          rope=rope(), compass=compass(), shack=shackles(), house=V._f.prop_house(), church=V._f.prop_church(), pal=V._f.prop_palisade(),
-         palm=V._f.prop_palm(), hut=V._f.prop_hut())
+         palm=V._f.prop_palm(), hut=V._f.prop_hut(), disk=gold_disk())
 
 # ---------------- first-person hands (Cortes: steel gauntlets, black sleeves) ----------------
 def hands(d, bob, item=None, t=0.0):
@@ -295,20 +307,28 @@ def scene(si, li, img, t, p, lt):
         V.sky(d); V.clouds(d, t, 4)
         img.paste(coast(img, t, camz, 12.0)); d = ImageDraw.Draw(img)
         ships(img, t, camz, ((-4, 16), (3.5, 17), (0.5, 20)), 2.4)
-        objs = []
-        for wx, wz, k in ((-2.6, 6, "tent"), (2.8, 6.5, "tent2"), (-1.0, 8.5, "tent2"), (1.5, 9, "tent"), (-3.4, 9.5, "pal"), (3.4, 10, "pal"), (0.2, 7.5, "cross"),
-                          (-3.6, 4, "palm"), (3.8, 4.5, "palm")):
-            objs.append(billboard(img, k, wx, wz, camz, {"tent": 1.1, "tent2": 1.1, "pal": 0.6, "cross": 2.0, "palm": 2.6}[k]))
         if li == 0:
-            fr = billboard(img, "friar", -0.9, 3.6, camz, 1.7); s = billboard(img, "esp1", 1.0, 3.8, camz, 1.7, flip=True)
-            d = ImageDraw.Draw(img); lab(d, objs[6], "TRUE CROSS", dy=-10); lab(d, fr, "FRIAR", (255, 255, 255), (0, 0, 0))
-            V.tag(d, "VILLA RICA", 135, 280, F8, (0, 0, 0), (240, 220, 120)); V.tag(d, "DE LA VERA CRUZ", 135, 294, F8, (0, 0, 0), (240, 220, 120)); item = None
+            for wx, wz, k in ((-3.4, 6, "palm"), (3.6, 6.5, "palm"), (-2.4, 8, "tent"), (2.6, 8.5, "tent2")):
+                billboard(img, k, wx, wz, camz, {"tent": 1.1, "tent2": 1.1, "palm": 2.6}[k])
+            ev = billboard(img, "envoy", 0.4, 3.8, camz, 1.7, flip=True)
+            dk = [billboard(img, "disk", wx, 3.0, camz, 0.35, ground=max(0, 1 - p * 3) * 0.5) for wx in (-0.9, -0.4)]
+            d = ImageDraw.Draw(img); lab(d, ev, "MOCTEZUMA'S MESSENGER"); lab(d, dk[0], "GOLD", dy=-14)
+            V.tag(d, "AN EMPIRE INLAND", 135, 296, F8, (255, 255, 255), (120, 20, 20)); item = None
         else:
-            billboard(img, "table", 0.1, 3.0, camz, 0.55)
-            cs = [billboard(img, k, wx, 3.6, camz, 1.7, flip=wx > 0) for k, wx in (("bernal", -1.1), ("offi", 0.2), ("esp0", 1.2))]
-            d = ImageDraw.Draw(img); V.tag(d, "TOWN COUNCIL", 135, cs[1][1] + cs[1][3] + 6, F8)
-            if p > 0.45: V.bubble(d, "OUR CAPTAIN!", 135, 66, F8)
-            V.tag(d, "ANSWERS ONLY TO THE KING", 135, 300, F8, (255, 255, 255), (120, 20, 20)); item = None
+            objs = []
+            for wx, wz, k in ((-2.6, 6, "tent"), (2.8, 6.5, "tent2"), (-1.0, 8.5, "tent2"), (1.5, 9, "tent"), (-3.4, 9.5, "pal"), (3.4, 10, "pal"), (0.2, 7.5, "cross"),
+                              (-3.6, 4, "palm"), (3.8, 4.5, "palm")):
+                objs.append(billboard(img, k, wx, wz, camz, {"tent": 1.1, "tent2": 1.1, "pal": 0.6, "cross": 2.0, "palm": 2.6}[k]))
+            if li == 1:
+                fr = billboard(img, "friar", -0.9, 3.6, camz, 1.7); s = billboard(img, "esp1", 1.0, 3.8, camz, 1.7, flip=True)
+                d = ImageDraw.Draw(img); lab(d, objs[6], "TRUE CROSS", dy=-10); lab(d, fr, "FRIAR", (255, 255, 255), (0, 0, 0))
+                V.tag(d, "VILLA RICA", 135, 280, F8, (0, 0, 0), (240, 220, 120)); V.tag(d, "DE LA VERA CRUZ", 135, 294, F8, (0, 0, 0), (240, 220, 120)); item = None
+            else:
+                billboard(img, "table", 0.1, 3.0, camz, 0.55)
+                cs = [billboard(img, k, wx, 3.6, camz, 1.7, flip=wx > 0) for k, wx in (("bernal", -1.1), ("offi", 0.2), ("esp0", 1.2))]
+                d = ImageDraw.Draw(img); V.tag(d, "TOWN COUNCIL", 135, cs[1][1] + cs[1][3] + 6, F8)
+                if p > 0.45: V.bubble(d, "OUR CAPTAIN!", 135, 66, F8)
+                V.tag(d, "ANSWERS ONLY TO THE KING", 135, 300, F8, (255, 255, 255), (120, 20, 20)); item = None
     elif key == "plot":
         if li == 0:
             V.sky(d, (6, 8, 30), (30, 34, 70)); V.stars(d)
@@ -353,7 +373,8 @@ def scene(si, li, img, t, p, lt):
             sp = billboard(img, "sails", -1.2, 3.2, 0, 0.5); rp = billboard(img, "rope", 0.5, 3.0, 0, 0.3); cp = billboard(img, "compass", 1.4, 2.8, 0, 0.22)
             billboard(img, "esp0", -3.0, 4.2, 0, 1.7); billboard(img, "sailor", 3.0, 4.4, 0, 1.7, flip=True)
             d = ImageDraw.Draw(img); lab(d, sp, "SAILS", dy=-12); lab(d, rp, "ROPES", dy=-26); lab(d, cp, "COMPASSES", dy=24)
-            if p > 0.55: V.tag(d, "NO WAY BACK", 135, 66 + 0, F8, (255, 255, 255), (150, 30, 30))
+            V.tag(d, "NO WAY BACK TO CUBA", 135, 66, F8, (255, 255, 255), (150, 30, 30))
+            if p > 0.5: V.tag(d, "ONLY FORWARD", 135, 300, F8, (0, 0, 0), (240, 220, 120))
     elif key == "finale":
         if li == 0:
             V.sky(d); V.clouds(d, t, 3)
@@ -367,19 +388,31 @@ def scene(si, li, img, t, p, lt):
             if p > 0.55: d.text((52, 90), "FACT: SANK", font=F8, fill=(120, 230, 120))
             lab(d, wr[0], "SUNK", (255, 255, 255), (20, 50, 100), dy=-10)
             item = "sword"
-        else:
+        elif li == 1:
             camz = lt * 0.35; bob = math.sin(t * 7) * 1.2
-            V.sky(d, (60, 40, 90), (240, 150, 90));
+            V.sky(d, (60, 40, 90), (240, 150, 90))
             for cx, h, w in ((80, 60, 90), (200, 44, 80)):
                 d.polygon([(cx - w, HOR + 1), (cx - 10, HOR - h), (cx + 10, HOR - h), (cx + w, HOR + 1)], fill=(90, 70, 100))
             img.paste(V.floor(img, camz, 0, (150, 140, 90), (136, 126, 80), 0.6, (230, 160, 120), 20)); d = ImageDraw.Draw(img)
             for k in range(8): billboard(img, "palm", (-1) ** k * (2.6 + k % 3 * 0.6), 3 + k * 1.6, camz, 2.4)
-            for k, (key2, wx, wz) in enumerate((("esp0", -0.8, 4.5), ("esp1", 0.7, 5.4), ("horse", -0.2, 7.0), ("sailor", 1.0, 8.0), ("esp0", -1.0, 9.0))):
-                billboard(img, key2, wx, wz + camz, camz, 1.2 if key2 == "horse" else 1.7, flip=wx > 0)
-            d = ImageDraw.Draw(img)
-            V.big_title(d, [("NO WAY BACK", K, (240, 220, 120))], F16, 70)
-            if p > 0.45: V.tag(d, "FOLLOW FOR MORE HISTORY", 135, 110, F8, (255, 255, 255), (200, 30, 30))
+            al = []
+            for k, (key2, wx, wz) in enumerate((("esp0", -0.8, 4.5), ("war0", 0.7, 5.0), ("warO0", -1.4, 6.2), ("horse", -0.2, 7.0), ("war1", 1.2, 7.6), ("esp1", -0.9, 9.0))):
+                al.append(billboard(img, key2, wx, wz + camz, camz, 1.2 if key2 == "horse" else 1.7, flip=wx > 0))
+            d = ImageDraw.Draw(img); lab(d, al[1], "NATIVE ALLIES", (255, 255, 255), (0, 0, 0))
+            V.tag(d, "TO TENOCHTITLAN", 135, 66, F8, (0, 0, 0), (240, 220, 120))
+            if p > 0.5: V.tag(d, "1521: CAPITAL FALLS", 108, 240, F8, (255, 255, 255), (150, 30, 30))
             item = "sword"
+        else:
+            d.rectangle((0, 0, LW, VIEWB), fill=(110, 40, 30))
+            img.paste(V.floor(img, 0, 0, (150, 110, 70), (128, 92, 58), 0.5, (60, 30, 20), 9)); d = ImageDraw.Draw(img)
+            for wx in (-2.2, 2.2):
+                for wz in (3, 6, 9): V.pillar(d, wx, wz, 0, 0, (200, 180, 140), (150, 130, 100), 0.35, 3.2)
+            ch = billboard(img, "charles", 0.0, 4.2, 0, 1.7)
+            d = ImageDraw.Draw(img); lab(d, ch, "KING CHARLES", dy=-12)
+            V.big_title(d, [("NO WAY BACK", K, (240, 220, 120))], F16, 62)
+            V.tag(d, "GOVERNOR OF NEW SPAIN", 135, 158, F8, (255, 255, 255), (120, 20, 20))
+            if p > 0.45: V.tag(d, "FOLLOW FOR MORE HISTORY", 135, 182, F8, (255, 255, 255), (200, 30, 30))
+            item = "scroll"
     return d, bob, item
 
 # ---------------- frame ----------------
