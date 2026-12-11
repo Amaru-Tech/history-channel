@@ -22,7 +22,7 @@ CHECK = "check" in sys.argv
 # (plot to seize a ship, ships beached as "unseaworthy"), National Geographic 2018 (scuttled, not burned; 11 ships, one sent to Spain).
 STORY = [
  dict(key="title", year="1519", place="VERACRUZ", obj="LEAD THE EXPEDITION", lines=[
-  ("{Cortés} breaks the rules. {Hernán} {Cortés}, and the ships he sank.", "Cortés Breaks the Rules: Hernán Cortés and the ships he sank", {"gold": 11}),
+  ("The man who broke the rules. {Hernán} {Cortés}, and the ships he sank.", "The man who broke the rules: Hernán Cortés, and the ships he sank", {"gold": 11}),
   ("My name is {Hernán} {Cortés}. I defied my own governor, and then I found a way to make it legal.",
    "My name is Hernán Cortés. I defied my own governor, and then I found a way to make it legal.", {})]),
  dict(key="cuba", year="1518", place="SANTIAGO DE CUBA", obj="TAKE COMMAND", lines=[
@@ -61,10 +61,29 @@ STORY = [
 # ---------------- narration: piper ryan-high, names as raw IPA with English-trained phonemes ----------------
 IPA = {"Hernán": "hɛɹnˈɑːn", "Cortés": "kɔːɹtˈɛs", "Velázquez": "vɛlˈɑːskɛs", "Villa": "vˈiːjə", "Rica": "ɹˈiːkə", "de": "deɪ", "la": "lɑː", "Vera": "vˈɛɹɑː", "Cruz": "kɹˈuːz"}
 LS = 0.92
-def tts(text, path):
+NAME_PAUSE = 0.3  # Jorge (ep 15 review): always a clear pause after every proper name, so the name can be identified
+def _piper(text, path):
     t = re.sub(r"\{([^}]+)\}", lambda m: f"[[ {IPA[m.group(1)]} ]]", text)
     subprocess.run(["python3", "-m", "piper", "-m", X["VOICE"], "-f", path, "--length_scale", str(LS), "--sentence_silence", "0.2"],
                    input=t.encode(), check=True, capture_output=True)
+def tts(text, path):
+    """Splits the line right after each name group ({A} {B}); the name stays inline with the words before it,
+    then NAME_PAUSE seconds of silence follow before the rest of the sentence."""
+    import wave
+    segs = [x.strip() for x in re.split(r"((?:\{[^}]+\}\s*)+[,.!?:]?)", text)]
+    parts = []
+    for x in segs:
+        if not x: continue
+        if parts and not re.search(r"\}[,.!?:]?$", parts[-1]) : parts[-1] += " " + x
+        else: parts.append(x)
+    pcm, prm = b"", None
+    for k, x in enumerate(parts):
+        named = re.search(r"\}[,.!?:]?$", x) and k < len(parts) - 1
+        if named and x.endswith("}"): x += ","
+        _piper(x, path + f".seg{k}.wav"); w = wave.open(path + f".seg{k}.wav"); prm = w.getparams(); pcm += w.readframes(w.getnframes()); w.close()
+        os.remove(path + f".seg{k}.wav")
+        if named: pcm += b"\x00" * (int(prm.framerate * NAME_PAUSE) * prm.sampwidth)
+    w = wave.open(path, "wb"); w.setparams(prm); w.writeframes(pcm); w.close()
 
 # ---------------- sprites ----------------
 STEEL, STEEL_D, STEEL_L = (170, 176, 186), (110, 116, 128), (220, 224, 232)

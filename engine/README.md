@@ -41,3 +41,7 @@ top-down maps for geography, 8-bit sound effects (sfx8.py) and the black caption
 - Template: build_ep14.py (STORY with per-line HUD events, scene() per scene key, run/check/durs modes). load13.py loads all
   sprites, maps, music() and wavdur() from the earlier episodes. Title card: big yellow title, years, main figure sc=2 with name label.
 - Keep the 22 px safe margin (88 px final) for labels, characters and captions; V.tag() and V.bubble() clamp to it.
+- Pause after names (Jorge, ep 15 review, ALWAYS): every proper name or name group ({Hernán} {Cortés}) is followed by a clear
+  pause (NAME_PAUSE = 0.3 s), otherwise the line sounds run-together and the name is lost. Use tts() from build_ep15.py: it cuts
+  the line right after each name group (the name stays inline with the words before it) and inserts the silence.
+  Never start a line with a lone name ("{Cortés} breaks the rules" garbled); put a few words before it.
