@@ -12,6 +12,8 @@ Retro 16-bit pixel-art history Shorts (1080x1920, 30 fps, English narration, chi
     pip install --break-system-packages piper-tts
     mkdir -p voice_en && cd voice_en && curl -sL -o v.tgz https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-high.tar.gz && tar xzf v.tgz && rm v.tgz && cd ..
     export HC_DIR=$PWD
+    # female narrator (episodes told by a woman):
+    mkdir -p voice_f && cd voice_f && curl -sL -o v.tgz https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz && tar xzf v.tgz && rm v.tgz && cd ..
 
 ## New episode
 1. Copy build5.py to buildN.py. Change OUT (outN) and FINAL (epNN_slug_EN.mp4).
@@ -45,3 +47,6 @@ top-down maps for geography, 8-bit sound effects (sfx8.py) and the black caption
   pause (NAME_PAUSE = 0.3 s), otherwise the line sounds run-together and the name is lost. Use tts() from build_ep15.py: it cuts
   the line right after each name group (the name stays inline with the words before it) and inserts the silence.
   Never start a line with a lone name ("{Cortés} breaks the rules" garbled); put a few words before it.
+- Female narrator (Jorge, ep 16 review): when the episode's first-person narrator is a woman, she must sound like one. Use piper
+  en-us-lessac-medium (voice_f/, setup above) with VOICE and LS set in the episode script as in build_ep16.py. Lessac speaks slower
+  than ryan: LS 0.9, keep lines short; at 0.85 names garbled in the whisper check. Spanish i in names: use short ɪ (Martín = mɑːɹtˈɪn).

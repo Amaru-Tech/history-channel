@@ -25,58 +25,59 @@ CHECK = "check" in sys.argv
 # AHA "Dona Marina" (Cortes mentions her only twice in his letters); Tabscoob (Battle of Centla, March 1519, 20 women).
 STORY = [
  dict(key="title", year="1519", place="NEW SPAIN", obj="SPEAK FOR TWO WORLDS", lines=[
-  ("The woman who spoke for two worlds. {Malintzin}, also known as {La} {Malinche}.",
-   "The woman who spoke for two worlds: Malintzin, also known as La Malinche.", {"gold": 3}),
-  ("My name is {Malintzin}. I was sold as a slave, and I became the voice of a conquest.",
-   "My name is Malintzin. I was sold as a slave, and I became the voice of a conquest.", {})]),
+  ("The woman who spoke for two worlds. {Malintzin}, called {La} {Malinche}.",
+   "The woman who spoke for two worlds: Malintzin, called La Malinche.", {"gold": 3}),
+  ("My name is {Malintzin}. I was sold as a slave, and became the voice of a conquest.",
+   "My name is Malintzin. I was sold as a slave, and became the voice of a conquest.", {})]),
  dict(key="sold", year="c.1510", place="GULF COAST", obj="SURVIVE", lines=[
-  ("I was born around fifteen hundred, on the Gulf coast of Mexico. I spoke Nahuatl, the language of the Aztecs.",
-   "I was born around 1500 on the Gulf coast of Mexico. I spoke Nahuatl, the language of the Aztecs.", {"gold": 1}),
-  ("As a girl, I was sold to traders, and taken to the Maya town of {Potonchán}. There I learned Maya.",
-   "As a girl, I was sold to traders and taken to the Maya town of Potonchán. There I learned Maya.", {"hp": 60, "gold": 2, "obj": "LEARN MAYA", "done": True})]),
+  ("I was born around fifteen hundred, on the Gulf coast. I spoke Nahuatl, the Aztec language.",
+   "I was born around 1500 on the Gulf coast. I spoke Nahuatl, the Aztec language.", {"gold": 1}),
+  ("As a girl, I was sold to traders, and taken to the Maya town of {Potonchán}, where I learned Maya.",
+   "As a girl, I was sold to traders and taken to the Maya town of Potonchán, where I learned Maya.", {"hp": 60, "gold": 2, "obj": "LEARN MAYA", "done": True})]),
  dict(key="gift", year="MAR 1519", place="POTONCHAN", obj="SURVIVE", lines=[
   ("In fifteen nineteen, Spanish ships arrived. After a battle, the Maya lords gave them twenty women.",
    "In 1519, Spanish ships arrived. After a battle, the Maya lords gave them twenty women.", {"hp": 50}),
-  ("I was one of them. The Spanish baptized me, and named me {Marina}.",
-   "I was one of them. The Spanish baptized me and named me Marina.", {"done": True})]),
+  ("I was one of them. They baptized me, and named me {Marina}.",
+   "I was one of them. They baptized me and named me Marina.", {"done": True})]),
  dict(key="chain", year="APR 1519", place="SAN JUAN DE ULUA", obj="TRANSLATE", lines=[
   ("The Spanish had one interpreter, {Jerónimo} {de} {Aguilar}. He spoke Maya, but not Nahuatl.",
    "The Spanish had one interpreter, Jerónimo de Aguilar. He spoke Maya, but not Nahuatl.", {}),
   ("So every word passed through two people. Nahuatl to Maya, through me. Maya to Spanish, through him.",
    "So every word passed through two people. Nahuatl to Maya, through me. Maya to Spanish, through him.", {"done": True})]),
  dict(key="spanish", year="1519", place="ROAD INLAND", obj="LEARN SPANISH", lines=[
-  ("Within months, I learned Spanish. Now I spoke for {Cortés} directly, and I advised him.",
-   "Within months, I learned Spanish. Now I spoke for Cortés directly, and I advised him.", {"gold": 3, "hp": 70, "done": True}),
-  ("A Spanish soldier wrote that the natives even called {Cortés} by my name. {Malinche}.",
-   "A Spanish soldier wrote that the natives even called Cortés by my name: Malinche.", {})]),
+  ("Within months, I learned Spanish. Now I translated alone, and I gave advice.",
+   "Within months, I learned Spanish. Now I translated alone, and I gave advice.", {"gold": 3, "hp": 70, "done": True}),
+  ("A Spanish soldier wrote that the natives called {Cortés} by my name. {Malinche}.",
+   "A Spanish soldier wrote that the natives called Cortés by my name: Malinche.", {})]),
  dict(key="meeting", year="NOV 8 1519", place="TENOCHTITLAN", obj="MEET THE EMPEROR", lines=[
-  ("On November eighth, fifteen nineteen, I stood between {Cortés}, and the emperor, {Moctezuma}.",
-   "On November 8, 1519, I stood between Cortés and the emperor Moctezuma.", {}),
+  ("In November fifteen nineteen, I stood between {Cortés}, and the emperor, {Moctezuma}.",
+   "In November 1519, I stood between Cortés and the emperor Moctezuma.", {}),
   ("Every word of that meeting passed through me.", "Every word of that meeting passed through me.", {"done": True})]),
  dict(key="codex", year="1520-1550", place="NEW SPAIN", obj="BE REMEMBERED", lines=[
   ("In his letters, {Cortés} mentioned me only twice.", "In his letters, Cortés mentioned me only twice.", {}),
-  ("But native painters drew me again and again, at the center of events.",
-   "But native painters drew me again and again, at the center of events.", {"done": True})]),
+  ("But native painters put me at the center.", "But native painters put me at the center.", {"done": True})]),
  dict(key="finale", year="1522-1529", place="NEW SPAIN", obj="A NEW LIFE", lines=[
   ("In fifteen twenty-two, I had a son with {Cortés}. We named him {Martín}.",
    "In 1522, I had a son with Cortés. We named him Martín.", {"hp": 90, "done": True}),
-  ("I later married a conquistador, and died young, around fifteen twenty-nine.",
-   "I later married a conquistador, and died young, around 1529.", {"obj": "REST", "hp": 0}),
-  ("Some call me a traitor. Others, a survivor. But without my voice, these two worlds could not have spoken.",
-   "Some call me a traitor. Others, a survivor. But without my voice, these two worlds could not have spoken.", {"obj": "SPEAK FOR TWO WORLDS", "done": True})]),
+  ("Later I married a conquistador, and died young, around fifteen twenty-nine.",
+   "Later I married a conquistador, and died young, around 1529.", {"obj": "REST", "hp": 0}),
+  ("Some call me a traitor. Others, a survivor. But without my voice, two worlds could not have spoken.",
+   "Some call me a traitor. Others, a survivor. But without my voice, two worlds could not have spoken.", {"obj": "SPEAK FOR TWO WORLDS", "done": True})]),
 ]
 
 # ---------------- narration: piper ryan-high, names as raw IPA with English-trained phonemes ----------------
 IPA = {"Malintzin": "mɑːlˈiːntsiːn", "La": "lɑː", "Malinche": "mɑːlˈiːntʃeɪ", "Potonchán": "pˌoʊtoʊntʃˈɑːn", "Marina": "mɑːɹˈiːnə",
        "Jerónimo": "hɛɹˈoʊniːmoʊ", "de": "deɪ", "Aguilar": "ɑːɡiːlˈɑːɹ", "Cortés": "kɔːɹtˈɛs", "Moctezuma": "mˌɑktəzˈuːmə",
-       "Martín": "mɑːɹˈtiːn", "Díaz": "dˈiːɑːs"}
+       "Martín": "mɑːɹtˈɪn", "Díaz": "dˈiːɑːs"}
 WORD = {}  # <word>: inline IPA without a name pause. "Nahuatl" reads well as plain English (whisper check)
-LS = 0.92
+LS = 0.9  # lessac at 0.85 garbled names in the whisper check; 0.9 plus shorter lines keeps 75-90 s
+# Jorge (ep 16 review): the narrator is a woman, so she gets a female voice: piper en-us-lessac-medium (voice_f/, see README).
+VOICE = f"{D}/voice_f/en-us-lessac-medium.onnx"
 NAME_PAUSE = 0.3  # Jorge (ep 15 review): always a clear pause after every proper name, so the name can be identified
 def _piper(text, path):
     t = re.sub(r"\{([^}]+)\}", lambda m: f"[[ {IPA[m.group(1)]} ]]", text)
     t = re.sub(r"<([^>]+)>", lambda m: f"[[ {WORD[m.group(1)]} ]]", t)
-    subprocess.run(["python3", "-m", "piper", "-m", X["VOICE"], "-f", path, "--length_scale", str(LS), "--sentence_silence", "0.2"],
+    subprocess.run(["python3", "-m", "piper", "-m", VOICE, "-f", path, "--length_scale", str(LS), "--sentence_silence", "0.2"],
                    input=t.encode(), check=True, capture_output=True)
 def tts(text, path):
     """Splits the line right after each name group ({A} {B}); the name stays inline with the words before it,
@@ -514,7 +515,7 @@ for si, S in enumerate(STORY):
     for li, (sp, cap, ev) in enumerate(S["lines"]):
         raw = f"{OUT}/a{si}_{li}.wav"; pad = f"{OUT}/p{si}_{li}.wav"; tts(sp, raw)
         gap = 0.6 if li == len(S["lines"]) - 1 else 0.35
-        if si == len(STORY) - 1 and li == len(S["lines"]) - 1: gap = 2.4
+        if si == len(STORY) - 1 and li == len(S["lines"]) - 1: gap = 2.0
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", f"aresample=44100,apad=pad_dur={gap}", "-ac", "1", pad], check=True)
         dur = round(X["wavdur"](pad) * FPS) / FPS
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", pad, "-t", f"{dur:.4f}", "-af", f"apad=whole_dur={dur:.4f}", f"{pad}.fit.wav"], check=True)
