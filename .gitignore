@@ -1,3 +1,5 @@
 engine/out*/
 engine/voice_en/
 engine/*.mp4
+engine/asr/
+__pycache__/
