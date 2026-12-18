@@ -34,7 +34,16 @@ Retro 16-bit pixel-art history Shorts (1080x1920, 30 fps, English narration, chi
 - Labels never overlap each other, map titles or sprites. Keep scale consistent: main characters sc=2.
 - Safe margin (episode 12 review): nothing with a name, no character and no map within 44 px of the side edges of the 540 canvas (88 px in the final frame). build_ep12.py enforces it in label(), put() and bubble(); maps are 452 px wide at x=44.
 
-## First-person format (from episode 14, Jorge, Dec 2026)
+## Format decision (Jorge, Dec 18 2026): back to the original format from episode 18
+The first-person game format (episodes 14-17) did not perform well. From episode 18 on, use the ORIGINAL third-person format
+of episodes 1-13: an off-screen narrator (piper en-us-ryan-high, LS 0.92), scenes with characters seen from the side, 540x960
+canvas, no first-person hands, no Doom HUD, no objectives. Template: copy build_ep13.py (the latest third-person script) and
+follow "New episode" and the checklists above. Keep the rules that are not tied to the format: title line and title card first,
+pause after names (tts() logic from build_ep15.py), IPA names checked with whisper, 75-90 s, 44 px safe margin on the 540 canvas,
+FOLLOW FOR MORE HISTORY on the last frame. Sprites drawn for episodes 14-17 (Aztecs, Tlaxcalans, Malintzin, temples) can be
+reused by importing their functions; they are 52x84 like the rest. The section below is kept only as a record.
+
+## First-person format (episodes 14-17 only, retired)
 Shorts now use the long-form presentation, adapted to 9:16: the story is told in first person by the episode's main figure,
 seen as a retro first-person game (fps.py from the long-form branch, patched for a 270x480 canvas by fpsv.py, scaled x4),
 with a Doom-style HUD (health, the narrator's face, a counter, year, place), OBJECTIVE / OBJECTIVE COMPLETE boxes, MOBA-style
