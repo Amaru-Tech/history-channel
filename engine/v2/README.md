@@ -1,0 +1,19 @@
+# Format v2 (Dec 2026): 50-60 s explainer shorts
+
+Approved by Jorge on 19 Dec 2026 with the remake of episode 1. Replaces the pixel-art / first-person format for new posts.
+
+Rules
+- 50 to 60 seconds. Hook on screen from frame 0, one story, the most surprising verified facts, no title card, never "Episode X of 60".
+- End with a question that invites comments ("Who deserved the reward?") plus "Tell us in the comments".
+- Narration: piper en-us-ryan-high (channel voice), length_scale 0.92, 0.3 s pause after names, names as {Name} with IPA in the episode's IPA dict, checked with whisper speech-to-text.
+- 1080x1920, 30 fps, Inter font, minimalist moving graphics with recognisable period details (caravels with red-cross sails, the nao, banner of Castile, Portuguese shield, 15th-century figures, old maps, coins). Reusable drawings live in hist_art.py; add new ones there.
+- Fixed history palette: Night #16130F background, Parchment #F3EBDD text, Dust #8C8274 secondary, Gold #D9A441 main accent, Crimson #B3412F conflict/loss, Sea #3E6E7E water/maps, Panel #2A251E cards. Use no other colours.
+- Music: music.py (soft marimba loop), ducked under the voice with mixdown.py, loudnorm -14 LUFS.
+
+Layout to restore in a workspace: copy these files to /home/claude (scripts import from there), put piper's en-us-ryan-high voice in /home/claude/voice_en/, then per episode:
+  mkdir /home/claude/hepNN; write hepNN/script.py (IPA dict + list L of (cue_id, line); the first letter of cue_id is the scene)
+  python3 tts_history.py /home/claude/hepNN      -> voice.wav + cues.json (aim 50-60 s total)
+  copy ep01_render.py to hepNN/render.py, change EP and the scenes; python3 hepNN/render.py stills t1 t2 ...  (check frames)
+  python3 music.py <dur+2> hepNN/music.wav; add pops/dings to the voice (see ep01 notes), python3 mixdown.py voice_sfx.wav mix.wav music.wav <dur>
+  python3 hepNN/render.py hepNN/v.mp4; mux with loudnorm I=-14 TP=-1.5, aac 192k 48 kHz.
+Finished videos go to videos/v2/epNN_slug_EN.mp4.
