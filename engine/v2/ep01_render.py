@@ -152,11 +152,24 @@ def scene_outro(cr, t):
     text(cr, "the name America.", 0, 100, 84, GOLDH, clamp(k)*fe); cr.restore()
     person(cr, W/2, 340, 0.9, seg(t, S("o1")-0.2, S("o1")+0.3)*fe*(1 - seg(t, S("o2")-0.2, S("o2")+0.2)), hat=True)
     q = seg(t, S("o2"), S("o2")+0.4)*fe
-    text(cr, "Who deserved the reward?", W/2, 1180, 68, PARCH, q)
-    tag(cr, "Columbus", 300, 1360, 54, PARCH, seg(t, S("o2")+0.5, S("o2")+0.9)*fe)
-    tag(cr, "Rodrigo", 780, 1360, 54, GOLDH, seg(t, S("o2")+0.7, S("o2")+1.1)*fe)
-    text(cr, "or", W/2, 1350, 44, DUST, seg(t, S("o2")+0.6, S("o2")+1.0)*fe, False)
-    text(cr, "Tell us in the comments", W/2, 1560, 48, GOLDH, seg(t, S("o2")+1.2, S("o2")+1.6)*fe, False)
+    text(cr, "Who deserved the reward?", W/2, 1110, 68, PARCH, q)
+    ca = seg(t, S("o2")+0.5, S("o2")+0.9)*fe; ra = seg(t, S("o2")+0.7, S("o2")+1.1)*fe
+    person(cr, 250, 1300, 1.0, ca, hat=True)
+    lookout_icon(cr, 760, 1430, ra)
+    tag(cr, "Columbus", 250, 1530, 46, PARCH, ca)
+    tag(cr, "Rodrigo, the lookout", 760, 1530, 46, GOLDH, ra)
+    text(cr, "or", 448, 1520, 44, DUST, seg(t, S("o2")+0.6, S("o2")+1.0)*fe, False)
+    text(cr, "Tell us in the comments", W/2, 1700, 48, GOLDH, seg(t, S("o2")+1.2, S("o2")+1.6)*fe, False)
+
+def lookout_icon(cr, x, y, a):
+    """Mast with crow's nest and the lookout pointing at land (bottom of mast at y)."""
+    if a <= 0.01: return
+    cr.set_source_rgba(*DUST, a); cr.set_line_width(10)
+    cr.move_to(x, y); cr.line_to(x, y - 160); cr.stroke()
+    cr.rectangle(x - 34, y - 130, 68, 34); cr.fill()
+    cr.set_source_rgba(*PARCH, a); cr.arc(x, y - 150, 18, 0, 2*math.pi); cr.fill()
+    cr.set_line_width(8); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(x - 10, y - 140); cr.line_to(x - 58, y - 182); cr.stroke()
 
 def frame(cr, t):
     cr.set_source_rgb(*NIGHT); cr.paint()
