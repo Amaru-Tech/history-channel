@@ -117,3 +117,15 @@ def waves(cr, y, a, t):
         for i in range(0, 1100, 20):
             cr.line_to(i, yy + 6*math.sin(i/40 + t*2 + row))
         cr.stroke()
+
+def papal_tiara(cr, x, y, s, a):
+    """Papal tiara: beehive crown with three gold bands and a small cross. (x, y) = bottom centre."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*PARCH, a)
+    cr.move_to(-50, 0); cr.curve_to(-58, -70, -36, -128, 0, -132); cr.curve_to(36, -128, 58, -70, 50, 0); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*GOLDH, a)
+    for yy, hw in ((-12, 52), (-52, 52), (-92, 42)):
+        cr.rectangle(-hw, yy - 9, 2*hw, 16); cr.fill()
+    cr.rectangle(-4, -164, 8, 34); cr.fill(); cr.rectangle(-14, -154, 28, 8); cr.fill()
+    cr.restore()

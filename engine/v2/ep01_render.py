@@ -4,7 +4,7 @@ _argv = sys.argv; sys.argv = ["x", "none"]
 from pizza import rbar, line
 from render2 import cairo, W, H, FPS, clamp, ease, back, seg, text, dot, hx
 sys.argv = _argv
-from hist_art import caravel, castile, portugal, person, americas, oldworld, coin, tag, waves
+from hist_art import papal_tiara, caravel, castile, portugal, person, americas, oldworld, coin, tag, waves
 NIGHT, PARCH, DUST = hx("#16130F"), hx("#F3EBDD"), hx("#8C8274")
 GOLDH, CRIMSON, SEA, PANEL = hx("#D9A441"), hx("#B3412F"), hx("#3E6E7E"), hx("#2A251E")
 EP = "/home/claude/hep01"
@@ -84,7 +84,7 @@ def scene_sailor(cr, t):
     person(cr, 290, 700, 1.0, rb, hat=False)
     tag(cr, "Rodrigo de Triana", 290, 920, 40, PARCH, rb)
     text(cr, "saw land first", 290, 985, 36, DUST, rb, False)
-    ca = seg(t, S("s3"), S("s3")+0.4)*out
+    ca = seg(t, S("s2")+0.3, S("s2")+0.7)*out
     person(cr, 790, 700, 1.0, ca, hat=True)
     tag(cr, "Columbus", 790, 920, 40, PARCH, ca)
     text(cr, "\"saw a light\"", 790, 985, 36, DUST, ca, False)
@@ -92,35 +92,37 @@ def scene_sailor(cr, t):
     rw = seg(t, S("s2"), S("s2")+0.4)*out
     text(cr, "The reward", W/2, 1120, 52, DUST, rw, False)
     text(cr, "10,000 maravedís", W/2, 1220, 80, GOLDH, rw)
-    text(cr, "every year, for life", W/2, 1295, 46, PARCH, seg(t, S("s2")+1.8, S("s2")+2.2)*out, False)
-    mv = seg(t, S("s3")+2.0, S("s3")+3.4)
+    text(cr, "every year, for life", W/2, 1295, 46, PARCH, seg(t, S("s2")+0.6, S("s2")+1.0)*out, False)
+    mv = seg(t, S("s2")+1.4, S("s2")+2.5)
     for i in range(6):
         cx0, cx1 = 290 + (i % 3 - 1)*50, 790 + (i % 3 - 1)*50
         cy = 1430 + (i // 3)*70
         x = cx0 + (cx1 - cx0)*mv
-        coin(cr, x, cy - 40*math.sin(mv*math.pi), 30, rw*seg(t, S("s2")+0.6+0.08*i, S("s2")+0.9+0.08*i))
+        coin(cr, x, cy - 40*math.sin(mv*math.pi), 30, rw*seg(t, S("s2")+0.3+0.08*i, S("s2")+0.6+0.08*i))
 
-    kept = seg(t, S("s3")+3.2, S("s3")+3.6)*out
+    kept = seg(t, S("s2")+2.3, S("s2")+2.7)*out
     text(cr, "Columbus kept it", W/2, 1680, 60, CRIMSON, kept)
 
 def scene_line(cr, t):
     a = seg(t, S("t1")-0.3, S("t1")+0.2)*(1 - seg(t, S("n1")-0.5, S("n1")-0.1))
-    text(cr, "1494", W/2, 420, 120, GOLDH, a)
-    text(cr, "One line split the world", W/2, 520, 60, PARCH, a)
+    papal_tiara(cr, W/2, 300, 0.9, seg(t, S("t1")+0.3, S("t1")+0.8)*a)
+    text(cr, "1493", W/2, 430, 110, GOLDH, a)
+    text(cr, "The Pope split the world", W/2, 525, 60, PARCH, a)
+    text(cr, "Pope Alexander VI", W/2, 600, 42, DUST, seg(t, S("t1")+0.6, S("t1")+1.0)*a, False)
     gx, gy, gr = W/2, 1060, 380
     cr.set_source_rgba(*SEA, 0.35*a); cr.arc(gx, gy, gr, 0, 2*math.pi); cr.fill()
     cr.save(); cr.arc(gx, gy, gr, 0, 2*math.pi); cr.clip()
     americas(cr, gx - 330, gy - 330, 300, 620, a*0.9)
     oldworld(cr, gx + 60, gy - 300, 320, 560, a*0.9)
-    lp = seg(t, S("t1")+0.8, S("t1")+2.0)
+    lp = seg(t, S("t1")+1.4, S("t1")+2.8)
     if lp > 0:
         cr.set_source_rgba(*CRIMSON, a); cr.set_line_width(8); cr.set_dash([26, 16])
         cr.move_to(gx - 20, gy - gr); cr.line_to(gx - 20, gy - gr + 2*gr*lp); cr.stroke(); cr.set_dash([])
     cr.restore()
-    la = seg(t, S("t1")+1.8, S("t1")+2.3)*a
+    la = seg(t, S("t2")-0.1, S("t2")+0.4)*a
     castile(cr, 150, 1500, 90, la); text(cr, "SPAIN", 195, 1660, 54, GOLDH, la); text(cr, "west", 195, 1715, 38, DUST, la, False)
     portugal(cr, 840, 1490, 90, la); text(cr, "PORTUGAL", 885, 1660, 54, PARCH, la); text(cr, "east", 885, 1715, 38, DUST, la, False)
-    text(cr, "Treaty of Tordesillas", W/2, 1830, 50, DUST, seg(t, S("t1")+2.6, S("t1")+3.0)*a, False)
+    text(cr, "1494: line moved by the Treaty of Tordesillas", W/2, 1830, 40, DUST, seg(t, S("t2")+1.0, S("t2")+1.4)*a, False)
 
 def scene_name(cr, t):
     a = seg(t, S("n1")-0.3, S("n1")+0.2)*(1 - seg(t, S("o1")-0.5, S("o1")-0.1))
@@ -146,20 +148,22 @@ def scene_name(cr, t):
 def scene_outro(cr, t):
     fe = 1 - seg(t, DUR-0.7, DUR-0.1)
     text(cr, "Columbus died in 1506.", W/2, 600, 70, DUST, seg(t, S("o1")-0.2, S("o1")+0.2)*fe, False)
-    k = seg(t, S("o1")+1.8, S("o1")+2.3, back)
+    k = seg(t, S("o1")+1.9, S("o1")+2.4, back)
     cr.save(); cr.translate(W/2, 760); cr.scale(0.6+0.4*k, 0.6+0.4*k)
-    text(cr, "He never heard", 0, 0, 84, GOLDH, clamp(k)*fe)
-    text(cr, "the name America.", 0, 100, 84, GOLDH, clamp(k)*fe); cr.restore()
+    text(cr, "Still sure he had", 0, 0, 84, GOLDH, clamp(k)*fe)
+    text(cr, "reached Asia.", 0, 100, 84, GOLDH, clamp(k)*fe); cr.restore()
     person(cr, W/2, 340, 0.9, seg(t, S("o1")-0.2, S("o1")+0.3)*fe*(1 - seg(t, S("o2")-0.2, S("o2")+0.2)), hat=True)
     q = seg(t, S("o2"), S("o2")+0.4)*fe
-    text(cr, "Who deserved the reward?", W/2, 1110, 68, PARCH, q)
+    text(cr, "Who deserved the name?", W/2, 1110, 68, PARCH, q)
     ca = seg(t, S("o2")+0.5, S("o2")+0.9)*fe; ra = seg(t, S("o2")+0.7, S("o2")+1.1)*fe
     person(cr, 250, 1300, 1.0, ca, hat=True)
-    lookout_icon(cr, 760, 1430, ra)
+    person(cr, 760, 1300, 1.0, ra, hat=False, col=SEA)
     tag(cr, "Columbus", 250, 1530, 46, PARCH, ca)
-    tag(cr, "Rodrigo, the lookout", 760, 1530, 46, GOLDH, ra)
+    tag(cr, "Amerigo Vespucci", 760, 1530, 46, GOLDH, ra)
+    text(cr, "saw a new world", 760, 1600, 36, DUST, ra, False)
+    text(cr, "got there first", 250, 1600, 36, DUST, ca, False)
     text(cr, "or", 448, 1520, 44, DUST, seg(t, S("o2")+0.6, S("o2")+1.0)*fe, False)
-    text(cr, "Tell us in the comments", W/2, 1700, 48, GOLDH, seg(t, S("o2")+1.2, S("o2")+1.6)*fe, False)
+    text(cr, "Tell us in the comments", W/2, 1740, 48, GOLDH, seg(t, S("o2")+1.2, S("o2")+1.6)*fe, False)
 
 def lookout_icon(cr, x, y, a):
     """Mast with crow's nest and the lookout pointing at land (bottom of mast at y)."""
