@@ -2,6 +2,7 @@ import re, subprocess, wave, json, os, sys
 VOICE="/home/claude/voice_en/en-us-ryan-high.onnx"; LS=0.92; NAME_PAUSE=0.3
 _IPA_OLD={"Taíno":"tɑːˈiːnoʊ","hurakán":"huːɹɑːkˈɑːn","kanoa":"kɑːnˈoʊɑː","hamaka":"hɑːmˈɑːkɑː","barbakoa":"bɑːɹbɑːkˈoʊɑː","huracán":"uːɹɑːkˈɑːn","kasabi":"kɑːsˈɑːbiː"}
 sys.path.insert(0,sys.argv[1]); from script import L, IPA
+import script as _sc; PAUSE=getattr(_sc,'PAUSE',{})  # optional extra silence (s) before a cue
 EP=sys.argv[1]
 def piper(t,p):
     t=re.sub(r"\{([^}]+)\}",lambda m:f"[[ {IPA[m.group(1)]} ]]",t)
@@ -27,6 +28,7 @@ for cid,s in L:
     idx=np.where(np.abs(a)>0.01)[0]; a=a[max(0,idx[0]-200):idx[-1]+400]
     if prev and prev[0]!=cid[0]: t+=0.6
     elif prev: t+=0.4
+    t+=PAUSE.get(cid,0)
     cues[cid]=[round(t,3),round(t+len(a)/sr,3)]; parts.append((t,a)); t+=len(a)/sr; prev=cid
 total=t+1.4; v=np.zeros(int(total*sr))
 for st,a in parts: j=int(st*sr); v[j:j+len(a)]+=a

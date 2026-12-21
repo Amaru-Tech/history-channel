@@ -9,9 +9,11 @@ L=[
 ("f1","He took the ship apart, and built a fort with its timbers."),
 ("f2","He named it {La Navidad}. Christmas."),
 ("f3","39 men stayed behind, to look for gold."),
-("r1","In November 1493, Columbus came back with 17 ships."),
+("r1","Almost a year later, in November 1493, Columbus came back with 17 ships."),
 ("r2","He fired two cannons. No one answered."),
 ("r3","The fort was burned. Every man was dead."),
 ("o1","The chief blamed another chief, {Caonabo}. Others blamed the men, for fighting over gold and women."),
-("o2","No one knows for sure where the fort stood. Who do you think was to blame?"),
+("o2","No one knows for sure where the fort stood."),
+("o3","Who do you think was to blame?"),
 ]
+PAUSE={"o3":1.0}

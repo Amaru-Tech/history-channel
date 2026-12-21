@@ -120,15 +120,16 @@ def scene_fort(cr, t):
 def scene_return(cr, t):
     al = seg(t, S("r1")-0.3, S("r1")+0.2)*(1 - seg(t, S("o1")-0.5, S("o1")-0.1))
     a1 = al*(1 - seg(t, S("r2")-0.3, S("r2")))
-    text(cr, "November 1493", W/2, 420, 90, GOLDH, al)
-    text(cr, "Columbus comes back", W/2, 510, 54, PARCH, a1, False)
+    text(cr, "Almost a year later", W/2, 320, 72, PARCH, al)
+    text(cr, "November 1493", W/2, 430, 90, GOLDH, seg(t, S("r1")+1.4, S("r1")+1.8)*al)
+    text(cr, "Columbus comes back", W/2, 515, 50, DUST, seg(t, S("r1")+2.6, S("r1")+3.0)*a1, False)
     sea(cr, 700, 1500, a1)
-    n = int(17*seg(t, S("r1")+0.8, S("r1")+3.2, lambda x: clamp(x)))
+    n = int(17*seg(t, S("r1")+3.0, S("r1")+5.0, lambda x: clamp(x)))
     for i in range(n):
         r, c = divmod(i, 6)
         x = 150 + c*155 + (r % 2)*70 - 20*math.sin(t + i)
         caravel(cr, x, 820 + r*210, 0.75, a1, kind="caravel" if i else "nao", flag=(i == 0))
-    text(cr, f"{n} ships", W/2, 1600, 72, PARCH, seg(t, S("r1")+0.8, S("r1")+1.2)*a1)
+    text(cr, f"{n} ships", W/2, 1600, 72, PARCH, seg(t, S("r1")+3.0, S("r1")+3.4)*a1)
     # cannons
     a2 = seg(t, S("r2")-0.1, S("r2")+0.3)*al*(1 - seg(t, S("r3")-0.3, S("r3")))
     for i, ft in enumerate((S("r2")+0.5, S("r2")+1.0)):
@@ -174,13 +175,13 @@ def scene_outro(cr, t):
         dot(cr, qx, qy, 12, GOLDH, clamp(qk)*m*(0.5 + 0.5*math.sin(t*4 + i)))
     text(cr, "?", 330, 640, 90, GOLDH, clamp(qk)*m)
     text(cr, "exact site: never confirmed", W/2, 1090, 42, DUST, seg(t, S("o2")+0.8, S("o2")+1.2)*fe, False)
-    q = seg(t, S("o2")+1.8, S("o2")+2.2)*fe
+    q = seg(t, S("o3")-0.1, S("o3")+0.3)*fe
     text(cr, "Who was to blame?", W/2, 1300, 80, GOLDH, q)
-    ca2 = seg(t, S("o2")+2.0, S("o2")+2.4)*fe
+    ca2 = seg(t, S("o3")+0.3, S("o3")+0.7)*fe
     tag(cr, "Caonabo", 300, 1480, 46, PARCH, ca2)
     text(cr, "or", W/2, 1470, 44, DUST, ca2, False)
     tag(cr, "the 39 men", 780, 1480, 46, PARCH, ca2)
-    text(cr, "Tell us in the comments", W/2, 1700, 52, GOLDH, seg(t, S("o2")+2.4, S("o2")+2.8)*fe, False)
+    text(cr, "Tell us in the comments", W/2, 1700, 52, GOLDH, seg(t, S("o3")+0.6, S("o3")+1.0)*fe, False)
 
 def frame(cr, t):
     cr.set_source_rgb(*NIGHT); cr.paint()
