@@ -17,3 +17,7 @@ Layout to restore in a workspace: copy these files to /home/claude (scripts impo
   python3 music.py <dur+2> hepNN/music.wav; add pops/dings to the voice (see ep01 notes), python3 mixdown.py voice_sfx.wav mix.wav music.wav <dur>
   python3 hepNN/render.py hepNN/v.mp4; mux with loudnorm I=-14 TP=-1.5, aac 192k 48 kHz.
 Finished videos go to videos/v2/epNN_slug_EN.mp4.
+
+Covers (Dec 21 2026): platforms take frame 0 as the cover, and a fade-in made every cover black.
+- Frame 0 must be fully drawn: no fade-in on the hook (a = out, not clamp(t/0.12)).
+- Export a cover: python3 hepNN/render.py stills <t>, at a moment with the hook text and the main drawing, save as videos/v2/epNN_slug_cover.jpg, and pass its raw GitHub URL as videoThumbnailUrl in createScheduledPost (or videoCoverMilliseconds).

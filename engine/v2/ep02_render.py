@@ -21,7 +21,7 @@ def wreck(cr, x, y, s, a, tilt):
 
 def scene_hook(cr, t):
     out = 1 - seg(t, S("b1")-0.5, S("b1")-0.1)
-    a = clamp(t/0.12)*out
+    a = out  # frame 0 fully drawn: platforms use it as the default cover
     text(cr, "Christmas Eve, 1492", W/2, 430, 64, DUST, a, False)
     text(cr, "Columbus lost", W/2, 540, 92, PARCH, a)
     text(cr, "his biggest ship.", W/2, 645, 92, GOLDH, a)

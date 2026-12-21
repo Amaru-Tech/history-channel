@@ -16,7 +16,7 @@ def sea(cr, y0, y1, a):
 
 def scene_hook(cr, t):
     out = 1 - seg(t, S("m1")-0.5, S("m1")-0.1)
-    a = clamp(t/0.12)*out
+    a = out  # frame 0 fully drawn: platforms use it as the default cover
     text(cr, "He found a new continent", W/2, 520, 74, PARCH, a)
     text(cr, "and never knew it.", W/2, 620, 90, GOLDH, a)
     sa = seg(t, S("h2")-0.2, S("h2")+0.3)*out
