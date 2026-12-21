@@ -13,8 +13,9 @@ def boom(d=0.9):
 def add(sig,t):
     j=int(t*sr); n=min(len(sig),len(out)-j); out[j:j+n]+=sig[:n]
 np.random.seed(2)
-add(thud(), S("h2")+2.0)
-add(pop(), S("h2")+2.0+0.1)
+add(pop(1100), S("h2")+0.1)
+add(thud(), S("h2")+3.3)
+add(pop(), S("h2")+3.4)
 add(pop(1000), S("b1")+0.1); add(pop(800), S("b1")+2.1)
 add(pop(600,0.12), S("b2")+0.45)
 add(pop(), S("g1")+0.9)

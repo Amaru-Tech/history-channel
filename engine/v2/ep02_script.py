@@ -1,7 +1,7 @@
 IPA={"The Taíno chief Guacanagarí":"ðə taɪˈiːnoʊ tʃˈiːf ɡwɑːkɑːnɑːɡɑːɹˈiː","Guacanagarí":"ɡwɑːkɑːnɑːɡɑːɹˈiː","Caonabo":"kɑːoʊnˈɑːboʊ","Taíno":"tɑːˈiːnoʊ","La Navidad":"lɑː nɑːviːdˈɑːd"}
 L=[
 ("h1","On Christmas Eve, 1492, Columbus lost his biggest ship."),
-("h2","Around midnight, the Santa María ran onto a reef, off the coast of today's Haiti."),
+("h2","Less than three months after reaching the Americas, the Santa María hit a reef, around midnight."),
 ("b1","Columbus was asleep on board. The helmsman had handed the tiller to a boy."),
 ("b2","Columbus had forbidden exactly that."),
 ("g1","{The Taíno chief Guacanagarí}, sent canoes to save the cargo."),

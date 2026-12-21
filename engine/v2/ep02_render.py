@@ -25,24 +25,24 @@ def scene_hook(cr, t):
     text(cr, "Christmas Eve, 1492", W/2, 430, 64, DUST, a, False)
     text(cr, "Columbus lost", W/2, 540, 92, PARCH, a)
     text(cr, "his biggest ship.", W/2, 645, 92, GOLDH, a)
-    moon(cr, 850, 820, 50, a*0.9)
+    moon(cr, 850, 870, 50, a*0.9)
     for i, (sx, sy) in enumerate(((180, 790), (330, 860), (620, 780), (980, 900), (90, 930))):
-        star(cr, sx, sy, 9 + 3*(i % 2), a*(0.5 + 0.5*math.sin(t*3 + i)), PARCH)
+        star(cr, sx, sy + 50, 9 + 3*(i % 2), a*(0.5 + 0.5*math.sin(t*3 + i)), PARCH)
     sea(cr, 1250, 1700, a)
     waves(cr, 1270, a, t)
-    hit = S("h2") + 2.0
+    hit = S("h2") + 3.3
     p = seg(t, 0.3, hit, lambda x: clamp(x))
     k = seg(t, hit, hit + 0.5, back)
     x = 900 - 420*p
     tilt = -0.22*clamp(k)
-    reef(cr, 300, 1262, 220, seg(t, S("h2")+0.4, S("h2")+1.0)*out)
+    reef(cr, 300, 1262, 220, seg(t, S("h2")+2.6, S("h2")+3.1)*out)
     wreck(cr, x, 1230 + 14*clamp(k), 1.5, a, tilt)
     text(cr, "Santa María", x + 20, 1360, 40, DUST, a*(1 - seg(t, hit, hit + 0.3)), False)
-    ma = seg(t, S("h2"), S("h2")+0.4)*out
+    ma = seg(t, S("h2")+3.5, S("h2")+3.9)*out
     text(cr, "around midnight", W/2, 1540, 56, PARCH, ma, False)
     ra = seg(t, hit, hit + 0.3)*out
     tag(cr, "REEF", 400, 1430, 54, CRIMSON, ra)
-    text(cr, "off the coast of today's Haiti", W/2, 1630, 46, DUST, seg(t, S("h2")+2.6, S("h2")+3.0)*out, False)
+    text(cr, "less than 3 months after reaching the Americas", W/2, 750, 40, PARCH, seg(t, S("h2"), S("h2")+0.4)*out, False)
 
 def scene_boy(cr, t):
     al = seg(t, S("b1")-0.3, S("b1")+0.2)*(1 - seg(t, S("g1")-0.5, S("g1")-0.1))
