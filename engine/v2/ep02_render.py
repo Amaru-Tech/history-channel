@@ -30,15 +30,15 @@ def scene_hook(cr, t):
         star(cr, sx, sy + 50, 9 + 3*(i % 2), a*(0.5 + 0.5*math.sin(t*3 + i)), PARCH)
     sea(cr, 1250, 1700, a)
     waves(cr, 1270, a, t)
-    hit = S("h2") + 3.3
+    hit = S("h3") + 1.9
     p = seg(t, 0.3, hit, lambda x: clamp(x))
     k = seg(t, hit, hit + 0.5, back)
     x = 900 - 420*p
     tilt = -0.22*clamp(k)
-    reef(cr, 300, 1262, 220, seg(t, S("h2")+2.6, S("h2")+3.1)*out)
+    reef(cr, 300, 1262, 220, seg(t, S("h3")+1.0, S("h3")+1.5)*out)
     wreck(cr, x, 1230 + 14*clamp(k), 1.5, a, tilt)
     text(cr, "Santa María", x + 20, 1360, 40, DUST, a*(1 - seg(t, hit, hit + 0.3)), False)
-    ma = seg(t, S("h2")+3.5, S("h2")+3.9)*out
+    ma = seg(t, S("h3"), S("h3")+0.4)*out
     text(cr, "around midnight", W/2, 1540, 56, PARCH, ma, False)
     ra = seg(t, hit, hit + 0.3)*out
     tag(cr, "REEF", 400, 1430, 54, CRIMSON, ra)
@@ -102,7 +102,7 @@ def scene_fort(cr, t):
     if fa > 0:
         cr.save(); cr.rectangle(0, 1300 - 420*fa, W, 600); cr.clip()
         fort(cr, W/2, 1300, 640, al); cr.restore()
-    la = seg(t, S("f1")+2.6, S("f1")+3.0)*al
+    la = seg(t, S("f1")+2.0, S("f1")+2.4)*al
     hispaniola(cr, 340, 650, 400, 190, la, DUST)
     dot(cr, 340 + 0.2*400, 650 + 0.3*190, 12, GOLDH, la)
     text(cr, "north coast of Hispaniola, today's Haiti", W/2, 920, 38, PARCH, la, False)
@@ -125,15 +125,15 @@ def scene_return(cr, t):
     al = seg(t, S("r1")-0.3, S("r1")+0.2)*(1 - seg(t, S("o1")-0.5, S("o1")-0.1))
     a1 = al*(1 - seg(t, S("r2")-0.3, S("r2")))
     text(cr, "Almost a year later", W/2, 320, 72, PARCH, al)
-    text(cr, "November 1493", W/2, 430, 90, GOLDH, seg(t, S("r1")+1.4, S("r1")+1.8)*al)
-    text(cr, "Columbus comes back", W/2, 515, 50, DUST, seg(t, S("r1")+2.6, S("r1")+3.0)*a1, False)
+    text(cr, "November 1493", W/2, 430, 90, GOLDH, seg(t, S("r1")+0.8, S("r1")+1.2)*al)
+    text(cr, "Columbus comes back", W/2, 515, 50, DUST, seg(t, S("r1")+1.2, S("r1")+1.6)*a1, False)
     sea(cr, 700, 1500, a1)
-    n = int(17*seg(t, S("r1")+3.0, S("r1")+5.0, lambda x: clamp(x)))
+    n = int(17*seg(t, S("r1")+1.6, S("r1")+3.4, lambda x: clamp(x)))
     for i in range(n):
         r, c = divmod(i, 6)
         x = 150 + c*155 + (r % 2)*70 - 20*math.sin(t + i)
         caravel(cr, x, 820 + r*210, 0.75, a1, kind="caravel" if i else "nao", flag=(i == 0))
-    text(cr, f"{n} ships", W/2, 1600, 72, PARCH, seg(t, S("r1")+3.0, S("r1")+3.4)*a1)
+    text(cr, f"{n} ships", W/2, 1600, 72, PARCH, seg(t, S("r1")+1.6, S("r1")+2.0)*a1)
     # cannons
     a2 = seg(t, S("r2")-0.1, S("r2")+0.3)*al*(1 - seg(t, S("r3")-0.3, S("r3")))
     for i, ft in enumerate((S("r2")+0.5, S("r2")+1.0)):
