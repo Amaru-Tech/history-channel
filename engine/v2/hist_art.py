@@ -185,7 +185,7 @@ def chief(cr, x, y, s, a, col=SEA):
     cr.set_source_rgba(*GOLDH, a); cr.arc(0, 55, 13, 0, 2*math.pi); cr.fill()
     cr.restore()
 
-def fort(cr, x, y, w, a, burn=0.0, t=0.0):
+def fort(cr, x, y, w, a, burn=0.0, t=0.0, flames=True):
     """Wooden palisade fort with a tower and a Castile flag, base centre (x, y). burn 0..1 chars it."""
     if a <= 0.01: return
     from render2 import mix
@@ -206,7 +206,7 @@ def fort(cr, x, y, w, a, burn=0.0, t=0.0):
     if burn < 0.2:
         cr.set_source_rgba(*PARCH, a); cr.set_line_width(4); cr.move_to(0, -th); cr.line_to(0, -th - 90); cr.stroke()
         castile(cr, 2, -th - 90, 46, a*(1 - burn*5))
-    if burn > 0:
+    if burn > 0 and flames:
         for i in range(7):
             fx = -w/2 + 40 + i*(w - 80)/6
             fl = 40 + 25*math.sin(t*9 + i*1.7)

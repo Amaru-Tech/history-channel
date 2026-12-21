@@ -49,8 +49,8 @@ def scene_boy(cr, t):
     text(cr, "How did it happen?", W/2, 420, 64, PARCH, al)
     sa = seg(t, S("b1"), S("b1")+0.4)*al
     sleeper(cr, W/2, 720, 1.4, sa, t)
-    tag(cr, "Columbus: asleep", W/2, 900, 46, PARCH, sa)
-    ba = seg(t, S("b1")+1.6, S("b1")+2.0)*al
+    tag(cr, "Columbus: asleep on board", W/2, 900, 46, PARCH, sa)
+    ba = seg(t, S("b1")+2.0, S("b1")+2.4)*al
     tiller_boy(cr, W/2 + 60, 1200, 1.5, ba)
     tag(cr, "a ship's boy at the tiller", W/2, 1420, 46, GOLDH, ba)
     fa = seg(t, S("b2"), S("b2")+0.3)*al
@@ -142,11 +142,14 @@ def scene_return(cr, t):
     text(cr, "no answer", W/2, 1500, 80, DUST, na)
     # burned fort
     a3 = seg(t, S("r3")-0.1, S("r3")+0.3)*al
-    fort(cr, W/2, 1250, 640, a3, burn=1.0, t=t)
-    kk = seg(t, S("r3")+1.0, S("r3")+1.5, back)
+    fort(cr, W/2, 1250, 640, a3, burn=1.0, t=t, flames=False)
+    for i in range(4):  # cold ashes: thin smoke wisps
+        ph = (t*0.35 + i*0.27) % 1
+        dot(cr, W/2 - 220 + 140*i + 20*math.sin(ph*6), 1180 - 160*ph, 10 + 22*ph, DUST, a3*0.5*(1 - ph))
+    kk = seg(t, S("r3")+1.7, S("r3")+2.2, back)
     cr.save(); cr.translate(W/2, 1460); cr.scale(0.6+0.4*kk, 0.6+0.4*kk)
     text(cr, "All 39 dead", 0, 0, 100, CRIMSON, clamp(kk)*al); cr.restore()
-    text(cr, "the fort burned to the ground", W/2, 1560, 42, DUST, seg(t, S("r3")+0.2, S("r3")+0.6)*al, False)
+    text(cr, "already burned when he arrived", W/2, 1560, 42, DUST, seg(t, S("r3")+0.2, S("r3")+0.6)*al, False)
 
 def scene_outro(cr, t):
     fe = 1 - seg(t, DUR-0.7, DUR-0.1)
