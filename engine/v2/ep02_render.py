@@ -102,6 +102,10 @@ def scene_fort(cr, t):
     if fa > 0:
         cr.save(); cr.rectangle(0, 1300 - 420*fa, W, 600); cr.clip()
         fort(cr, W/2, 1300, 640, al); cr.restore()
+    la = seg(t, S("f1")+2.6, S("f1")+3.0)*al
+    hispaniola(cr, 340, 650, 400, 190, la, DUST)
+    dot(cr, 340 + 0.2*400, 650 + 0.3*190, 12, GOLDH, la)
+    text(cr, "north coast of Hispaniola, today's Haiti", W/2, 920, 38, PARCH, la, False)
     na = seg(t, S("f2"), S("f2")+0.4)*al
     text(cr, "LA NAVIDAD", W/2, 500, 110, GOLDH, na)
     star(cr, W/2, 340, 46, seg(t, S("f2")+1.3, S("f2")+1.7, back)*al)

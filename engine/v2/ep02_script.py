@@ -6,7 +6,7 @@ L=[
 ("b2","Columbus had forbidden exactly that."),
 ("g1","{The Taíno chief Guacanagarí}, sent canoes to save the cargo."),
 ("g2","Columbus wrote that it was God's will."),
-("f1","He took the ship apart, and built a fort with its timbers."),
+("f1","He took the ship apart, and built a fort with its timbers, on the north coast of Hispaniola, in today's Haiti."),
 ("f2","He named it {La Navidad}. Christmas."),
 ("f3","39 men stayed behind, to look for gold."),
 ("r1","Almost a year later, in November 1493, Columbus came back with 17 ships."),
