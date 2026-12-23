@@ -279,3 +279,144 @@ def hispaniola(cr, x, y, w, h, a, col=DUST):
     for i, (px, py) in enumerate(HISPANIOLA):
         (cr.move_to if i == 0 else cr.line_to)(x + px*w, y + py*h)
     cr.close_path(); cr.fill()
+
+# --- added for episode 3 (second voyage, the eight pigs) ---
+def pig(cr, x, y, s, a, col=None, face=1, t=None):
+    """Side-view pig, centre (x, y), snout right when face=1. t animates the legs (running)."""
+    if a <= 0.01: return
+    col = col or PARCH
+    cr.save(); cr.translate(x, y); cr.scale(s*face, s)
+    cr.set_source_rgba(*col, a)
+    cr.save(); cr.scale(62, 38); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()  # body
+    cr.arc(52, -8, 26, 0, 2*math.pi); cr.fill()  # head
+    cr.rectangle(70, -16, 20, 20); cr.fill()      # snout
+    cr.move_to(42, -28); cr.line_to(52, -50); cr.line_to(62, -30); cr.close_path(); cr.fill()  # ear
+    sw = 0 if t is None else 10*math.sin(t*14)
+    for i, lx in enumerate((-40, -18, 22, 42)):
+        d = sw if i % 2 == 0 else -sw
+        cr.move_to(lx - 6, 20); cr.line_to(lx - 6 + d, 54); cr.line_to(lx + 6 + d, 54); cr.line_to(lx + 6, 20); cr.close_path(); cr.fill()
+    cr.set_line_width(5); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(-60, -6); cr.curve_to(-80, -24, -84, 4, -72, -2); cr.stroke()  # tail
+    cr.set_source_rgba(*NIGHT, a); cr.arc(58, -14, 4, 0, 2*math.pi); cr.fill()
+    cr.arc(86, -8, 2.5, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def horse(cr, x, y, s, a, col=None):
+    """Side-view horse, centre of body (x, y), head right."""
+    if a <= 0.01: return
+    col = col or DUST
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*col, a)
+    cr.save(); cr.scale(70, 30); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.move_to(45, -20); cr.line_to(80, -80); cr.line_to(100, -78); cr.line_to(70, -5); cr.close_path(); cr.fill()  # neck
+    cr.move_to(78, -88); cr.line_to(126, -62); cr.line_to(120, -48); cr.line_to(80, -60); cr.close_path(); cr.fill()  # head
+    cr.move_to(82, -88); cr.line_to(86, -104); cr.line_to(92, -86); cr.close_path(); cr.fill()
+    for lx in (-50, -32, 38, 56):
+        cr.rectangle(lx - 6, 10, 12, 70); cr.fill()
+    cr.set_line_width(8); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(-68, -10); cr.curve_to(-92, 0, -90, 40, -96, 56); cr.stroke()
+    cr.set_source_rgba(*CRIMSON, a); cr.rectangle(-20, -32, 44, 22); cr.fill()  # saddle cloth
+    cr.restore()
+
+def sugarcane(cr, x, y, h, a, n=3):
+    """A few sugarcane stalks with joints and leaves, base at (x, y)."""
+    if a <= 0.01: return
+    for k in range(n):
+        sx = x + (k - (n - 1)/2)*26; hh = h*(0.85 + 0.15*((k*7) % 3)/2)
+        cr.set_source_rgba(*GOLDH, a); cr.set_line_width(12); cr.set_line_cap(cairo.LINE_CAP_BUTT)
+        cr.move_to(sx, y); cr.line_to(sx, y - hh); cr.stroke()
+        cr.set_source_rgba(*NIGHT, a)
+        for j in range(1, 5): cr.rectangle(sx - 7, y - hh*j/5 - 2, 14, 4); cr.fill()
+        cr.set_source_rgba(*SEA, a); cr.set_line_width(5); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        for d in (-1, 1):
+            cr.move_to(sx, y - hh); cr.curve_to(sx + d*20, y - hh - 30, sx + d*40, y - hh - 20, sx + d*55, y - hh + 10); cr.stroke()
+
+def tree(cr, x, y, s, a, col=None):
+    """Tropical tree: trunk and round canopy, base at (x, y)."""
+    if a <= 0.01: return
+    col = col or SEA
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*DUST, a); cr.rectangle(-8, -90, 16, 90); cr.fill()
+    cr.set_source_rgba(*col, a)
+    for dx, dy, r in ((0, -130, 52), (-38, -105, 38), (38, -105, 38)):
+        cr.arc(dx, dy, r, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def house(cr, x, y, w, h, a, col=None, roof=None):
+    if a <= 0.01: return
+    col = col or DUST; roof = roof or CRIMSON
+    cr.set_source_rgba(*col, a); cr.rectangle(x - w/2, y - h, w, h); cr.fill()
+    cr.set_source_rgba(*roof, a); cr.move_to(x - w/2 - 10, y - h); cr.line_to(x, y - h - w*0.45); cr.line_to(x + w/2 + 10, y - h); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*NIGHT, a*0.7); cr.rectangle(x - w*0.12, y - h*0.5, w*0.24, h*0.5); cr.fill()
+
+def town(cr, x, y, w, a, ruin=0.0):
+    """Small colonial town: houses, a stone church with a cross, a big house. base centre (x, y)."""
+    if a <= 0.01: return
+    from render2 import mix
+    col = mix(DUST, NIGHT, 0.5*ruin)
+    for i, (dx, hw, hh) in enumerate(((-0.42, 90, 80), (-0.25, 80, 70), (0.22, 100, 90), (0.4, 80, 70))):
+        hh2 = hh*(1 - 0.6*ruin*((i*3) % 4)/3)
+        house(cr, x + dx*w, y, hw, hh2, a, col, roof=(CRIMSON if ruin < 0.5 else col))
+    # church
+    ch = 190*(1 - 0.45*ruin)
+    cr.set_source_rgba(*PARCH if ruin < 0.5 else col, a); cr.rectangle(x - 60, y - ch, 120, ch); cr.fill()
+    cr.move_to(x - 70, y - ch); cr.line_to(x, y - ch - 60); cr.line_to(x + 70, y - ch); cr.close_path(); cr.fill()
+    if ruin < 0.5:
+        cr.set_source_rgba(*GOLDH, a); cr.rectangle(x - 5, y - ch - 120, 10, 60); cr.fill(); cr.rectangle(x - 22, y - ch - 102, 44, 10); cr.fill()
+    cr.set_source_rgba(*NIGHT, a*0.7); cr.arc(x, y - ch + 50, 18, 0, 2*math.pi); cr.fill(); cr.rectangle(x - 20, y - 70, 40, 70); cr.fill()
+
+def crown(cr, x, y, w, a, col=None):
+    """Royal crown, base centre (x, y)."""
+    if a <= 0.01: return
+    col = col or GOLDH
+    cr.set_source_rgba(*col, a)
+    cr.move_to(x - w/2, y); cr.line_to(x - w/2, y - w*0.55); cr.line_to(x - w/4, y - w*0.28); cr.line_to(x, y - w*0.65)
+    cr.line_to(x + w/4, y - w*0.28); cr.line_to(x + w/2, y - w*0.55); cr.line_to(x + w/2, y); cr.close_path(); cr.fill()
+    for px, py in ((-w/2, -w*0.55), (0, -w*0.65), (w/2, -w*0.55)):
+        cr.set_source_rgba(*CRIMSON, a); cr.arc(x + px, y + py, w*0.06, 0, 2*math.pi); cr.fill()
+
+def book_quill(cr, x, y, s, a):
+    """Open book with a quill, centre (x, y)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*PARCH, a)
+    for d in (-1, 1):
+        cr.move_to(0, 10); cr.curve_to(d*40, -10, d*90, -10, d*130, 0); cr.line_to(d*130, 90); cr.curve_to(d*90, 80, d*40, 80, 0, 100); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*DUST, a); cr.set_line_width(4)
+    for d in (-1, 1):
+        for j in range(4):
+            yy = 20 + j*16
+            cr.move_to(d*20, yy + 6); cr.line_to(d*110, yy); cr.stroke()
+    cr.set_source_rgba(*GOLDH, a)
+    cr.move_to(60, 40); cr.curve_to(120, -40, 170, -110, 190, -130); cr.curve_to(170, -60, 120, 0, 64, 44); cr.close_path(); cr.fill()
+    cr.restore()
+
+def sick(cr, x, y, s, a):
+    """Settler lying on a mat, with a fever mark."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    from pizza import rbar as _rb
+    _rb(cr, -110, 10, 220, 24, PANEL, a)
+    cr.set_source_rgba(*DUST, a); cr.move_to(-60, 10); cr.curve_to(-40, -30, 80, -30, 100, 10); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*PARCH, a); cr.arc(-80, -6, 20, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*CRIMSON, a)
+    for k in range(3): cr.arc(-86 + k*14, -50 - (k % 2)*10, 5, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def poly(cr, pts, x, y, w, h, a, col):
+    if a <= 0.01: return
+    cr.set_source_rgba(*col, a)
+    for i, (px, py) in enumerate(pts):
+        (cr.move_to if i == 0 else cr.line_to)(x + px*w, y + py*h)
+    cr.close_path(); cr.fill()
+
+# Rough Caribbean map in unit coords (x 0..1 west->east, y 0..1 north->south)
+GULF_COAST = [(0.0,0.0),(0.62,0.0),(0.62,0.08),(0.66,0.10),(0.70,0.30),(0.67,0.34),(0.60,0.18),(0.50,0.14),(0.38,0.14),(0.24,0.18),
+              (0.14,0.30),(0.12,0.48),(0.18,0.56),(0.26,0.52),(0.32,0.46),(0.30,0.62),(0.26,0.68),(0.20,0.78),(0.24,1.0),(0.0,1.0)]
+CUBA = [(0.42,0.43),(0.52,0.38),(0.62,0.40),(0.72,0.45),(0.80,0.50),(0.78,0.53),(0.66,0.50),(0.56,0.47),(0.46,0.47)]
+HISP_SMALL = [(0.82,0.52),(0.88,0.49),(0.95,0.51),(0.97,0.55),(0.90,0.57),(0.84,0.56)]
+def caribbean(cr, x, y, w, h, a, col=None):
+    col = col or DUST
+    poly(cr, GULF_COAST, x, y, w, h, a, col)
+    poly(cr, CUBA, x, y, w, h, a, col)
+    poly(cr, HISP_SMALL, x, y, w, h, a, GOLDH)
