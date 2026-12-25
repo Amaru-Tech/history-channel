@@ -13,7 +13,7 @@ def thud(d=0.5):
 def add(sig,t):
     j=int(t*sr); n=min(len(sig),len(out)-j); out[j:j+n]+=sig[:n]
 np.random.seed(4)
-for i,tw in enumerate((S("h2"), AT("h2","Ireland"), AT("h2","Americas"))):
+for i,tw in enumerate((S("h2"), AT("h2","potatoes"), AT("h2","horses"))):
     add(pop(900+100*i), tw); add(pop(500,0.06), tw+0.4)
 add(pop(1000), AT("s1","great"))
 for i in range(6): add(pop(700+60*i,0.05), AT("s1","crops")+0.25*i)

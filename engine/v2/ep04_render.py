@@ -18,7 +18,7 @@ import re
 _NUM = {"1492": "fourteen ninety two", "1544": "fifteen forty four", "1580s": "fifteen eighties", "1830s": "eighteen thirties",
         "1845": "eighteen forty five", "1493": "fourteen ninety three", "1700s": "seventeen hundreds", "25": "twenty five"}
 def _spoken(x): return re.sub(r"\d+s?", lambda m: _NUM.get(m.group(0), "x"*4*len(m.group(0))), x)
-FIX = {("p1", "Peru"): -0.35, ("r2", "25"): 0.25}  # checked by cutting the voice and transcribing with whisper
+FIX = {("p1", "Peru"): -0.35, ("r2", "25"): 0.25, ("h2", "potatoes"): -0.15, ("h2", "horses"): -0.15}  # checked by cutting the voice and transcribing with whisper
 def AT(cid, word):
     return _at(cid, word) + FIX.get((cid, word), 0.0)
 def _at(cid, word):
@@ -70,7 +70,7 @@ def scene_hook(cr, t):
     a2 = seg(t, S("h2")-0.1, S("h2")+0.3)*out
     text(cr, "Before 1492", W/2, 420, 90, PARCH, a2)
     text(cr, "there were no...", W/2, 520, 56, DUST, a2, False)
-    items = [("tomatoes", "in Italy", S("h2")), ("potatoes", "in Ireland", AT("h2", "Ireland")), ("horses", "in the Americas", AT("h2", "Americas"))]
+    items = [("tomatoes", "in Italy", S("h2")), ("potatoes", "in Ireland", AT("h2", "potatoes")), ("horses", "in the Americas", AT("h2", "horses"))]
     for i, (nm, where, tw) in enumerate(items):
         y = 780 + i*360
         ca = POP(t, tw)*out
