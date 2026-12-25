@@ -96,30 +96,28 @@ def scene_swap(cr, t):
 
 def scene_tomato(cr, t):
     al = seg(t, S("t1")-0.3, S("t1")+0.2)*(1 - seg(t, S("p1")-0.5, S("p1")-0.1))
-    a1 = al*(1 - seg(t, S("t2")-0.3, S("t2")))
+    # t1: intro, the golden apple
+    a0 = al*(1 - seg(t, S("t2")-0.3, S("t2")))
+    text(cr, "1. THE TOMATO", W/2, 430, 100, GOLDH, a0)
+    kk = seg(t, S("t1")+0.1, S("t1")+0.6, back)
+    tomato(cr, W/2, 1000 + 8*math.sin(t*2.5), 260*clamp(kk) + 0.01, a0)
+    text(cr, "pomo d'oro", W/2, 1440, 90, GOLDH, seg(t, S("t1")+0.4, S("t1")+0.8)*a0)
+    text(cr, "\"golden apple\" in Italian", W/2, 1540, 48, PARCH, seg(t, S("t1")+0.6, S("t1")+1.0)*a0, False)
+    # t2: 1544
+    a1 = al*seg(t, S("t2")-0.1, S("t2")+0.3)
     text(cr, "1544", W/2, 470, 170, GOLDH, a1)
-    text(cr, "first record of tomatoes in Italy", W/2, 570, 46, PARCH, seg(t, S("t1")+0.5, S("t1")+0.9)*a1, False)
+    text(cr, "first record of tomatoes in Italy", W/2, 570, 46, PARCH, seg(t, S("t2")+0.3, S("t2")+0.7)*a1, False)
     italy(cr, 260, 700, 620, 800, a1, DUST)
-    k = seg(t, S("t1")+1.2, S("t1")+1.7, back)
+    k = seg(t, S("t2")+0.9, S("t2")+1.4, back)
     tomato(cr, 560, 1050, 90*clamp(k) + 0.01, a1)
     text(cr, "Italy", 330, 1560, 50, PARCH, a1, False)
-    text(cr, "about 50 years after 1492", W/2, 1700, 44, DUST, seg(t, S("t1")+2.4, S("t1")+2.8)*a1, False)
-    # t2: sauce
-    a2 = seg(t, S("t2")-0.1, S("t2")+0.3)*al
-    text(cr, "1692", W/2, 470, 170, GOLDH, a2)
-    text(cr, "first tomato sauce in a cookbook", W/2, 570, 46, PARCH, seg(t, S("t2")+0.3, S("t2")+0.7)*a2, False)
-    book_quill(cr, 330, 900, 1.25, a2)
-    pa = seg(t, S("t2")+0.9, S("t2")+1.3, back)
-    pot(cr, 740, 1170, 300*clamp(pa) + 1, a2, t)
-    for i in range(3):
-        tomato(cr, 620 + i*120, 1300, 44, seg(t, S("t2")+1.3 + 0.15*i, S("t2")+1.6 + 0.15*i, back)*a2)
-    tag(cr, "200 years after 1492", W/2, 1560, 60, GOLDH, seg(t, S("t2")+2.4, S("t2")+2.8)*a2)
+    text(cr, "about 50 years after 1492", W/2, 1700, 44, DUST, seg(t, S("t2")+1.8, S("t2")+2.2)*a1, False)
 
 def scene_potato(cr, t):
     al = seg(t, S("p1")-0.3, S("p1")+0.2)*(1 - seg(t, S("r1")-0.5, S("r1")-0.1))
     a1 = al*(1 - seg(t, S("p2")-0.3, S("p2")))
-    text(cr, "Potatoes", W/2, 420, 110, GOLDH, a1)
-    text(cr, "first grown in the Andes", W/2, 510, 48, PARCH, a1, False)
+    text(cr, "2. THE POTATO", W/2, 420, 100, GOLDH, a1)
+    text(cr, "a lumpy root from the Andes", W/2, 510, 48, PARCH, a1, False)
     americas(cr, -200, 560, 900, 1150, a1*0.9, DUST)
     mountains(cr, 150, 1430, 300, 180, seg(t, S("p1")+0.5, S("p1")+1.0)*a1, n=4)
     pk = seg(t, S("p1")+1.0, S("p1")+1.5, back)
@@ -166,8 +164,8 @@ def scene_potato(cr, t):
 def scene_horse(cr, t):
     al = seg(t, S("r1")-0.3, S("r1")+0.2)*(1 - seg(t, S("o1")-0.5, S("o1")-0.1))
     a1 = al*(1 - seg(t, S("r2")-0.3, S("r2")))
-    text(cr, "10,000 years", W/2, 450, 130, GOLDH, a1)
-    text(cr, "without horses in the Americas", W/2, 550, 48, PARCH, a1, False)
+    text(cr, "3. THE HORSE", W/2, 420, 100, GOLDH, a1)
+    text(cr, "lost in the Americas for 10,000 years", W/2, 510, 46, PARCH, seg(t, S("r1")+1.2, S("r1")+1.6)*a1, False)
     americas(cr, -60, 640, 760, 1000, a1*0.6, DUST)
     fade = 1 - 0.75*seg(t, S("r1")+0.6, S("r1")+2.2)
     horse(cr, 600, 1150, 1.9, a1*fade, col=PARCH)
