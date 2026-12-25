@@ -420,3 +420,121 @@ def caribbean(cr, x, y, w, h, a, col=None):
     poly(cr, GULF_COAST, x, y, w, h, a, col)
     poly(cr, CUBA, x, y, w, h, a, col)
     poly(cr, HISP_SMALL, x, y, w, h, a, GOLDH)
+
+# --- added for episode 4 (the Columbian Exchange) ---
+def tomato(cr, x, y, r, a, col=None):
+    """Round tomato with a green-free (sea) calyx, centre (x, y)."""
+    if a <= 0.01: return
+    col = col or CRIMSON
+    cr.set_source_rgba(*col, a)
+    cr.save(); cr.translate(x, y); cr.scale(1.12, 0.92); cr.arc(0, 0, r, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.set_source_rgba(*NIGHT, a*0.25); cr.set_line_width(max(2, r*0.05))
+    for d in (-0.45, 0.45):
+        cr.move_to(x + d*r, y - 0.75*r); cr.curve_to(x + d*r*1.4, y - 0.1*r, x + d*r*1.2, y + 0.5*r, x + d*r*0.8, y + 0.75*r); cr.stroke()
+    cr.set_source_rgba(*SEA, a)
+    for k in range(5):
+        ang = -math.pi/2 + (k - 2)*0.55
+        cr.save(); cr.translate(x, y - 0.82*r); cr.rotate(ang + math.pi/2); cr.scale(r*0.12, r*0.32)
+        cr.arc(0, -1, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.set_line_width(max(3, r*0.09)); cr.move_to(x, y - 0.85*r); cr.line_to(x + 0.06*r, y - 1.15*r); cr.stroke()
+    cr.set_source_rgba(*PARCH, a*0.35); cr.arc(x - 0.4*r, y - 0.3*r, r*0.14, 0, 2*math.pi); cr.fill()
+
+def potato(cr, x, y, r, a, col=None, blight=0.0):
+    """Lumpy potato, centre (x, y). blight 0..1 darkens it and adds crimson rot spots."""
+    if a <= 0.01: return
+    from render2 import mix
+    col = col or GOLDH
+    c = mix(col, NIGHT, 0.6*blight) if blight > 0 else col
+    cr.set_source_rgba(*c, a)
+    pts = [(-1.0, 0.0), (-0.8, -0.5), (-0.3, -0.7), (0.3, -0.62), (0.85, -0.45), (1.05, 0.05), (0.8, 0.5), (0.2, 0.62), (-0.4, 0.6), (-0.9, 0.4)]
+    cr.move_to(x + pts[0][0]*r, y + pts[0][1]*r)
+    n = len(pts)
+    for i in range(n):
+        p0 = pts[i]; p1 = pts[(i + 1) % n]
+        mx, my = (p0[0] + p1[0])/2, (p0[1] + p1[1])/2
+        cr.curve_to(x + p0[0]*r, y + p0[1]*r, x + p0[0]*r, y + p0[1]*r, x + mx*r, y + my*r)
+    cr.close_path(); cr.fill()
+    cr.set_source_rgba(*NIGHT, a*0.45)
+    for ex, ey in ((-0.5, -0.2), (0.2, -0.3), (0.55, 0.2), (-0.1, 0.3)):
+        cr.arc(x + ex*r, y + ey*r, r*0.06, 0, 2*math.pi); cr.fill()
+    if blight > 0:
+        cr.set_source_rgba(*CRIMSON, a*min(1, blight*1.5))
+        for k, (ex, ey, rr) in enumerate(((-0.55, 0.1, 0.2), (0.1, -0.25, 0.16), (0.6, 0.15, 0.22), (-0.1, 0.35, 0.13), (0.4, -0.35, 0.1))):
+            if blight > k*0.15: cr.arc(x + ex*r, y + ey*r, r*rr*min(1, blight*1.4), 0, 2*math.pi); cr.fill()
+
+def bison(cr, x, y, s, a, col=None):
+    """Side-view bison, body centre (x, y), head left."""
+    if a <= 0.01: return
+    col = col or DUST
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*col, a)
+    cr.save(); cr.scale(80, 42); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.save(); cr.translate(-40, -22); cr.scale(55, 50); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()  # hump
+    cr.save(); cr.translate(-92, 6); cr.scale(30, 34); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()  # head
+    cr.move_to(-100, 30); cr.line_to(-92, 62); cr.line_to(-80, 34); cr.close_path(); cr.fill()  # beard
+    for lx in (-50, -28, 40, 60): cr.rectangle(lx - 7, 20, 14, 52); cr.fill()
+    cr.set_line_width(5); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(78, -8); cr.curve_to(95, 0, 98, 20, 92, 34); cr.stroke()
+    cr.set_source_rgba(*PARCH, a); cr.set_line_width(5)
+    cr.move_to(-104, -18); cr.curve_to(-116, -24, -118, -36, -108, -44); cr.stroke()
+    cr.set_source_rgba(*NIGHT, a); cr.arc(-104, 0, 4, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def rider(cr, x, y, s, a, t=None):
+    """Plains rider: horse with a rider holding a lance, feather in the hair. body centre (x, y), head right."""
+    if a <= 0.01: return
+    horse(cr, x, y, s, a, col=PARCH)
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*SEA, a)
+    cr.move_to(-26, -30); cr.line_to(-18, -110); cr.line_to(18, -110); cr.line_to(22, -30); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*DUST, a); cr.arc(0, -134, 22, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*GOLDH, a); cr.save(); cr.translate(-14, -166); cr.rotate(-0.4); cr.scale(7, 24); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.set_source_rgba(*GOLDH, a); cr.set_line_width(6); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(-60, -40); cr.line_to(150, -150); cr.stroke()
+    cr.restore()
+
+IRELAND = [(0.45,0.0),(0.75,0.05),(0.9,0.2),(0.95,0.45),(0.9,0.7),(0.75,0.9),(0.45,1.0),(0.15,0.92),(0.05,0.75),(0.12,0.55),(0.0,0.4),(0.12,0.2),(0.25,0.12)]
+ITALY = [(0.25,0.0),(0.55,0.02),(0.6,0.12),(0.5,0.2),(0.52,0.32),(0.66,0.48),(0.82,0.6),(0.98,0.68),(0.92,0.76),(0.8,0.72),(0.86,0.86),(0.76,0.98),(0.7,0.8),
+         (0.58,0.66),(0.44,0.54),(0.34,0.42),(0.28,0.28),(0.12,0.2),(0.02,0.12)]
+def ireland(cr, x, y, w, h, a, col=None):
+    poly(cr, IRELAND, x, y, w, h, a, col or DUST)
+def italy(cr, x, y, w, h, a, col=None):
+    poly(cr, ITALY, x, y, w, h, a, col or DUST)
+    poly(cr, [(0.7,0.84),(0.86,0.86),(0.8,0.96),(0.68,0.92)], x, y + 0.1*h, w, h*0.9, 0, col or DUST)
+
+def mountains(cr, x, y, w, h, a, n=5, col=None, snow=True):
+    """Row of peaks, base from (x, y) to (x + w, y)."""
+    if a <= 0.01: return
+    col = col or DUST
+    for i in range(n):
+        cx = x + (i + 0.5)*w/n; hh = h*(0.7 + 0.3*((i*5) % 3)/2); bw = w/n*0.8
+        cr.set_source_rgba(*col, a); cr.move_to(cx - bw, y); cr.line_to(cx, y - hh); cr.line_to(cx + bw, y); cr.close_path(); cr.fill()
+        if snow:
+            cr.set_source_rgba(*PARCH, a); cr.move_to(cx - bw*0.25, y - hh*0.75); cr.line_to(cx, y - hh); cr.line_to(cx + bw*0.25, y - hh*0.75); cr.close_path(); cr.fill()
+
+def pot(cr, x, y, w, a, t=0.0):
+    """Cooking pot full of red sauce, with steam. base centre (x, y)."""
+    if a <= 0.01: return
+    h = w*0.6
+    cr.set_source_rgba(*DUST, a)
+    cr.move_to(x - w/2, y - h); cr.line_to(x + w/2, y - h); cr.curve_to(x + w/2, y - h*0.2, x + w*0.35, y, x, y)
+    cr.curve_to(x - w*0.35, y, x - w/2, y - h*0.2, x - w/2, y - h); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*CRIMSON, a); cr.save(); cr.translate(x, y - h); cr.scale(w/2, w*0.08); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.set_source_rgba(*DUST, a); cr.set_line_width(w*0.05)
+    for d in (-1, 1):
+        cr.move_to(x + d*w/2, y - h*0.85); cr.line_to(x + d*w*0.62, y - h*0.85); cr.stroke()
+    cr.set_source_rgba(*PARCH, a*0.5); cr.set_line_width(5); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in (-1, 0, 1):
+        sx = x + k*w*0.22; cr.move_to(sx, y - h - 20)
+        for j in range(1, 6): cr.line_to(sx + 10*math.sin(t*3 + j + k), y - h - 20 - j*16)
+        cr.stroke()
+
+def wheat(cr, x, y, h, a, col=None):
+    """Wheat stalk with grains, base (x, y)."""
+    if a <= 0.01: return
+    col = col or GOLDH
+    cr.set_source_rgba(*col, a); cr.set_line_width(5); cr.move_to(x, y); cr.line_to(x, y - h); cr.stroke()
+    for j in range(5):
+        yy = y - h + j*h*0.09
+        for d in (-1, 1):
+            cr.save(); cr.translate(x + d*8, yy); cr.rotate(d*0.5); cr.scale(6, 13); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
