@@ -18,7 +18,7 @@ import re
 _NUM = {"1492": "fourteen ninety two", "1544": "fifteen forty four", "1580s": "fifteen eighties", "1830s": "eighteen thirties",
         "1845": "eighteen forty five", "1493": "fourteen ninety three", "1700s": "seventeen hundreds", "25": "twenty five"}
 def _spoken(x): return re.sub(r"\d+s?", lambda m: _NUM.get(m.group(0), "x"*4*len(m.group(0))), x)
-FIX = {("p1", "Peru"): -0.35, ("r2", "25"): 0.25, ("h2", "potatoes"): -0.15, ("h2", "horses"): -0.15}  # checked by cutting the voice and transcribing with whisper
+FIX = {("p1", "Peru"): -0.55, ("t3", "pomodoro"): -0.2, ("r2", "25"): 0.25, ("h2", "potatoes"): -0.15, ("h2", "horses"): -0.15}  # checked by cutting the voice and transcribing with whisper
 def AT(cid, word):
     return _at(cid, word) + FIX.get((cid, word), 0.0)
 def _at(cid, word):
@@ -125,7 +125,7 @@ def scene_tomato(cr, t):
     tomato(cr, W/2, 1000 + 8*math.sin(t*2.5), 200*gp + 50*tk + 0.01, a0, col=GOLDH if tk < 0.5 else CRIMSON)
     text(cr, "THE TOMATO", W/2, 1420, 110, CRIMSON, a0*tk)
     # t2: "In 1544, an Italian described it as golden."
-    a1 = al*seg(t, S("t2")-0.1, S("t2")+0.3)
+    a1 = al*seg(t, S("t2")-0.1, S("t2")+0.3)*(1 - seg(t, S("t3")-0.3, S("t3")))
     text(cr, "1544", W/2, 470, 170, GOLDH, a1*ON(t, AT("t2", "1544")))
     text(cr, "an Italian described it", W/2, 570, 50, PARCH, a1*ON(t, AT("t2", "an Italian")), False)
     italy(cr, 260, 700, 620, 800, a1, DUST)
@@ -133,7 +133,17 @@ def scene_tomato(cr, t):
     gk = ON(t, AT("t2", "golden"), 0.4)
     tomato(cr, 560, 1050, 90 + 10*gk, a1, col=GOLDH if gk > 0.5 else CRIMSON)
     tag(cr, "as golden", W/2, 1660, 70, GOLDH, a1*gk)
-    text(cr, "Italians called it pomo d'oro, golden apple", W/2, 1790, 40, DUST, a1*ON(t, AT("t2", "golden") + 0.5), False)
+    # t3: "That is why Italians call it pomodoro."
+    a3 = al*seg(t, S("t3")-0.1, S("t3")+0.3)
+    text(cr, "Italians call it", W/2, 420, 64, PARCH, a3, False)
+    pk = POP(t, AT("t3", "pomodoro"))
+    cr.save(); cr.translate(W/2, 600); cr.scale(0.7 + 0.3*pk, 0.7 + 0.3*pk)
+    text(cr, "POMODORO", 0, 0, 150, CRIMSON, a3*pk); cr.restore()
+    tomato(cr, W/2, 980 + 8*math.sin(t*2.5), 180 + 20*pk, a3, col=GOLDH)
+    sk = ON(t, AT("t3", "pomodoro") + 0.5, 0.4)
+    text(cr, "pomo  +  d'oro", W/2, 1340, 90, GOLDH, a3*sk)
+    text(cr, "apple       of gold", W/2, 1430, 52, PARCH, a3*sk, False)
+    tag(cr, "the golden apple", W/2, 1600, 64, GOLDH, a3*ON(t, AT("t3", "pomodoro") + 0.9, 0.4))
 
 def scene_potato(cr, t):
     al = seg(t, S("p1")-0.3, S("p1")+0.2)*(1 - seg(t, S("r1")-0.5, S("r1")-0.1))
@@ -221,7 +231,7 @@ def scene_horse(cr, t):
     a3 = al*seg(t, S("r3")-0.1, S("r3")+0.3)
     text(cr, "By the 1700s", W/2, 440, 90, PARCH, a3)
     text(cr, "THE COMANCHE", W/2, 570, 100, GOLDH, a3*ON(t, AT("r3", "Comanche")))
-    text(cr, "of the Great Plains, North America", W/2, 650, 44, DUST, a3*ON(t, AT("r3", "Plains")), False)
+    text(cr, "Great Plains, North America", W/2, 650, 44, DUST, a3*ON(t, AT("r3", "Comanche") + 0.3), False)
     cr.set_source_rgba(*DUST, 0.35*a3); cr.rectangle(0, 1340, W, 8); cr.fill()
     p = seg(t, S("r3")+0.2, S("r3")+4.5, lambda x: clamp(x))
     for i in range(3):
@@ -233,7 +243,7 @@ def scene_horse(cr, t):
 def scene_outro(cr, t):
     fe = 1 - seg(t, DUR-0.7, DUR-0.1)
     a1 = seg(t, S("o1")-0.2, S("o1")+0.3)*fe*(1 - seg(t, S("o2")-0.4, S("o2")))
-    text(cr, "It is called", W/2, 330, 60, PARCH, a1, False)
+    text(cr, "This was", W/2, 330, 60, PARCH, a1, False)
     tx = ON(t, AT("o1", "Columbian"))
     text(cr, "THE COLUMBIAN", W/2, 440, 100, GOLDH, a1*tx)
     text(cr, "EXCHANGE", W/2, 550, 100, GOLDH, a1*tx)
