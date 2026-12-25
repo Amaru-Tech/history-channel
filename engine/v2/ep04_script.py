@@ -1,19 +1,20 @@
 IPA={}
+# "|" = short pause inside a line (tts_kokoro.py); the part start goes to cues.json marks
 L=[
 ("h1","Before 1492, Italy had no tomatoes."),
 ("h2","Ireland had no potatoes, and the Americas had no horses."),
 ("s1","Columbus started a great swap of crops and animals."),
-("t1","First, the golden apple: the tomato."),
-("t2","Italy's first record of it is from 1544."),
-("p1","Next, a lumpy root from the mountains of Peru: the potato."),
+("t1","First, the golden apple. | The tomato."),
+("t2","In 1544, an Italian described it as golden."),
+("p1","Next, a lumpy root from the mountains of Peru. | The potato."),
 ("p2","It reached Ireland by the 1580s."),
 ("p3","By the 1830s, a third of the Irish lived mostly on it."),
 ("p4","In 1845, a blight struck."),
 ("p5","About a million people died."),
-("r1","And last, an animal the Americas had lost ten thousand years before: the horse."),
+("r1","Last, an animal the Americas had lost ten thousand years before. | The horse."),
 ("r2","In 1493, Columbus brought 25 to the Caribbean."),
 ("r3","By the 1700s, the Comanche of the Plains rode them to hunt bison."),
 ("o1","It is called the Columbian Exchange."),
 ("o2","Which swap surprises you most: tomatoes, potatoes or horses?"),
 ]
-PAUSE={"t1":0.7,"p1":0.8,"r1":0.8,"o2":0.9}
+PAUSE={"t1":0.5,"p1":0.5,"r1":0.5,"o2":0.7}

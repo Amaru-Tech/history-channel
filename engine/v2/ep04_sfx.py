@@ -1,5 +1,8 @@
-import json, numpy as np, soundfile as sf
-D=json.load(open("cues.json")); C=D["cues"]; S=lambda k:C[k][0]; E=lambda k:C[k][1]
+# Pops and dings on the moments the words are spoken (AT() from render.py)
+import sys, json, numpy as np, soundfile as sf
+sys.argv = ["x", "none"]; sys.path.insert(0, "/home/claude/hep04")
+import render as R
+S, E, AT, MK = R.S, R.E, R.AT, R.MK
 v,sr=sf.read("voice.wav"); out=np.zeros(len(v))
 def pop(f=900,d=0.08):
     x=np.arange(int(d*sr))/sr; return np.sin(2*np.pi*f*x*(1+2*np.exp(-x*60)))*np.exp(-x*45)*0.18
@@ -10,25 +13,26 @@ def thud(d=0.5):
 def add(sig,t):
     j=int(t*sr); n=min(len(sig),len(out)-j); out[j:j+n]+=sig[:n]
 np.random.seed(4)
-for i,dt in enumerate((0.0,1.0,2.6)):
-    add(pop(900+100*i), S("h2")+dt*0.75); add(pop(500,0.06), S("h2")+dt*0.75+0.35)
-for i in range(3): add(pop(800+80*i,0.06), S("s1")+0.5+0.3*i)
-for i in range(3): add(pop(700+80*i,0.06), S("s1")+1.1+0.3*i)
-add(ding(), S("t1")+0.1); add(pop(), S("t1")+0.5)
-add(ding(1567.98,0.6), S("t2")+0.1); add(pop(800), S("t2")+0.9)
-add(ding(1318.5,0.6), S("p1")+0.1)
-add(pop(700), S("r1")+0.1)
-add(pop(), S("p1")+1.1); add(ding(1567.98,0.6), S("p2")+0.1)
-for i in range(4): add(pop(700+60*i,0.05), S("p2")+0.85+0.2*i)
-add(ding(), S("p3")+0.4)
-add(thud(), S("p4")+1.9)
-add(thud(0.7), S("p5")+0.1)
-add(thud(0.6), S("r1")+1.9)
-add(ding(1567.98,0.6), S("r2")+0.1)
-for i in range(5): add(pop(700+50*i,0.05), S("r2")+1.2+0.4*i)
-add(ding(), S("r3")+0.3); add(pop(1000), S("r3")+2.7)
-add(ding(1318.5,0.6), S("o1")+0.1)
-for i,dt in enumerate((0.9,1.6,2.4)): add(pop(900+100*i), S("o2")+dt)
-add(ding(), S("o2")+3.0)
+for i,tw in enumerate((S("h2"), AT("h2","Ireland"), AT("h2","Americas"))):
+    add(pop(900+100*i), tw); add(pop(500,0.06), tw+0.4)
+add(pop(1000), AT("s1","great"))
+for i in range(6): add(pop(700+60*i,0.05), AT("s1","crops")+0.25*i)
+add(pop(1100), AT("t1","golden")); add(ding(), MK["t1"][0])
+add(pop(), AT("t2","1544")); add(ding(1567.98,0.6), AT("t2","golden"))
+add(pop(800), AT("p1","lumpy")); add(pop(1000), AT("p1","mountains")); add(ding(1318.5,0.6), MK["p1"][0])
+add(pop(900), AT("p2","Ireland"))
+for i in range(4): add(pop(700+60*i,0.05), AT("p2","1580s")+0.15*i)
+add(ding(), AT("p3","a third"))
+for i in range(5): add(pop(800+40*i,0.04), AT("p3","lived")+0.1*i)
+add(thud(), AT("p4","blight"))
+add(thud(0.7), AT("p5","million"))
+add(pop(600), AT("r1","lost")); add(ding(1567.98,0.8), MK["r1"][0])
+add(pop(), AT("r2","Columbus"))
+for i in range(5): add(pop(700+50*i,0.05), AT("r2","25")+0.12*i)
+add(ding(1318.5,0.6), AT("r2","Caribbean"))
+add(ding(), AT("r3","Comanche")); add(pop(1000), AT("r3","hunt"))
+add(ding(1318.5,0.6), AT("o1","Columbian"))
+for i,nm in enumerate(("tomatoes","potatoes","horses")): add(pop(900+100*i), AT("o2",nm))
+add(ding(), E("o2")+0.1)
 sf.write("voice_sfx.wav", v+out, sr)
-print("ok", D["dur"])
+print("ok", R.DUR)
