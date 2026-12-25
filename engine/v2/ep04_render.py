@@ -18,7 +18,7 @@ import re
 _NUM = {"1492": "fourteen ninety two", "1544": "fifteen forty four", "1580s": "fifteen eighties", "1830s": "eighteen thirties",
         "1845": "eighteen forty five", "1493": "fourteen ninety three", "1700s": "seventeen hundreds", "25": "twenty five"}
 def _spoken(x): return re.sub(r"\d+s?", lambda m: _NUM.get(m.group(0), "x"*4*len(m.group(0))), x)
-FIX = {("p1", "Peru"): -0.55, ("t3", "pomodoro"): -0.2, ("r2", "25"): 0.25, ("h2", "potatoes"): -0.15, ("h2", "horses"): -0.15}  # checked by cutting the voice and transcribing with whisper
+FIX = {("p1", "Peru"): 0.0, ("t3", "pomodoro"): -0.1, ("r2", "25"): 0.25, ("h2", "potatoes"): -0.15, ("h2", "horses"): -0.15}  # checked by cutting the voice and transcribing with whisper
 def AT(cid, word):
     return _at(cid, word) + FIX.get((cid, word), 0.0)
 def _at(cid, word):
@@ -132,11 +132,15 @@ def scene_tomato(cr, t):
     pk = POP(t, AT("t3", "pomodoro"))
     cr.save(); cr.translate(W/2, 600); cr.scale(0.7 + 0.3*pk, 0.7 + 0.3*pk)
     text(cr, "POMODORO", 0, 0, 150, CRIMSON, a3*pk); cr.restore()
-    tomato(cr, W/2, 980 + 8*math.sin(t*2.5), 180 + 20*pk, a3, col=GOLDH)
-    sk = ON(t, AT("t3", "pomodoro") + 0.5, 0.4)
-    text(cr, "pomo  +  d'oro", W/2, 1340, 90, GOLDH, a3*sk)
-    text(cr, "apple       of gold", W/2, 1430, 52, PARCH, a3*sk, False)
-    tag(cr, "the golden apple", W/2, 1600, 64, GOLDH, a3*ON(t, AT("t3", "pomodoro") + 0.9, 0.4))
+    a4 = ON(t, S("t4"))
+    tomato(cr, W/2, 980 + 8*math.sin(t*2.5), 180 + 20*pk - 40*a4, a3, col=GOLDH)
+    # t4: "Pomo means apple, | and doro means of gold."
+    text(cr, "pomo", W/2 - 230, 1340, 100, GOLDH, a3*a4)
+    text(cr, "apple", W/2 - 230, 1430, 56, PARCH, a3*ON(t, AT("t4", "apple")), False)
+    text(cr, "+", W/2, 1340, 90, DUST, a3*ON(t, MK["t4"][0]))
+    text(cr, "d'oro", W/2 + 230, 1340, 100, GOLDH, a3*ON(t, MK["t4"][0]))
+    text(cr, "of gold", W/2 + 230, 1430, 56, PARCH, a3*ON(t, AT("t4", "of gold")), False)
+    tag(cr, "the golden apple", W/2, 1620, 64, GOLDH, a3*ON(t, E("t4") - 0.1, 0.4))
 
 def scene_potato(cr, t):
     al = seg(t, S("p1")-0.3, S("p1")+0.2)*(1 - seg(t, S("r1")-0.5, S("r1")-0.1))

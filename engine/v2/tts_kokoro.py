@@ -6,7 +6,7 @@ EP=sys.argv[1]; sys.path.insert(0,EP)
 from script import L
 import script as _sc; PAUSE=getattr(_sc,'PAUSE',{})
 k=Kokoro("/home/claude/kokoro/kokoro-v1.0.onnx","/home/claude/kokoro/voices-v1.0.bin")
-cues={}; marks={}; PIPE_PAUSE=0.3; t=0.3; prev=None; parts=[]; sr=24000
+cues={}; marks={}; PIPE_PAUSE=0.4; t=0.3; prev=None; parts=[]; sr=24000
 for cid,s in L:
     if "{" in s: raise SystemExit("IPA names not supported in tts_kokoro.py: "+cid)
     # "|" splits a line into parts with a short pause (PIPE_PAUSE) between them; part starts go to cues.json "marks"
