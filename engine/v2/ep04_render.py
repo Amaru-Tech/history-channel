@@ -5,7 +5,7 @@ from pizza import rbar, line
 from render2 import cairo, W, H, FPS, clamp, ease, back, seg, text, dot, hx
 sys.argv = _argv
 from hist_art import (caravel, person, tag, waves, americas, oldworld, hispaniola, pig, horse, sugarcane, book_quill,
-                      cross_mark, tomato, potato, bison, rider, ireland, italy, mountains, pot, wheat)
+                      cross_mark, tomato, potato, bison, rider, ireland, italy, mountains, pot, wheat, crown, fries, flag3, rice_bowl)
 NIGHT, PARCH, DUST = hx("#16130F"), hx("#F3EBDD"), hx("#8C8274")
 GOLDH, CRIMSON, SEA, PANEL = hx("#D9A441"), hx("#B3412F"), hx("#3E6E7E"), hx("#2A251E")
 EP = "/home/claude/hep04"
@@ -163,36 +163,52 @@ def scene_potato(cr, t):
     text(cr, "Ireland", 540, 1100, 56, NIGHT, a2*ON(t, AT("p2", "Ireland")))
     for i in range(4):
         potato(cr, 400 + (i % 2)*220, 900 + (i//2)*360, 44, POP(t, AT("p2", "1580s") + 0.15*i)*a2)
-    # p3: "By the 1830s, a third of the Irish lived mostly on it."
+    # p3: "In 1756, the king of Prussia ordered his officials to push farmers to grow it."
     a3 = al*seg(t, S("p3")-0.1, S("p3")+0.3)*(1 - seg(t, S("p4")-0.3, S("p4")))
-    text(cr, "By the 1830s", W/2, 430, 80, PARCH, a3)
-    text(cr, "1 in 3", W/2, 600, 150, GOLDH, a3*ON(t, AT("p3", "a third")))
-    pa = ON(t, AT("p3", "a third"))
+    text(cr, "1756", W/2, 470, 170, GOLDH, a3)
+    crown(cr, W/2, 760, 200, a3*POP(t, AT("p3", "king")))
+    text(cr, "the king of Prussia", W/2, 860, 64, PARCH, a3*ON(t, AT("p3", "king")))
+    text(cr, "now parts of Germany and Poland", W/2, 930, 40, DUST, a3*ON(t, AT("p3", "Prussia") + 0.4), False)
     for i in range(3):
-        person(cr, 260 + i*280, 860, 1.6, a3*pa, hat=False, col=GOLDH if i == 1 else DUST)
-    for i in range(5):
-        potato(cr, 360 + i*90, 1150 + (i % 2)*30, 38, POP(t, AT("p3", "lived") + 0.1*i)*a3)
-    text(cr, "lived mostly on potatoes", W/2, 1380, 52, PARCH, ON(t, AT("p3", "lived"))*a3, False)
-    # p4: "In 1845, a blight struck."
+        person(cr, 300 + i*240, 1130, 1.0, a3*ON(t, AT("p3", "farmers") + 0.1*i), hat=(i == 1), col=DUST)
+        potato(cr, 300 + i*240, 1320, 42, a3*POP(t, AT("p3", "grow") + 0.12*i))
+    tag(cr, "grow potatoes!", W/2, 1530, 64, GOLDH, a3*ON(t, AT("p3", "grow")))
+    # p4: "Today, more than a billion people eat potatoes."
     a4 = al*seg(t, S("p4")-0.1, S("p4")+0.3)*(1 - seg(t, S("p5")-0.3, S("p5")))
-    text(cr, "1845", W/2, 470, 170, GOLDH, a4)
-    tb = AT("p4", "blight")
-    bl = seg(t, tb - 0.1, tb + 1.4, lambda x: clamp(x))
-    potato(cr, W/2, 1000, 260, a4, blight=bl)
-    kk = seg(t, tb - 0.1, tb + 0.3, back)
-    cr.save(); cr.translate(W/2, 1430); cr.scale(0.6 + 0.4*kk, 0.6 + 0.4*kk)
-    text(cr, "A BLIGHT", 0, 0, 120, CRIMSON, clamp(kk)*a4); cr.restore()
-    text(cr, "a disease that rots the crop", W/2, 1530, 44, DUST, ON(t, tb + 0.5)*a4, False)
-    # p5: "About a million people died."
-    a5 = al*seg(t, S("p5")-0.1, S("p5")+0.3)
-    text(cr, "about", W/2, 420, 56, PARCH, a5, False)
-    text(cr, "1,000,000", W/2, 560, 150, CRIMSON, a5*ON(t, AT("p5", "million")))
-    text(cr, "people died", W/2, 650, 60, PARCH, a5*ON(t, AT("p5", "died")), False)
-    for i in range(40):
-        r, c = divmod(i, 8)
-        da = a5*seg(t, S("p5")+0.02*i, S("p5")+0.02*i + 0.3)
-        person(cr, 150 + c*111, 800 + r*150, 0.6, da, hat=False, col=CRIMSON if (i*7) % 5 == 0 else DUST)
-    text(cr, "Ireland's Great Famine, 1845-1852", W/2, 1640, 44, DUST, a5, False)
+    text(cr, "Today", W/2, 420, 80, PARCH, a4)
+    text(cr, "1,000,000,000+", W/2, 570, 120, GOLDH, a4*ON(t, AT("p4", "billion")))
+    text(cr, "people eat potatoes", W/2, 650, 56, PARCH, a4*ON(t, AT("p4", "eat")), False)
+    sea(cr, 760, 1480, a4)
+    americas(cr, -150, 780, 620, 680, a4*0.9, DUST)
+    oldworld(cr, 560, 820, 500, 600, a4*0.9, DUST)
+    pts = ((250, 900), (330, 1100), (420, 1330), (650, 900), (760, 960), (900, 920), (800, 1150), (980, 1050), (700, 1280))
+    for k, (px, py) in enumerate(pts):
+        potato(cr, px, py, 30, a4*POP(t, AT("p4", "billion") + 0.08*k))
+    # p5: "It is the world's third food crop, after rice and wheat."
+    a5 = al*seg(t, S("p5")-0.1, S("p5")+0.3)*(1 - seg(t, S("p6")-0.3, S("p6")))
+    text(cr, "the world's", W/2, 420, 64, PARCH, a5, False)
+    text(cr, "No. 3 FOOD CROP", W/2, 540, 100, GOLDH, a5*ON(t, AT("p5", "third")))
+    base = 1500
+    for k, (lbl, hgt, x, tw) in enumerate((("rice", 520, 200, AT("p5", "rice")), ("wheat", 440, 540, AT("p5", "wheat")), ("potato", 360, 880, AT("p5", "third")))):
+        ka = ON(t, tw, 0.4)
+        h = hgt*clamp(seg(t, tw - 0.1, tw + 0.4))
+        rbar(cr, x - 120, base - h, 240, h + 1, PANEL, a5*ka)
+        text(cr, ["1", "2", "3"][k], x, base - 40, 80, GOLDH if k == 2 else DUST, a5*ka)
+        text(cr, lbl, x, base + 70, 52, GOLDH if k == 2 else PARCH, a5*ka)
+        if k == 0: rice_bowl(cr, x, base - h - 20, 150, a5*ka)
+        if k == 1: wheat(cr, x, base - h - 10, 150, a5*ka)
+        if k == 2: potato(cr, x, base - h - 70, 70, a5*ka)
+    # p6: "And France and Belgium still argue over who invented fries."
+    a6 = al*seg(t, S("p6")-0.1, S("p6")+0.3)
+    flag3(cr, 110, 560, 300, 200, (SEA, PARCH, CRIMSON), a6*ON(t, AT("p6", "France")))
+    text(cr, "France", 260, 830, 56, PARCH, a6*ON(t, AT("p6", "France")))
+    flag3(cr, 670, 560, 300, 200, (NIGHT, GOLDH, CRIMSON), a6*ON(t, AT("p6", "Belgium")), border=DUST)
+    text(cr, "Belgium", 820, 830, 56, PARCH, a6*ON(t, AT("p6", "Belgium")))
+    text(cr, "vs", W/2, 690, 60, DUST, a6*ON(t, AT("p6", "Belgium")), False)
+    text(cr, "still arguing", W/2, 420, 80, PARCH, a6*ON(t, AT("p6", "argue")))
+    fk = POP(t, AT("p6", "fries"))
+    fries(cr, W/2, 1450, 1.6*fk + 0.01, a6)
+    tag(cr, "who invented fries?", W/2, 1640, 64, GOLDH, a6*ON(t, AT("p6", "fries")))
 
 def scene_horse(cr, t):
     al = seg(t, S("r1")-0.3, S("r1")+0.2)*(1 - seg(t, S("o1")-0.5, S("o1")-0.1))

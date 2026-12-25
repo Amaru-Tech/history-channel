@@ -538,3 +538,35 @@ def wheat(cr, x, y, h, a, col=None):
         yy = y - h + j*h*0.09
         for d in (-1, 1):
             cr.save(); cr.translate(x + d*8, yy); cr.rotate(d*0.5); cr.scale(6, 13); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+
+def fries(cr, x, y, s, a):
+    """Paper cone of fries, base centre (x, y)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    for i, (dx, h, ang) in enumerate(((-50, 170, -0.18), (-25, 200, -0.08), (0, 215, 0.0), (25, 195, 0.08), (50, 165, 0.18), (-12, 185, -0.03), (12, 180, 0.04))):
+        cr.save(); cr.translate(dx*0.8, -120); cr.rotate(ang)
+        cr.set_source_rgba(*GOLDH, a); cr.rectangle(-9, -h + 120, 18, h - 60); cr.fill()
+        cr.set_source_rgba(*NIGHT, a*0.15); cr.rectangle(4, -h + 120, 5, h - 60); cr.fill()
+        cr.restore()
+    cr.set_source_rgba(*CRIMSON, a)
+    cr.move_to(-80, -120); cr.line_to(80, -120); cr.line_to(45, 0); cr.line_to(-45, 0); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*PARCH, a*0.9); cr.set_line_width(5)
+    cr.move_to(-62, -80); cr.line_to(62, -80); cr.stroke()
+    cr.restore()
+
+def flag3(cr, x, y, w, h, cols, a, border=None):
+    """Vertical tricolour flag, top-left (x, y)."""
+    if a <= 0.01: return
+    for i, c in enumerate(cols):
+        cr.set_source_rgba(*c, a); cr.rectangle(x + i*w/3, y, w/3 + 0.5, h); cr.fill()
+    if border:
+        cr.set_source_rgba(*border, a); cr.set_line_width(3); cr.rectangle(x, y, w, h); cr.stroke()
+
+def rice_bowl(cr, x, y, w, a):
+    """Bowl of rice, base centre (x, y)."""
+    if a <= 0.01: return
+    cr.new_path(); cr.set_source_rgba(*PARCH, a)
+    cr.save(); cr.translate(x, y - w*0.32); cr.scale(w*0.46, w*0.22); cr.arc(0, 0, 1, math.pi, 2*math.pi); cr.close_path(); cr.restore(); cr.fill()
+    cr.set_source_rgba(*SEA, a)
+    cr.move_to(x - w/2, y - w*0.32); cr.line_to(x + w/2, y - w*0.32); cr.curve_to(x + w*0.45, y - w*0.05, x + w*0.25, y, x, y)
+    cr.curve_to(x - w*0.25, y, x - w*0.45, y - w*0.05, x - w/2, y - w*0.32); cr.close_path(); cr.fill()
