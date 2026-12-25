@@ -55,34 +55,27 @@ def card(cr, x, y, w, h, a):
     rbar(cr, x - w/2, y - h/2, w, h, PANEL, a)
 
 def scene_hook(cr, t):
+    # Frame 0 fully drawn with all three cards (the cover shows the three topics); each card is crossed out when it is said
     out = 1 - seg(t, S("s1")-0.5, S("s1")-0.1)
-    a = out  # frame 0 fully drawn: platforms use it as the default cover
-    a1 = a*(1 - seg(t, S("h2")-0.2, S("h2")+0.2))
-    text(cr, "Before 1492,", W/2, 400, 72, PARCH, a1, False)
-    text(cr, "ITALY HAD", W/2, 540, 120, PARCH, a1)
-    text(cr, "NO TOMATOES", W/2, 670, 120, GOLDH, a1)
-    bob = 8*math.sin(t*2.5)
-    tomato(cr, W/2, 1110 + bob, 230, a1)
-    cross_mark(cr, W/2, 1110, 260, a1*0.95, k=1.0)
-    italy(cr, 640, 1420, 300, 360, a1*0.8, DUST)
-    text(cr, "Italy", 760, 1840, 44, DUST, a1, False)
-    # h2: three cards, each when it is said (tomatoes were said in h1)
-    a2 = seg(t, S("h2")-0.1, S("h2")+0.3)*out
-    text(cr, "Before 1492", W/2, 420, 90, PARCH, a2)
-    text(cr, "there were no...", W/2, 520, 56, DUST, a2, False)
-    items = [("tomatoes", "in Italy", S("h2")), ("potatoes", "in Ireland", AT("h2", "potatoes")), ("horses", "in the Americas", AT("h2", "horses"))]
+    text(cr, "Before 1492", W/2, 420, 90, PARCH, out)
+    text(cr, "there were no...", W/2, 520, 56, DUST, out, False)
+    items = [("tomatoes", "in Italy", AT("h1", "tomatoes")), ("potatoes", "in Ireland", AT("h2", "potatoes")),
+             ("horses", "in the Americas", AT("h2", "horses"))]
     for i, (nm, where, tw) in enumerate(items):
         y = 780 + i*360
-        ca = POP(t, tw)*out
-        sc = 0.7 + 0.3*ca
-        card(cr, W/2, y + 60, 900, 320, ca)
+        card(cr, W/2, y + 60, 900, 320, out)
         ix = 260
-        if i == 0: tomato(cr, ix, y + 60, 95*sc, ca)
-        if i == 1: potato(cr, ix, y + 60, 100*sc, ca)
-        if i == 2: horse(cr, ix - 20, y + 90, 0.95*sc, ca, col=PARCH)
-        text(cr, nm, 690, y + 50, 76, GOLDH, ca)
-        text(cr, where, 690, y + 120, 46, PARCH, ca, False)
-        cross_mark(cr, ix, y + 60, 90, ca*0.9, k=seg(t, tw + 0.3, tw + 0.6, lambda x: clamp(x)))
+        bob = 6*math.sin(t*2.5 + i)
+        if i == 0: tomato(cr, ix, y + 60 + bob, 95, out)
+        if i == 1: potato(cr, ix, y + 60 + bob, 100, out)
+        if i == 2: horse(cr, ix - 20, y + 90 + bob, 0.95, out, col=PARCH)
+        text(cr, nm, 690, y + 50, 76, GOLDH, out)
+        text(cr, where, 690, y + 120, 46, PARCH, out, False)
+        k = seg(t, tw, tw + 0.35, lambda x: clamp(x))
+        cross_mark(cr, ix, y + 60, 90, out*0.9, k=k)
+        # dim the card a little once it is crossed out
+        if k > 0:
+            cr.set_source_rgba(*NIGHT, 0.25*k*out); cr.rectangle(W/2 - 450, y - 100, 900, 320); cr.fill()
 
 def swap_map(cr, t, a, t0, y0=640):
     """Two worlds with crops/animals crossing both ways from time t0."""
