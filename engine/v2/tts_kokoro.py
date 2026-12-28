@@ -4,7 +4,7 @@ from kokoro_onnx import Kokoro
 VOICE="am_liam"; SPEED=float(__import__("os").environ.get("KSPEED","1.0"))
 EP=sys.argv[1]; sys.path.insert(0,EP)
 from script import L
-import script as _sc; PAUSE=getattr(_sc,'PAUSE',{})
+import script as _sc; PAUSE=getattr(_sc,'PAUSE',{}); PIPE=getattr(_sc,'PIPE',{})  # PIPE: per-cue length of the '|' pause
 k=Kokoro("/home/claude/kokoro/kokoro-v1.0.onnx","/home/claude/kokoro/voices-v1.0.bin")
 cues={}; marks={}; PIPE_PAUSE=0.4; t=0.3; prev=None; parts=[]; sr=24000
 for cid,s in L:
@@ -14,7 +14,7 @@ for cid,s in L:
     for part in [x.strip() for x in s.split("|")]:
         b,sr=k.create(part,voice=VOICE,speed=SPEED,lang="en-us")
         idx=np.where(np.abs(b)>0.01)[0]; b=b[max(0,idx[0]-200):idx[-1]+400]
-        if chunks: chunks.append(np.zeros(int(PIPE_PAUSE*sr)))
+        if chunks: chunks.append(np.zeros(int(PIPE.get(cid,PIPE_PAUSE)*sr)))
         offs.append(sum(len(c) for c in chunks)/sr); chunks.append(b)
     a=np.concatenate(chunks)
     sf.write(f"{EP}/{cid}.wav",a,sr)

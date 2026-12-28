@@ -570,3 +570,147 @@ def rice_bowl(cr, x, y, w, a):
     cr.set_source_rgba(*SEA, a)
     cr.move_to(x - w/2, y - w*0.32); cr.line_to(x + w/2, y - w*0.32); cr.curve_to(x + w*0.45, y - w*0.05, x + w*0.25, y, x, y)
     cr.curve_to(x - w*0.25, y, x - w*0.45, y - w*0.05, x - w/2, y - w*0.32); cr.close_path(); cr.fill()
+
+# --- added for episode 5 (Columbus in chains, the eclipse in Jamaica) ---
+from render2 import mix as _mix
+def sky(cr, top, bottom, y0, y1, a=1.0, W=1080):
+    """Vertical gradient between two palette colours."""
+    g = cairo.LinearGradient(0, y0, 0, y1); g.add_color_stop_rgba(0, *top, a); g.add_color_stop_rgba(1, *bottom, a)
+    cr.set_source(g); cr.rectangle(0, y0, W, y1 - y0); cr.fill()
+
+def glow(cr, x, y, r, col, a):
+    """Soft radial light (used for the Moon and lamps)."""
+    if a <= 0.01: return
+    g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, 0)
+    cr.set_source(g); cr.arc(x, y, r, 0, 2*math.pi); cr.fill()
+
+def full_moon(cr, x, y, r, a, red=0.0, bite=0.0):
+    """Full Moon. red 0..1 turns it blood red (eclipse); bite 0..1 slides Earth's dark shadow across it."""
+    if a <= 0.01: return
+    col = _mix(PARCH, CRIMSON, red)
+    glow(cr, x, y, r*3.2, col, 0.22*a*(1 - 0.4*bite))
+    cr.set_source_rgba(*col, a); cr.arc(x, y, r, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*_mix(DUST, NIGHT, red*0.6), a*0.35)
+    for dx, dy, rr in ((-0.3, -0.2, 0.22), (0.25, 0.1, 0.16), (-0.05, 0.35, 0.12), (0.3, -0.35, 0.09)):
+        cr.arc(x + dx*r, y + dy*r, rr*r, 0, 2*math.pi); cr.fill()
+    if bite > 0:
+        cr.save(); cr.arc(x, y, r, 0, 2*math.pi); cr.clip()
+        sx = x + r*2.3 - bite*r*2.3
+        g = cairo.RadialGradient(sx, y, r*0.6, sx, y, r*1.25)
+        g.add_color_stop_rgba(0, *NIGHT, 0.85*a*(1 - 0.75*red)); g.add_color_stop_rgba(1, *NIGHT, 0)
+        cr.set_source(g); cr.arc(sx, y, r*1.25, 0, 2*math.pi); cr.fill(); cr.restore()
+
+def ground_shadow(cr, x, y, w, a, k=1.0, dx=0.0):
+    """Soft contact shadow on the floor: k<1 = closer (small, dark), k>1 = farther (big, soft)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x + dx, y); cr.scale(w*k, w*0.18*k)
+    g = cairo.RadialGradient(0, 0, 0, 0, 0, 1); g.add_color_stop_rgba(0, *NIGHT, 0.75*a/max(0.7, k)); g.add_color_stop_rgba(1, *NIGHT, 0)
+    cr.set_source(g); cr.arc(0, 0, 1, 0, 2*math.pi); cr.fill(); cr.restore()
+
+def lit_person(cr, x, y, s, a, light=(-1, -1), hat=True, col=None, rim=None, chief_crown=False, kneel=0.0, arm=0.0):
+    """Figure with a rim of light on the side facing the light (light = direction towards the source).
+    kneel 0..1 bends the figure down (bowing); arm 0..1 raises the right arm (pointing at the sky)."""
+    if a <= 0.01: return
+    col = col or PANEL; rim = rim or PARCH
+    cr.save(); cr.translate(x, y + 45*kneel*s); cr.scale(s, s*(1 - 0.3*kneel)); cr.rotate(0.18*kneel*(-light[0]))
+    def body(dx=0, dy=0):
+        cr.move_to(-40 + dx, 120 + dy); cr.curve_to(-40 + dx, 40 + dy, -30 + dx, 20 + dy, 0 + dx, 20 + dy)
+        cr.curve_to(30 + dx, 20 + dy, 40 + dx, 40 + dy, 40 + dx, 120 + dy); cr.close_path()
+    ox, oy = 5*light[0], 5*light[1]
+    if chief_crown:
+        for k in range(-3, 4):
+            ang = -math.pi/2 + k*0.28
+            cr.set_source_rgba(*(GOLDH if k % 2 == 0 else CRIMSON), a)
+            cr.save(); cr.translate(0, -8); cr.rotate(ang + math.pi/2); cr.scale(9, 34); cr.arc(0, -1.3, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.set_source_rgba(*rim, a*0.9); body(ox, oy); cr.fill()
+    cr.arc(ox, oy, 23, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*col, a); body(); cr.fill()
+    cr.set_source_rgba(*_mix(col, PARCH, 0.25), a); cr.arc(0, 0, 22, 0, 2*math.pi); cr.fill()
+    if arm > 0:
+        ang = -0.3 - 1.9*arm
+        cr.set_source_rgba(*col, a); cr.set_line_width(16); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.move_to(22, 40); cr.line_to(22 + 80*math.cos(ang), 40 + 80*math.sin(ang)); cr.stroke()
+        cr.set_source_rgba(*rim, a*0.9); cr.set_line_width(6)
+        cr.move_to(22 + ox, 40 + oy); cr.line_to(22 + ox + 80*math.cos(ang), 40 + oy + 80*math.sin(ang)); cr.stroke()
+    if hat:
+        cr.set_source_rgba(*CRIMSON, a); cr.save(); cr.translate(0, -16); cr.scale(30, 10); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+        cr.rectangle(-18, -32, 36, 14); cr.fill()
+    if chief_crown:
+        cr.set_source_rgba(*GOLDH, a); cr.arc(0, 55, 13, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def chain(cr, x0, y0, x1, y1, a, sag=40.0, col=None, link=26, k=1.0):
+    """Iron chain hanging from (x0, y0) to (x1, y1) with a sag, drawn up to fraction k."""
+    if a <= 0.01 or k <= 0: return
+    col = col or DUST
+    L = math.hypot(x1 - x0, y1 - y0); n = max(2, int(L/link))
+    for i in range(int(n*k) + 1):
+        u = i/n; px = x0 + (x1 - x0)*u; py = y0 + (y1 - y0)*u + sag*4*u*(1 - u)
+        u2 = min(1, (i + 1)/n); qx = x0 + (x1 - x0)*u2; qy = y0 + (y1 - y0)*u2 + sag*4*u2*(1 - u2)
+        ang = math.atan2(qy - py, qx - px)
+        cr.save(); cr.translate(px, py); cr.rotate(ang)
+        cr.set_source_rgba(*col, a); cr.set_line_width(7); cr.new_path()
+        if i % 2 == 0: cr.save(); cr.scale(link*0.75, link*0.42); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.stroke()
+        else: cr.move_to(-link*0.6, 0); cr.line_to(link*0.6, 0); cr.stroke()
+        cr.restore()
+
+def shackle(cr, x, y, r, a, col=None, open_=0.0):
+    """Iron cuff (ring) that opens with open_ 0..1."""
+    if a <= 0.01: return
+    col = col or DUST
+    cr.set_source_rgba(*col, a); cr.set_line_width(r*0.35); cr.new_path()
+    cr.arc(x, y, r, math.pi*(0.5 + 0.6*open_), math.pi*(2.5 - 0.6*open_)); cr.stroke()
+
+def basket(cr, x, y, s, a, full=1.0):
+    """Woven basket of food (cassava, fruit), base centre (x, y)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    if full > 0:
+        for i, (dx, dy, r, c) in enumerate(((-30, -50, 24, GOLDH), (0, -62, 26, CRIMSON), (30, -50, 24, GOLDH), (-12, -40, 20, PARCH), (16, -40, 20, GOLDH))):
+            cr.set_source_rgba(*c, a*full); cr.arc(dx, dy, r*full, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*DUST, a)
+    cr.move_to(-60, -40); cr.line_to(60, -40); cr.line_to(44, 0); cr.line_to(-44, 0); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*PANEL, a); cr.set_line_width(4)
+    for yy in (-28, -14): cr.move_to(-55 + (yy + 40)*0.3, yy); cr.line_to(55 - (yy + 40)*0.3, yy); cr.stroke()
+    cr.restore()
+
+def palm(cr, x, y, s, a, col=None, t=0.0, lean=0.15):
+    """Palm tree, base (x, y); fronds sway gently with t."""
+    if a <= 0.01: return
+    col = col or PANEL
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*col, a); cr.set_line_width(18); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    tx, ty = 260*lean, -260
+    cr.move_to(0, 0); cr.curve_to(10, -100, tx*0.5, -200, tx, ty); cr.stroke()
+    sw = 0.06*math.sin(t*1.3)
+    for k in range(6):
+        ang = -math.pi/2 + (k - 2.5)*0.55 + sw
+        ex, ey = tx + 150*math.cos(ang), ty + 150*math.sin(ang) + 60
+        cr.set_line_width(14)
+        cr.move_to(tx, ty); cr.curve_to(tx + 70*math.cos(ang), ty + 70*math.sin(ang) - 20, ex - 10, ey - 30, ex, ey); cr.stroke()
+    cr.restore()
+
+def almanac(cr, x, y, s, a, k=1.0, t=0.0):
+    """Open almanac with a table of moon phases; the eclipse disc is drawn larger (k reveals rows)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*PARCH, a)
+    for d in (-1, 1):
+        cr.move_to(0, -150); cr.curve_to(d*60, -170, d*150, -170, d*230, -155); cr.line_to(d*230, 150); cr.curve_to(d*150, 135, d*60, 135, 0, 155); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*DUST, a*0.8); cr.set_line_width(3); cr.move_to(0, -150); cr.line_to(0, 155); cr.stroke()
+    for row in range(5):
+        if row > 5*k: break
+        yy = -100 + row*52
+        cr.set_source_rgba(*DUST, a); cr.set_line_width(4)
+        cr.move_to(-205, yy); cr.line_to(-60, yy); cr.stroke()
+        for j in range(3):
+            cx = 50 + j*60
+            cr.set_source_rgba(*DUST, a*0.6); cr.arc(cx, yy - 6, 16, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def beached_ship(cr, x, y, s, a, tilt=0.18, face=-1):
+    """A caravel lying on the sand, tilted, masts bare (sails furled)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.rotate(tilt)
+    caravel(cr, 0, 0, s, a, kind="caravel", face=face)
+    cr.restore()
