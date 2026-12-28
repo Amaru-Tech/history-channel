@@ -584,11 +584,11 @@ def glow(cr, x, y, r, col, a):
     g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, 0)
     cr.set_source(g); cr.arc(x, y, r, 0, 2*math.pi); cr.fill()
 
-def full_moon(cr, x, y, r, a, red=0.0, bite=0.0):
+def full_moon(cr, x, y, r, a, red=0.0, bite=0.0, halo=True):
     """Full Moon. red 0..1 turns it blood red (eclipse); bite 0..1 slides Earth's dark shadow across it."""
     if a <= 0.01: return
     col = _mix(PARCH, CRIMSON, red)
-    glow(cr, x, y, r*3.2, col, 0.22*a*(1 - 0.4*bite))
+    if halo: glow(cr, x, y, r*3.2, col, 0.22*a*(1 - 0.4*bite))
     cr.set_source_rgba(*col, a); cr.arc(x, y, r, 0, 2*math.pi); cr.fill()
     cr.set_source_rgba(*_mix(DUST, NIGHT, red*0.6), a*0.35)
     for dx, dy, rr in ((-0.3, -0.2, 0.22), (0.25, 0.1, 0.16), (-0.05, 0.35, 0.12), (0.3, -0.35, 0.09)):
@@ -690,8 +690,9 @@ def palm(cr, x, y, s, a, col=None, t=0.0, lean=0.15):
         cr.move_to(tx, ty); cr.curve_to(tx + 70*math.cos(ang), ty + 70*math.sin(ang) - 20, ex - 10, ey - 30, ex, ey); cr.stroke()
     cr.restore()
 
-def almanac(cr, x, y, s, a, k=1.0, t=0.0):
-    """Open almanac with a table of moon phases; the eclipse disc is drawn larger (k reveals rows)."""
+def almanac(cr, x, y, s, a, k=1.0, t=0.0, cell=False):
+    """Open almanac with a table of moon phases (k reveals rows).
+    cell=True: the lower half of the right page is a framed box for the eclipse entry; ALMANAC_CELL gives its centre and size."""
     if a <= 0.01: return
     cr.save(); cr.translate(x, y); cr.scale(s, s)
     cr.set_source_rgba(*PARCH, a)
@@ -703,10 +704,16 @@ def almanac(cr, x, y, s, a, k=1.0, t=0.0):
         yy = -100 + row*52
         cr.set_source_rgba(*DUST, a); cr.set_line_width(4)
         cr.move_to(-205, yy); cr.line_to(-60, yy); cr.stroke()
+        if cell and row >= 2: continue
         for j in range(3):
             cx = 50 + j*60
             cr.set_source_rgba(*DUST, a*0.6); cr.arc(cx, yy - 6, 16, 0, 2*math.pi); cr.fill()
+    if cell:
+        cx, cy, w, h = ALMANAC_CELL
+        cr.set_source_rgba(*DUST, a); cr.set_line_width(4)
+        cr.rectangle(cx - w/2, cy - h/2, w, h); cr.stroke()
     cr.restore()
+ALMANAC_CELL = (115, 55, 170, 140)  # centre x, centre y, width, height in the almanac's own units
 
 def beached_ship(cr, x, y, s, a, tilt=0.18, face=-1):
     """A caravel lying on the sand, tilted, masts bare (sails furled)."""

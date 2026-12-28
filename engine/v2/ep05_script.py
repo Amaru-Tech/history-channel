@@ -19,6 +19,7 @@ L=[
 ("e6","And the food came back too."),
 ("o1","A ship finally rescued them in June 1504, | after a year on Jamaica."),
 ("o2","Was the eclipse trick clever, | or cruel?"),
+("o3","Like and follow, for more stories like this."),
 ]
-PAUSE={"h2":0.3,"a1":0.3,"j1":0.6,"e2":0.6,"e4":0.9,"e5":0.6,"o1":0.5,"o2":1.0}
+PAUSE={"h2":0.3,"a1":0.3,"j1":0.6,"e2":0.6,"e4":0.9,"e5":0.6,"o1":0.5,"o2":1.0,"o3":1.6}
 PIPE={"e4":1.0}  # a longer gap before "and turned blood red": the silence before the key moment

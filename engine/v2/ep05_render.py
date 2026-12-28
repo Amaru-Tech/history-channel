@@ -5,7 +5,7 @@ from pizza import rbar, line
 from render2 import cairo, W, H, FPS, clamp, ease, back, seg, text, dot, hx, mix
 sys.argv = _argv
 from hist_art import (caravel, person, tag, waves, castile, crown, cross_mark, hispaniola, sky, glow, full_moon, ground_shadow,
-                      lit_person, chain, shackle, basket, palm, almanac, beached_ship)
+                      lit_person, chain, shackle, basket, palm, almanac, beached_ship, ALMANAC_CELL)
 NIGHT, PARCH, DUST = hx("#16130F"), hx("#F3EBDD"), hx("#8C8274")
 GOLDH, CRIMSON, SEA, PANEL = hx("#D9A441"), hx("#B3412F"), hx("#3E6E7E"), hx("#2A251E")
 EP = "/home/claude/hep05"
@@ -304,12 +304,15 @@ def scene_eclipse(cr, t):
         ok = seg(t, S("e2") - 0.2, S("e2") + 0.5, smooth)
         cr.save(); cr.translate(TX, 1000); cr.scale(1, 0.2 + 0.8*ok); cr.translate(-TX, -1000)
         ground_shadow(cr, TX + 40, 1200, 300, a2, 1.0, 30)
-        almanac(cr, TX, 1000, 1.7, a2)
+        almanac(cr, TX, 1000, 1.7, a2, cell=True)
         cr.restore()
         td = AT("e2", "dark")
         # the eclipse entry on the right page grows and goes dark
+        # the eclipse entry sits inside its box on the right page (no halo, so nothing leaves the page)
         mk = POP(t, td)
-        full_moon(cr, TX + 220, 930, 70*mk + 1, a2*ok, red=0.0, bite=seg(t, td, td + 0.8, smooth))
+        ccx, ccy, cw, chh = ALMANAC_CELL
+        mxa, mya = TX + 1.7*ccx, 1000 + 1.7*ccy*(0.2 + 0.8*ok)
+        full_moon(cr, mxa, mya, 0.36*1.7*min(cw, chh)*mk + 1, a2*ok, red=0.0, bite=seg(t, td, td + 0.8, smooth), halo=False)
         T("the Moon goes dark", 480, 64, GOLDH, a2*ON(t, td))
         TG("Feb 29, 1504", 1420, 70, PARCH, a2*ON(t, MK["e2"][0]))
     # e3 to e6: night beach, the chiefs and Columbus. The Moon rises at e4 and turns red at KEY.
@@ -381,15 +384,35 @@ def scene_outro(cr, t):
     q = seg(t, S("o2") - 0.3, S("o2") + 0.1)*fe
     if q > 0:
         sky(cr, NIGHT, mix(NIGHT, PANEL, 0.5), 0, H, q)
-        T("The eclipse trick:", 380, 70, PARCH, q, False)
+        qo = q*(1 - seg(t, S("o3") - 0.4, S("o3") - 0.05))  # the question gives way to the like and follow screen
+        T("The eclipse trick:", 380, 70, PARCH, qo, False)
         for i, (nm, col, tw) in enumerate((("clever", GOLDH, AT("o2", "clever")), ("cruel", CRIMSON, MK["o2"][0] + 0.1))):
-            ca = POP(t, tw)*fe
+            ca = POP(t, tw)*qo
             x = 250 + i*440
             rbar(cr, x - 180, 560, 360, 520, PANEL, ca)
             full_moon(cr, x, 760, 90*ca + 1, ca, red=float(i), bite=0.0)
             text(cr, nm, x, 990, 76, col, ca)
-        text(cr, "or", TX, 840, 50, DUST, ON(t, MK["o2"][0])*fe, False)
-        T("Tell us in the comments", 1300, 58, GOLDH, ON(t, E("o2") + 0.1)*fe, False)
+        text(cr, "or", TX, 840, 50, DUST, ON(t, MK["o2"][0])*qo, False)
+        T("Tell us in the comments", 1300, 58, GOLDH, ON(t, E("o2") + 0.1)*qo, False)
+        # o3: like and follow (a heart and a plus pop when each word is said)
+        lk = seg(t, S("o3") - 0.2, S("o3") + 0.2)*fe
+        hk = POP(t, AT("o3", "Like"))*lk; pk = POP(t, AT("o3", "follow"))*lk
+        heart(cr, TX - 130, 760, 110*hk + 1, hk)
+        dot(cr, TX + 130, 760, 100*pk + 1, GOLDH, pk)
+        cr.set_source_rgba(*NIGHT, pk); cr.set_line_width(22); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        if pk > 0.05:
+            r = 48*pk; cr.move_to(TX + 130 - r, 760); cr.line_to(TX + 130 + r, 760); cr.move_to(TX + 130, 760 - r); cr.line_to(TX + 130, 760 + r); cr.stroke()
+        T("Like and follow", 1000, 96, GOLDH, lk*ON(t, AT("o3", "Like")))
+        T("for more history", 1100, 62, PARCH, lk*ON(t, AT("o3", "more")), False)
+
+def heart(cr, x, y, r, a, col=None):
+    """Heart for the like button, centre (x, y)."""
+    if a <= 0.01: return
+    col = col or CRIMSON
+    cr.set_source_rgba(*col, a); cr.new_path()
+    cr.move_to(x, y + r*0.9)
+    cr.curve_to(x - r*1.4, y - r*0.1, x - r*0.7, y - r*1.1, x, y - r*0.45)
+    cr.curve_to(x + r*0.7, y - r*1.1, x + r*1.4, y - r*0.1, x, y + r*0.9); cr.close_path(); cr.fill()
 
 def frame(cr, t):
     global cr_

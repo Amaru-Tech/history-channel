@@ -79,6 +79,7 @@ for i in range(4): add(pop(800 + 80*i, 0.06), tf2 + 0.1*i)
 # outro
 add(whoosh(1.2, 0.06), S("o1") - 0.2); add(ding(), AT("o1", "rescued")); add(pop(900), AT("o1", "June")); add(pop(800), MK["o1"][0])
 add(pop(900), AT("o2", "clever")); add(pop(700), MK["o2"][0] + 0.1); add(ding(1318.5, 0.9), E("o2") + 0.1)
+add(pop(1000), AT("o3", "Like")); add(pop(1200), AT("o3", "follow")); add(ding(1567.98, 0.8, 0.08), AT("o3", "more"))
 # the silence before the key moment: no effects in it either
 mix = v + out; mix /= max(1, np.abs(mix).max()/0.95)
 sf.write(EP + "/voice_sfx.wav", mix, sr)
