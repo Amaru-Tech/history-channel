@@ -92,7 +92,14 @@ def scene_hook(cr, t):
     for i, (w, tw) in enumerate(zip(("Hurricane", "Canoe", "Hammock", "Barbecue", "Tobacco"), starts)):
         k = POP(t, tw + 0.05)
         cr.save(); cr.translate(TX, 330 + i*112); cr.scale(0.6 + 0.4*k, 0.6 + 0.4*k)
-        tag(cr, w, 0, 0, 70, GOLDH if i == 0 else PARCH, clamp(k)*out); cr.restore()
+        ch = 1 - seg(t, MK["h3"][0] - 0.25, MK["h3"][0] + 0.05)   # the words give way to the answer
+        tag(cr, w, 0, 0, 70, GOLDH if i == 0 else PARCH, clamp(k)*out*ch); cr.restore()
+    # h3: "...then you do." The answer pops in gold after a small dip (anticipation)
+    ta = MK["h3"][0]
+    dk = seg(t, ta - 0.25, ta - 0.05, smooth)*(1 - seg(t, ta - 0.05, ta + 0.1))
+    pk = POP(t, ta + 0.05)
+    cr.save(); cr.translate(TX, 560); s_ = (0.92 - 0.05*dk) + 0.08*pk; cr.scale(s_, s_)
+    text(cr, "Then you do", 0, 0, 120, GOLDH, clamp(pk)*out); cr.restore()
 
 # ---------------- a: where they lived, who they met ----------------
 MX, MY, MW, MH = 70, 700, 880, 560

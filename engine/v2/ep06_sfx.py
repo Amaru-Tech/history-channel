@@ -52,6 +52,7 @@ def at_end(sig, t, g=1.0): add(sig, t - len(sig)/sr, g)
 add(wind(R.S("a1") - 0.2, 0.025), 0.0)
 add(ding(1046.5, 1.2, 0.09), AT("h1", "Taino"))
 for i, tw in enumerate([S("h2")] + MK["h2"]): add(pop(800 + 90*i, 0.07), tw + 0.05)
+add(ding(1567.98, 1.0, 0.11), MK["h3"][0] + 0.05); add(thud(110, 0.3, 0.12), MK["h3"][0] + 0.05)
 # map
 for i in range(4): add(pop(600 + 80*i, 0.06, 0.14), AT("a1", "islands") - 0.4 + 0.22*i)
 add(pop(1000), MK["a1"][0] + 0.15); add(pop(1100), AT("a1", "Puerto"))
