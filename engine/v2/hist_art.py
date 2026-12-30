@@ -721,3 +721,166 @@ def beached_ship(cr, x, y, s, a, tilt=0.18, face=-1):
     cr.save(); cr.translate(x, y); cr.rotate(tilt)
     caravel(cr, 0, 0, s, a, kind="caravel", face=face)
     cr.restore()
+
+# --- added for episode 6 (Taino words) ---
+# Greater Antilles in a unit box (x 0..1 west->east, y 0..1 north->south), Bahamas as small islands to the north
+ANT_CUBA = [(0.00,0.30),(0.08,0.24),(0.20,0.22),(0.32,0.25),(0.44,0.30),(0.54,0.36),(0.60,0.44),(0.54,0.47),(0.44,0.42),(0.32,0.37),(0.20,0.34),(0.08,0.36)]
+ANT_JAM = [(0.36,0.62),(0.42,0.59),(0.48,0.61),(0.47,0.65),(0.39,0.66)]
+ANT_HISP = [(0.62,0.48),(0.68,0.44),(0.76,0.45),(0.84,0.48),(0.86,0.55),(0.78,0.58),(0.70,0.60),(0.64,0.58),(0.66,0.53)]
+ANT_PR = [(0.90,0.52),(0.97,0.51),(0.98,0.55),(0.91,0.56)]
+ANT_BAHAMAS = [(0.40,0.04),(0.46,0.08),(0.50,0.13),(0.55,0.17),(0.60,0.21),(0.66,0.24),(0.36,0.10),(0.44,0.15)]
+def antilles(cr, x, y, w, h, a, col=None, hi=None, k=1.0):
+    """The big Caribbean islands (Taino homeland). hi = colour of the islands; k 0..1 = staggered pop-in."""
+    if a <= 0.01: return
+    col = col or DUST; hi = hi or col
+    for i, pts in enumerate((ANT_CUBA, ANT_JAM, ANT_HISP, ANT_PR)):
+        kk = max(0.0, min(1.0, k*4 - i))
+        if kk <= 0: continue
+        cx = sum(p[0] for p in pts)/len(pts); cy = sum(p[1] for p in pts)/len(pts)
+        cr.save(); cr.translate(x + cx*w, y + cy*h); cr.scale(kk, kk); cr.translate(-(x + cx*w), -(y + cy*h))
+        poly(cr, pts, x, y, w, h, a, hi); cr.restore()
+    for i, (px, py) in enumerate(ANT_BAHAMAS):
+        cr.set_source_rgba(*col, a*0.8); cr.arc(x + px*w, y + py*h, 6 + (i % 3)*2, 0, 2*math.pi); cr.fill()
+
+def trunk(cr, x, y, s, a, carve=0.0, col=None):
+    """A tree trunk lying on its side that is hollowed into a dugout canoe (carve 0..1). Centre (x, y)."""
+    if a <= 0.01: return
+    col = col or DUST
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    # log body: round ends become pointed bow and stern as carve grows
+    cr.set_source_rgba(*col, a); cr.new_path()
+    tip = 18*carve
+    cr.move_to(-150 - tip, -10*carve); cr.curve_to(-140, -42 + 20*carve, 140, -42 + 20*carve, 150 + tip, -10*carve)
+    cr.curve_to(150, 30 - 8*carve, -150, 30 - 8*carve, -150 - tip, -10*carve); cr.close_path(); cr.fill()
+    if carve < 1:  # bark rings at the ends
+        cr.set_source_rgba(*_mix(col, NIGHT, 0.4), a*(1 - carve)); cr.set_line_width(4)
+        for d in (-1, 1): cr.save(); cr.translate(d*140, -6); cr.scale(10, 30); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.stroke()
+    if carve > 0:  # the hollow
+        cr.set_source_rgba(*NIGHT, a*0.85); cr.save(); cr.translate(0, -18 + 6*carve); cr.scale(125*carve, 9*carve + 0.1); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore(); cr.fill()
+    cr.restore()
+
+def hammock(cr, x, y, w, a, t=0.0, col=None, swing=0.0):
+    """A cotton net hammock hung between two posts, centre of the span (x, y), span w. swing in px."""
+    if a <= 0.01: return
+    col = col or PARCH
+    x0, x1 = x - w/2, x + w/2; top = y - 90
+    cr.set_source_rgba(*_mix(PANEL, DUST, 0.5), a)
+    for px in (x0, x1): cr.rectangle(px - 9, top - 60, 18, 260); cr.fill()
+    sw = swing
+    def pt(u, depth):  # point along the bed
+        return x0 + (x1 - x0)*u + sw*math.sin(u*math.pi), top + depth*4*u*(1 - u)
+    cr.set_line_width(3); cr.set_source_rgba(*col, a*0.9)
+    for d in range(6):  # net: lengthwise cords
+        depth = 120 + d*8; cr.new_path()
+        for i in range(31): cr.line_to(*pt(i/30, depth))
+        cr.stroke()
+    for i in range(1, 12):  # cross cords
+        u = i/12; a0 = pt(u, 120); a1 = pt(u, 160)
+        cr.move_to(*a0); cr.line_to(*a1); cr.stroke()
+
+def hurricane(cr, x, y, r, a, t=0.0, spin=1.0, col=None):
+    """Spiral storm seen from above, centre (x, y). spin multiplies the rotation."""
+    if a <= 0.01: return
+    col = col or PARCH
+    cr.save(); cr.translate(x, y); cr.rotate(-t*1.6*spin)
+    for arm in range(3):
+        cr.save(); cr.rotate(arm*2*math.pi/3)
+        for i in range(60):
+            u = i/60; ang = u*3.4; rr = r*(0.15 + 0.85*u)
+            cr.set_source_rgba(*col, a*(0.85 - 0.7*u)); cr.arc(rr*math.cos(ang), rr*math.sin(ang), 4 + 14*u*(1 - u)*2, 0, 2*math.pi); cr.fill()
+        cr.restore()
+    cr.set_source_rgba(*NIGHT, a); cr.arc(0, 0, r*0.09, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def barbacoa(cr, x, y, s, a, col=None, heat=0.0, t=0.0):
+    """Raised frame of wooden sticks on four posts, top centre (x, y). heat 0..1 = embers underneath."""
+    if a <= 0.01: return
+    col = col or DUST
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    if heat > 0:
+        for i in range(5):
+            cr.set_source_rgba(*_mix(CRIMSON, GOLDH, (i % 2)*0.6), a*heat*(0.7 + 0.3*math.sin(t*6 + i)))
+            cr.arc(-80 + i*40, 150, 16, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*col, a); cr.set_line_width(12); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for px in (-150, -60, 60, 150): cr.move_to(px, 0); cr.line_to(px*1.05, 170); cr.stroke()   # posts
+    cr.set_line_width(9)
+    cr.move_to(-175, 0); cr.line_to(175, 0); cr.stroke(); cr.move_to(-175, -22); cr.line_to(175, -22); cr.stroke()
+    cr.set_source_rgba(*_mix(col, PARCH, 0.35), a); cr.set_line_width(7)
+    for i in range(9):  # cross sticks
+        px = -160 + i*40; cr.move_to(px, -34); cr.line_to(px + 8, 10); cr.stroke()
+    cr.restore()
+
+def tabaco_pipe(cr, x, y, s, a, col=None):
+    """Y-shaped tube for breathing in smoke: one stem that splits in two, centre of the fork (x, y)."""
+    if a <= 0.01: return
+    col = col or GOLDH
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*col, a); cr.set_line_width(16); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(0, 0); cr.line_to(0, 190); cr.stroke()
+    for d in (-1, 1): cr.move_to(0, 0); cr.curve_to(d*10, -40, d*40, -70, d*55, -110); cr.stroke()
+    cr.restore()
+
+def smoke_puff(cr, x, y, k, a, col=None):
+    """A rising puff of smoke (k 0..1 = age): grows, drifts up, fades."""
+    if a <= 0.01 or k <= 0 or k >= 1: return
+    col = col or DUST
+    cr.set_source_rgba(*col, a*0.55*(1 - k)); cr.arc(x + 20*math.sin(k*5), y - 160*(1 - (1 - k)**2), 14 + 30*k, 0, 2*math.pi); cr.fill()
+
+def tooth(cr, x, y, s, a, col=None):
+    """A molar, crown up, centre (x, y)."""
+    if a <= 0.01: return
+    col = col or PARCH
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*col, a); cr.new_path()
+    cr.move_to(-50, -40); cr.curve_to(-55, -75, -20, -75, -15, -58); cr.curve_to(-5, -70, 5, -70, 15, -58)
+    cr.curve_to(20, -75, 55, -75, 50, -40); cr.curve_to(48, 0, 40, 20, 34, 70); cr.curve_to(30, 85, 18, 85, 14, 60)
+    cr.curve_to(10, 30, -10, 30, -14, 60); cr.curve_to(-18, 85, -30, 85, -34, 70); cr.curve_to(-40, 20, -48, 0, -50, -40); cr.close_path(); cr.fill()
+    cr.restore()
+
+def helix(cr, x0, y0, x1, y1, a, k=1.0, t=0.0, col=None, col2=None, amp=40, turns=4):
+    """DNA double helix along the line (x0, y0)->(x1, y1), drawn up to fraction k, rungs between the strands."""
+    if a <= 0.01 or k <= 0: return
+    col = col or GOLDH; col2 = col2 or PARCH
+    L = math.hypot(x1 - x0, y1 - y0); ang = math.atan2(y1 - y0, x1 - x0); n = int(60*turns/4)
+    cr.save(); cr.translate(x0, y0); cr.rotate(ang)
+    m = int(n*k)
+    for i in range(m + 1):
+        u = i/n; px = u*L; ph = u*turns*2*math.pi + t*2
+        ya, yb = amp*math.sin(ph), -amp*math.sin(ph)
+        if i % 3 == 0:
+            cr.set_source_rgba(*DUST, a*0.6); cr.set_line_width(4); cr.move_to(px, ya); cr.line_to(px, yb); cr.stroke()
+        za = math.cos(ph)
+        cr.set_source_rgba(*col, a*(0.55 + 0.45*za)); cr.arc(px, ya, 7, 0, 2*math.pi); cr.fill()
+        cr.set_source_rgba(*col2, a*(0.55 - 0.45*za)); cr.arc(px, yb, 7, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def old_book(cr, x, y, s, a, col=None):
+    """Closed old book seen from the front (cover with a frame), centre (x, y). Returns nothing."""
+    if a <= 0.01: return
+    col = col or _mix(CRIMSON, PANEL, 0.45)
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    rbar(cr, -150, -200, 300, 400, col, a)
+    cr.set_source_rgba(*PARCH, a*0.6); cr.rectangle(150, -190, 14, 380); cr.fill()
+    cr.set_source_rgba(*GOLDH, a*0.7); cr.set_line_width(4); cr.rectangle(-120, -170, 240, 340); cr.stroke()
+    cr.restore()
+
+def stamp(cr, s, x, y, size, a, k=1.0, rot=-0.12, col=None):
+    """Rubber stamp text in a box, slammed on with k (1.6 -> 1.0 scale)."""
+    if a <= 0.01: return
+    col = col or CRIMSON
+    sc = 1 + 0.6*(1 - k)
+    cr.save(); cr.translate(x, y); cr.rotate(rot); cr.scale(sc, sc)
+    cr.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(size)
+    w = cr.text_extents(s)[2]
+    cr.set_source_rgba(*col, a); cr.set_line_width(8); cr.rectangle(-w/2 - 24, -size*0.95, w + 48, size*1.35); cr.stroke()
+    text(cr, s, 0, size*0.18, size, col, a)
+    cr.restore()
+
+def mine_mouth(cr, x, y, w, a, col=None):
+    """A hillside with a dark mine entrance, base centre (x, y), width w."""
+    if a <= 0.01: return
+    col = col or _mix(PANEL, DUST, 0.3)
+    cr.set_source_rgba(*col, a); cr.move_to(x - w/2, y); cr.curve_to(x - w/4, y - w*0.55, x + w/4, y - w*0.6, x + w/2, y); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*NIGHT, a); cr.move_to(x - 60, y); cr.line_to(x - 60, y - 90); cr.curve_to(x - 60, y - 150, x + 60, y - 150, x + 60, y - 90); cr.line_to(x + 60, y); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*_mix(DUST, PANEL, 0.3), a); cr.set_line_width(14)
+    cr.move_to(x - 70, y); cr.line_to(x - 70, y - 120); cr.line_to(x + 70, y - 120); cr.line_to(x + 70, y); cr.stroke()

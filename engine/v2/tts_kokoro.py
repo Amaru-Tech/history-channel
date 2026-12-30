@@ -5,6 +5,7 @@ VOICE="am_liam"; SPEED=float(__import__("os").environ.get("KSPEED","1.0"))
 EP=sys.argv[1]; sys.path.insert(0,EP)
 from script import L
 import script as _sc; PAUSE=getattr(_sc,'PAUSE',{}); PIPE=getattr(_sc,'PIPE',{})  # PIPE: per-cue length of the '|' pause
+PH=getattr(_sc,'PH',{})  # PH: name -> phonemes. Write [name] in a spoken line to say it with these phonemes (Spanish/Native names)
 k=Kokoro("/home/claude/kokoro/kokoro-v1.0.onnx","/home/claude/kokoro/voices-v1.0.bin")
 cues={}; marks={}; PIPE_PAUSE=0.4; t=0.3; prev=None; parts=[]; sr=24000
 for cid,s in L:
@@ -12,7 +13,11 @@ for cid,s in L:
     # "|" splits a line into parts with a short pause (PIPE_PAUSE) between them; part starts go to cues.json "marks"
     chunks=[]; offs=[]
     for part in [x.strip() for x in s.split("|")]:
-        b,sr=k.create(part,voice=VOICE,speed=SPEED,lang="en-us")
+        if "[" in part:  # phonemize the English around each [name] and splice in the name's phonemes
+            ph="".join(PH[x[1:-1]] if x.startswith("[") else k.tokenizer.phonemize(x,"en-us") if x.strip() else x
+                       for x in re.split(r"(\[[^\]]+\])",part))
+            b,sr=k.create(ph,voice=VOICE,speed=SPEED,lang="en-us",is_phonemes=True)
+        else: b,sr=k.create(part,voice=VOICE,speed=SPEED,lang="en-us")
         idx=np.where(np.abs(b)>0.01)[0]; b=b[max(0,idx[0]-200):idx[-1]+400]
         if chunks: chunks.append(np.zeros(int(PIPE.get(cid,PIPE_PAUSE)*sr)))
         offs.append(sum(len(c) for c in chunks)/sr); chunks.append(b)
