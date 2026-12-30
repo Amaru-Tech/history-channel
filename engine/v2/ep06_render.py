@@ -21,7 +21,7 @@ FIX = {}
 def AT(cid, word): return _at(cid, word) + FIX.get((cid, word), 0.0)
 def _at(cid, word):
     """Estimated time the word is spoken in cue cid (by its share of the spoken text of its part)."""
-    parts = TXT[cid].split("|"); starts = [S(cid)] + MK.get(cid, []); ends = [m - PIPE.get(cid, 0.4) for m in MK.get(cid, [])] + [E(cid)]
+    parts = TXT[cid].split("|"); starts = [S(cid)] + MK.get(cid, []); ends = [m - PIPE.get(cid, 0.15 if getattr(_sc, "MARKS_ONLY", False) else 0.4) for m in MK.get(cid, [])] + [E(cid)]
     for p, st, en in zip(parts, starts, ends):
         i = p.find(word)
         if i >= 0:
