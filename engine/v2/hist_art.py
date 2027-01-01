@@ -884,3 +884,109 @@ def mine_mouth(cr, x, y, w, a, col=None):
     cr.set_source_rgba(*NIGHT, a); cr.move_to(x - 60, y); cr.line_to(x - 60, y - 90); cr.curve_to(x - 60, y - 150, x + 60, y - 150, x + 60, y - 90); cr.line_to(x + 60, y); cr.close_path(); cr.fill()
     cr.set_source_rgba(*_mix(DUST, PANEL, 0.3), a); cr.set_line_width(14)
     cr.move_to(x - 70, y); cr.line_to(x - 70, y - 120); cr.line_to(x + 70, y - 120); cr.line_to(x + 70, y); cr.stroke()
+
+# --- added for episode 7 (Montesinos' sermon, the Laws of Burgos) ---
+def friar(cr, x, y, s, a, light=(-1, -1), arm=0.0, lean=0.0, hood=0.0, rim=None, tunic=None):
+    """Dominican friar: white tunic, black cape, tonsured head. Feet at (x, y + 120*s) like lit_person (head at y).
+    arm 0..1 raises the right arm (preaching); lean tilts him forward."""
+    if a <= 0.01: return
+    rim = rim or PARCH; tunic = tunic or _mix(PARCH, DUST, 0.25)
+    cape = _mix(NIGHT, PANEL, 0.55)
+    cr.save(); cr.translate(x, y); cr.scale(s, s); cr.rotate(lean)
+    ox, oy = 5*light[0], 5*light[1]
+    def robe(dx=0, dy=0, w=44):
+        cr.move_to(-w + dx, 120 + dy); cr.curve_to(-w + 4 + dx, 50 + dy, -28 + dx, 22 + dy, dx, 22 + dy)
+        cr.curve_to(28 + dx, 22 + dy, w - 4 + dx, 50 + dy, w + dx, 120 + dy); cr.close_path()
+    cr.set_source_rgba(*rim, a*0.9); robe(ox, oy, 48); cr.fill()
+    cr.set_source_rgba(*cape, a); robe(0, 0, 48); cr.fill()                  # black cape behind
+    cr.set_source_rgba(*tunic, a); robe(0, 4, 22); cr.fill()                 # white tunic in front
+    cr.set_source_rgba(*rim, a*0.9); cr.arc(ox, oy, 23, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*_mix(DUST, PARCH, 0.35), a); cr.arc(0, 0, 22, 0, 2*math.pi); cr.fill()
+    cr.set_source_rgba(*cape, a); cr.arc(0, 0, 22, math.pi*1.05, math.pi*1.95); cr.arc_negative(0, -6, 14, math.pi*1.9, math.pi*1.1); cr.close_path(); cr.fill()  # ring of hair (tonsure)
+    if hood > 0:
+        cr.set_source_rgba(*cape, a*hood); cr.arc(0, -2, 26, math.pi*0.9, math.pi*2.1); cr.fill()
+    if arm > 0:
+        ang = -0.4 - 1.5*arm
+        cr.set_source_rgba(*tunic, a); cr.set_line_width(15); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.move_to(18, 42); cr.line_to(18 + 78*math.cos(ang), 42 + 78*math.sin(ang)); cr.stroke()
+        cr.set_source_rgba(*_mix(DUST, PARCH, 0.35), a); cr.arc(18 + 86*math.cos(ang), 42 + 86*math.sin(ang), 9, 0, 2*math.pi); cr.fill()
+    cr.restore()
+
+def pulpit(cr, x, y, s, a, col=None, rim=None):
+    """Raised wooden pulpit, base centre (x, y). The preacher stands with his feet at (x, y - 250*s)."""
+    if a <= 0.01: return
+    col = col or _mix(PANEL, DUST, 0.35); rim = rim or _mix(DUST, GOLDH, 0.3)
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*col, a); cr.move_to(-30, 0); cr.line_to(30, 0); cr.line_to(18, -170); cr.line_to(-18, -170); cr.close_path(); cr.fill()   # column
+    cr.move_to(-95, -170); cr.line_to(95, -170); cr.line_to(110, -300); cr.line_to(-110, -300); cr.close_path(); cr.fill()  # basket (hides his legs)
+    cr.set_source_rgba(*rim, a); cr.set_line_width(7); cr.move_to(-112, -300); cr.line_to(112, -300); cr.stroke()
+    cr.set_line_width(3)
+    for px in (-55, 0, 55): cr.move_to(px*0.95, -180); cr.line_to(px, -290); cr.stroke()
+    cr.set_source_rgba(*col, a)
+    for i in range(5): cr.rectangle(40 + i*26, -34*i - 34, 30, 34*i + 34); cr.fill()   # steps on the right
+    cr.restore()
+
+def church(cr, a, light=0.0, t=0.0, win=(230, 470), floor=1500, gold=0.0):
+    """Interior of a plain early church: back wall, two arches, a high window (upper left) as the one light source.
+    light 0..1 = brightness of the window beam; gold 0..1 warms it."""
+    if a <= 0.01: return
+    wall_top = _mix(NIGHT, PANEL, 0.75); wall_bot = _mix(NIGHT, PANEL, 0.35)
+    sky(cr, wall_top, wall_bot, 0, floor, a)
+    cr.set_source_rgba(*_mix(NIGHT, PANEL, 0.2), a)
+    for ax in (430, 830):   # arches, duller than what is in front
+        cr.move_to(ax - 130, floor); cr.line_to(ax - 130, 760); cr.arc(ax, 760, 130, math.pi, 2*math.pi); cr.line_to(ax + 130, floor); cr.close_path(); cr.fill()
+    sky(cr, _mix(PANEL, DUST, 0.15), _mix(NIGHT, PANEL, 0.3), floor, 1920, a)
+    wx, wy = win
+    wc = _mix(_mix(SEA, PARCH, 0.45), _mix(GOLDH, PARCH, 0.3), gold)
+    cr.set_source_rgba(*wc, a*(0.55 + 0.45*light))
+    cr.move_to(wx - 45, wy + 90); cr.line_to(wx - 45, wy - 30); cr.arc(wx, wy - 30, 45, math.pi, 2*math.pi); cr.line_to(wx + 45, wy + 90); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*wall_top, a); cr.set_line_width(6); cr.move_to(wx, wy - 75); cr.line_to(wx, wy + 90); cr.move_to(wx - 45, wy + 20); cr.line_to(wx + 45, wy + 20); cr.stroke()
+    glow(cr, wx, wy, 260, wc, 0.25*a*(0.5 + light))
+
+def beam(cr, x0, y0, w0, x1, y1, w1, col, a):
+    """Shaft of light from a window: a soft quad that fades towards the floor."""
+    if a <= 0.01: return
+    g = cairo.LinearGradient(x0, y0, x1, y1); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, a*0.25)
+    cr.set_source(g); cr.move_to(x0 - w0/2, y0); cr.line_to(x0 + w0/2, y0); cr.line_to(x1 + w1/2, y1); cr.line_to(x1 - w1/2, y1); cr.close_path(); cr.fill()
+
+def scroll(cr, x, y, w, h, a, k=1.0, lines=True, col=None, seal=0.0):
+    """Parchment decree unrolling downwards from the top roller (k 0..1), centre top (x, y). seal 0..1 = wax seal pressed on."""
+    if a <= 0.01: return
+    col = col or PARCH
+    hh = h*k
+    cr.set_source_rgba(*col, a); cr.rectangle(x - w/2, y, w, hh); cr.fill()
+    if lines:
+        cr.set_source_rgba(*DUST, a); cr.set_line_width(5)
+        for i in range(int((hh - 120)/44)):
+            yy = y + 90 + i*44; ww = w*0.7 if i % 4 != 3 else w*0.45
+            cr.move_to(x - w*0.35, yy); cr.line_to(x - w*0.35 + ww, yy); cr.stroke()
+    for ry in (y, y + hh):   # rollers
+        rbar(cr, x - w/2 - 22, ry - 16, w + 44, 32, _mix(DUST, PANEL, 0.3), a)
+    if seal > 0:
+        r = 46*(1.4 - 0.4*seal)
+        cr.set_source_rgba(*CRIMSON, a*min(1, seal*1.5)); cr.new_path()
+        for i in range(19):
+            ang = i/18*2*math.pi; rr = r*(1 + 0.08*math.sin(i*2.3))
+            cr.line_to(x + w*0.28 + rr*math.cos(ang), y + hh - 90 + rr*math.sin(ang))
+        cr.close_path(); cr.fill()
+        cr.set_source_rgba(*_mix(CRIMSON, NIGHT, 0.35), a*min(1, seal*1.5)); cr.set_line_width(4); cr.arc(x + w*0.28, y + hh - 90, r*0.6, 0, 2*math.pi); cr.stroke()
+
+def whip(cr, x, y, s, a, col=None, t=0.0, lash=0.0):
+    """A whip: short handle and a curling lash. lash 0..1 straightens it (a crack)."""
+    if a <= 0.01: return
+    col = col or DUST
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.set_source_rgba(*_mix(PANEL, DUST, 0.5), a); cr.set_line_width(18); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(-120, 120); cr.line_to(-50, 40); cr.stroke()
+    cr.set_source_rgba(*col, a); cr.set_line_width(7); cr.new_path(); cr.move_to(-50, 40)
+    for i in range(1, 30):
+        u = i/29; ang = -0.8 + (1 - lash)*u*5.0 + 0.15*math.sin(t*3 + u*6)
+        px = -50 + 240*u*math.cos(-0.7 + (1 - lash)*u*1.6); py = 40 - 180*u*math.sin(0.9) + (1 - lash)*110*math.sin(u*math.pi)
+        cr.line_to(px, py)
+    cr.stroke(); cr.restore()
+
+def pew(cr, x, y, w, a, col=None):
+    """A simple church bench seen from the side-back, base left (x, y)."""
+    if a <= 0.01: return
+    col = col or _mix(PANEL, DUST, 0.25)
+    cr.set_source_rgba(*col, a); cr.rectangle(x, y - 70, w, 16); cr.fill(); cr.rectangle(x, y - 130, 14, 130); cr.fill(); cr.rectangle(x + w - 14, y - 70, 14, 70); cr.fill()
