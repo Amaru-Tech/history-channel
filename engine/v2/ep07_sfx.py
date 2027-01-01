@@ -116,6 +116,11 @@ add(bell(3.5, 196.0, 0.10), S("o1")); add(pop(900), MK["o1"][0])
 add(pop(900), S("o2") + 0.2); add(ding(1318.5, 0.9), AT("o2", "dared"))
 add(ding(1318.5, 0.9), E("o2") + 0.55)
 add(pop(1000), AT("o3", "Like")); add(pop(1200), AT("o3", "follow")); add(ding(1567.98, 0.8, 0.08), AT("o3", "more"))
+# pages: each one slides in with a paper rustle and lands softly; the quill scratches while it draws
+for i, (_d, tin, tout) in enumerate(R.PAGES[1:]):
+    add(rustle(0.5, 0.05), tin + 0.02); at_end(whoosh(0.5, 0.04), tin + R.TIN); add(thud(120, 0.2, 0.06), tin + R.TIN)
+for t0, d in ((0.6, 1.3), (S("a1") - 0.1, 1.3), (S("a2") - 0.1, 1.0), (S("s1") - 0.1, 1.3), (S("k2") + 0.2, 1.6), (S("l1") - 0.1, 1.0), (AT("l2", "rest"), 1.3), (S("o1") - 0.2, 1.4)):
+    add(scrape(d, 0.03), t0)
 # keep the silence before the key moment and before the seal clean
 for g0, g1 in ((KEY - 0.8, KEY - 0.01), (SEAL - 0.5, SEAL - 0.15)):
     j0, j1 = int(g0*sr), int(g1*sr); out[j0:j1] = 0

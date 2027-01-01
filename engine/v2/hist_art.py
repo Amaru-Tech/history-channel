@@ -990,3 +990,170 @@ def pew(cr, x, y, w, a, col=None):
     if a <= 0.01: return
     col = col or _mix(PANEL, DUST, 0.25)
     cr.set_source_rgba(*col, a); cr.rectangle(x, y - 70, w, 16); cr.fill(); cr.rectangle(x, y - 130, 14, 130); cr.fill(); cr.rectangle(x + w - 14, y - 70, 14, 70); cr.fill()
+
+# --- added for episode 7, concept "illustrated chronicle": light parchment pages, ink drawings that trace themselves ---
+INK = _mix(NIGHT, PANEL, 0.3)
+def trace(cr, build, k, lw=5.0, col=None, a=1.0, cap=None):
+    """Stroke the path made by build(cr) up to fraction k of its length (a quill drawing it)."""
+    if a <= 0.01 or k <= 0: return
+    col = col or INK
+    cr.new_path(); build(cr); path = list(cr.copy_path_flat()); cr.new_path()
+    segs = []; cur = None; start = None
+    for typ, pts in path:
+        if typ == cairo.PATH_MOVE_TO: cur = start = pts
+        elif typ == cairo.PATH_LINE_TO:
+            segs.append((cur, pts, False)); cur = pts
+        elif typ == cairo.PATH_CLOSE_PATH:
+            if cur and start and cur != start: segs.append((cur, start, False))
+            cur = start
+    if not segs: return
+    Ls = [math.hypot(b[0] - a_[0], b[1] - a_[1]) for a_, b, _ in segs]; tot = sum(Ls); goal = tot*min(1, k)
+    cr.set_source_rgba(*col, a); cr.set_line_width(lw); cr.set_line_cap(cap if cap is not None else cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    acc = 0; last = None
+    for (p, q, _), l in zip(segs, Ls):
+        if acc >= goal: break
+        if last != p: cr.move_to(*p)
+        if acc + l <= goal: cr.line_to(*q); last = q
+        else:
+            u = (goal - acc)/max(l, 1e-6); cr.line_to(p[0] + (q[0] - p[0])*u, p[1] + (q[1] - p[1])*u); last = None
+        acc += l
+    cr.stroke()
+
+def sheet(cr, x, y, w, h, a, lit=(0.2, 0.15), wash=0.0):
+    """A page of parchment: deckled edge, warm light from the upper left, darker edges. wash 0..1 darkens it (ink wash)."""
+    if a <= 0.01: return
+    def edge():
+        cr.new_path(); n = 40
+        for i in range(n): cr.line_to(x + w*i/n, y + 3*math.sin(i*1.7))
+        for i in range(n): cr.line_to(x + w + 3*math.sin(i*2.1), y + h*i/n)
+        for i in range(n): cr.line_to(x + w - w*i/n, y + h + 3*math.sin(i*1.3))
+        for i in range(n): cr.line_to(x + 3*math.sin(i*2.7), y + h - h*i/n)
+        cr.close_path()
+    # cast shadow down-right (light from the upper left)
+    for k, al in ((26, 0.18), (14, 0.25), (6, 0.35)):
+        cr.save(); cr.translate(k, k*1.2); edge(); cr.set_source_rgba(*NIGHT, a*al); cr.fill(); cr.restore()
+    edge(); cr.save(); cr.clip()
+    g = cairo.RadialGradient(x + w*lit[0], y + h*lit[1], 50, x + w*0.5, y + h*0.55, max(w, h)*0.95)
+    g.add_color_stop_rgba(0, *_mix(PARCH, GOLDH, 0.05), a); g.add_color_stop_rgba(0.6, *_mix(PARCH, DUST, 0.18), a); g.add_color_stop_rgba(1, *_mix(PARCH, DUST, 0.55), a)
+    cr.set_source(g); cr.paint()
+    if wash > 0: cr.set_source_rgba(*_mix(NIGHT, PANEL, 0.4), a*wash); cr.paint()
+    cr.restore()
+
+def hatch_sea(cr, x, y, w, h, a, t=0.0, k=1.0, col=None):
+    """Engraved sea: rows of short wavy strokes."""
+    col = col or SEA
+    rows = int(h/34)
+    for r in range(rows):
+        for c in range(int(w/90)):
+            cx = x + c*90 + (r % 2)*45 + 6*math.sin(t*1.5 + r); cy = y + r*34
+            if (c + r) % 3 == 0: continue
+            kk = clampk(k*1.6 - (r + c)/(rows + w/90)*0.6)
+            if kk <= 0: continue
+            cr.set_source_rgba(*col, a*0.7*kk); cr.set_line_width(4); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+            cr.move_to(cx, cy); cr.curve_to(cx + 12, cy - 8, cx + 24, cy - 8, cx + 36, cy); cr.curve_to(cx + 44, cy + 6, cx + 52, cy + 6, cx + 60, cy); cr.stroke()
+def clampk(x): return max(0.0, min(1.0, x))
+
+def compass(cr, x, y, r, a, k=1.0, rot=0.0):
+    """Compass rose: gold north point, ink circle, N label."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.rotate(rot)
+    trace(cr, lambda c: c.arc(0, 0, r, -math.pi/2, 1.5*math.pi), k, 4, INK, a)
+    kk = clampk(k*1.5 - 0.5)
+    for i in range(4):
+        ang = i*math.pi/2 - math.pi/2
+        cr.set_source_rgba(*(_mix(GOLDH, NIGHT, 0.15) if i == 0 else INK), a*kk)
+        cr.move_to(r*0.95*math.cos(ang), r*0.95*math.sin(ang)); cr.line_to(r*0.18*math.cos(ang + 0.8), r*0.18*math.sin(ang + 0.8)); cr.line_to(r*0.18*math.cos(ang - 0.8), r*0.18*math.sin(ang - 0.8)); cr.close_path(); cr.fill()
+    cr.restore()
+    text(cr, "N", x, y - r - 14, r*0.45, INK, a*clampk(k*1.5 - 0.5))
+
+def ink_ship(cr, x, y, s, a, face=1, k=1.0):
+    """Engraving-style ship: dark hull, pale sails with ink outlines and red crosses. face=1 sails right."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s*face, s)
+    fk = clampk(k*1.4 - 0.4)
+    def hull(c):
+        c.move_to(-100, -12); c.curve_to(-85, 32, 70, 34, 88, 8); c.line_to(102, -32); c.line_to(60, -28); c.line_to(50, -12); c.close_path()
+    cr.set_source_rgba(*_mix(DUST, NIGHT, 0.45), a*fk); hull(cr); cr.fill()
+    trace(cr, hull, k, 4, INK, a)
+    trace(cr, lambda c: (c.move_to(-20, -12), c.line_to(-20, -170), c.move_to(40, -12), c.line_to(40, -140)), k, 5, INK, a)
+    for mx, top, hgt, wd in ((-20, -160, 100, 80), (40, -130, 80, 64)):
+        def sail(c, mx=mx, top=top, hgt=hgt, wd=wd):
+            c.move_to(mx - wd/2, top); c.curve_to(mx - wd/2 + 14, top + hgt/2, mx - wd/2 + 14, top + hgt/2, mx - wd/2, top + hgt)
+            c.line_to(mx + wd/2, top + hgt); c.curve_to(mx + wd/2 + 14, top + hgt/2, mx + wd/2 + 14, top + hgt/2, mx + wd/2, top); c.close_path()
+        cr.set_source_rgba(*_mix(PARCH, GOLDH, 0.12), a*fk); sail(cr); cr.fill(); trace(cr, sail, k, 3.5, INK, a)
+        cr.set_source_rgba(*CRIMSON, a*fk); cr.set_line_width(7)
+        cy = top + hgt/2; cr.move_to(mx - 14, cy); cr.line_to(mx + 14, cy); cr.move_to(mx, cy - 18); cr.line_to(mx, cy + 18); cr.stroke()
+    cr.set_source_rgba(*CRIMSON, a*fk); cr.move_to(-20, -170); cr.line_to(12, -162); cr.line_to(-20, -154); cr.close_path(); cr.fill()
+    cr.restore()
+
+def throne(cr, x, y, s, a, k=1.0):
+    """High-backed throne outline, seat at (x, y)."""
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    def b(c):
+        c.move_to(-70, 120); c.line_to(-70, -150); c.curve_to(-70, -200, 70, -200, 70, -150); c.line_to(70, 120)
+        c.move_to(-90, 20); c.line_to(90, 20); c.move_to(-90, 20); c.line_to(-90, 120); c.move_to(90, 20); c.line_to(90, 120)
+    cr.set_source_rgba(*_mix(CRIMSON, PARCH, 0.55), a*clampk(k*1.4 - 0.4)); cr.move_to(-70, 20); cr.line_to(-70, -150); cr.curve_to(-70, -200, 70, -200, 70, -150); cr.line_to(70, 20); cr.close_path(); cr.fill()
+    trace(cr, b, k, 6, INK, a)
+    cr.restore()
+
+def oval_frame(cr, x, y, rx, ry, a, k=1.0):
+    """Gold oval portrait frame with an inner ink line, like an engraving in an old book."""
+    if a <= 0.01: return
+    def o(c, r1=1.0):
+        c.save(); c.translate(x, y); c.scale(rx*r1, ry*r1); c.arc(0, 0, 1, -math.pi/2, 1.5*math.pi); c.restore()
+    cr.save(); cr.translate(x, y); cr.scale(rx, ry); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore()
+    cr.set_source_rgba(*_mix(PARCH, DUST, 0.3), a*clampk(k*1.4 - 0.4)); cr.fill()
+    trace(cr, lambda c: o(c, 1.0), k, 16, _mix(GOLDH, NIGHT, 0.1), a)
+    trace(cr, lambda c: o(c, 0.9), k, 3, INK, a)
+
+def speech(cr, x, y, w, h, a, k=1.0, col=None):
+    """Speech bubble outline with a tail to the lower left."""
+    if a <= 0.01: return
+    def b(c):
+        r = 30
+        c.move_to(x - w/2 + r, y - h/2); c.line_to(x + w/2 - r, y - h/2); c.arc(x + w/2 - r, y - h/2 + r, r, -math.pi/2, 0)
+        c.line_to(x + w/2, y + h/2 - r); c.arc(x + w/2 - r, y + h/2 - r, r, 0, math.pi/2); c.line_to(x - w/4, y + h/2)
+        c.line_to(x - w/2 + 10, y + h/2 + 50); c.line_to(x - w/2 + 60, y + h/2); c.line_to(x - w/2 + r, y + h/2)
+        c.arc(x - w/2 + r, y + h/2 - r, r, math.pi/2, math.pi); c.line_to(x - w/2, y - h/2 + r); c.arc(x - w/2 + r, y - h/2 + r, r, math.pi, 1.5*math.pi)
+    trace(cr, b, k, 6, col or INK, a)
+
+def fields(cr, x, y, w, rows, a, k=1.0, col=None):
+    """Rows of planted crops in perspective (little sprouts)."""
+    col = col or _mix(SEA, DUST, 0.4)
+    for r in range(rows):
+        yy = y + r*34; n = int(w/40)
+        for i in range(n):
+            kk = clampk(k*2 - (r*n + i)/(rows*n))
+            if kk <= 0: continue
+            px = x + i*40 + (r % 2)*20
+            cr.set_source_rgba(*col, a*kk); cr.set_line_width(4)
+            cr.move_to(px, yy); cr.line_to(px, yy - 18*kk); cr.move_to(px, yy - 10*kk); cr.line_to(px - 9*kk, yy - 18*kk); cr.move_to(px, yy - 12*kk); cr.line_to(px + 9*kk, yy - 20*kk); cr.stroke()
+
+def pickaxe(cr, x, y, s, a, rot=0.0):
+    if a <= 0.01: return
+    cr.save(); cr.translate(x, y); cr.rotate(rot); cr.scale(s, s)
+    cr.set_source_rgba(*_mix(DUST, NIGHT, 0.3), a); cr.set_line_width(9); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(0, 60); cr.line_to(0, -40); cr.stroke()
+    cr.set_source_rgba(*INK, a); cr.set_line_width(10); cr.move_to(-50, -30); cr.curve_to(-20, -55, 20, -55, 50, -30); cr.stroke()
+    cr.restore()
+
+def nugget(cr, x, y, r, a):
+    if a <= 0.01: return
+    cr.set_source_rgba(*GOLDH, a); cr.new_path()
+    for i in range(7):
+        ang = i/7*2*math.pi; rr = r*(1 + 0.25*math.sin(i*2.9)); cr.line_to(x + rr*math.cos(ang), y + rr*0.8*math.sin(ang))
+    cr.close_path(); cr.fill()
+    cr.set_source_rgba(*PARCH, a*0.7); cr.arc(x - r*0.3, y - r*0.3, r*0.25, 0, 2*math.pi); cr.fill()
+
+def sun_rays(cr, x, y, r, a, k=1.0, n=12, col=None, t=0.0):
+    """Engraved sun: a disc with straight and wavy rays."""
+    if a <= 0.01: return
+    col = col or _mix(GOLDH, NIGHT, 0.1)
+    cr.set_source_rgba(*col, a*clampk(k*1.5)); cr.arc(x, y, r, 0, 2*math.pi); cr.fill()
+    cr.set_line_width(5); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        ang = i/n*2*math.pi + 0.05*math.sin(t); kk = clampk(k*2 - i/n)
+        if kk <= 0: continue
+        r0, r1 = r*1.3, r*(1.9 if i % 2 == 0 else 1.6)
+        cr.set_source_rgba(*col, a*kk); cr.move_to(x + r0*math.cos(ang), y + r0*math.sin(ang)); cr.line_to(x + (r0 + (r1 - r0)*kk)*math.cos(ang), y + (r0 + (r1 - r0)*kk)*math.sin(ang)); cr.stroke()
