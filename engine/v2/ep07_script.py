@@ -7,7 +7,7 @@ L=[
 ("a2","The Spanish settlers forced the [Taino] to work | in gold mines and fields."),
 ("a3","A year earlier, a few Dominican friars had arrived, | and they saw it all."),
 ("s1","On December twenty-first, the friars chose one man to preach: | Antonio [Montesinos]."),
-("s2","The governor was Columbus's own son, [Diego]. | He sat in the front row."),
+("s2","The governor was Columbus's own son, [Diego] Columbus. | He sat in the front row."),
 ("s3","The friar told them | they were all living in mortal sin."),
 ("s4","Then he asked:"),
 ("s5","Are these not men? | Do they not have, rational souls?"),
